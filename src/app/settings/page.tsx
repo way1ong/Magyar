@@ -6,6 +6,7 @@ import { db, exportProgress, importProgress } from "@/lib/db";
 import { backupToLaptop, IS_STATIC, NO_LAPTOP, lastBackup, markExported, shareProgress } from "@/lib/backup";
 import { allItems, allPatterns } from "@/lib/content";
 import { clearSeries } from "@/lib/resume";
+import { OfflineCard } from "@/components/OfflineCard";
 import { getGating, getTypingMode, GATING_LABELS, setGating, setTypingMode, TYPING_LABELS, type Gating, type TypingMode } from "@/lib/settings";
 
 export default function SettingsPage() {
@@ -148,6 +149,8 @@ export default function SettingsPage() {
           </button>
         ))}
       </div>
+
+      <OfflineCard />
 
       <h2 style={{ fontSize: 18, marginTop: 28 }}>Резервна копія</h2>
       <p className="muted">
