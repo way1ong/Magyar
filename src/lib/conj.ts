@@ -107,10 +107,11 @@ const SIBILANT = new Set(["s", "sz", "z", "dz", "zs"]);
 const SONORANT = new Set(["l", "r", "n", "ny", "j", "ly"]);
 const LONG = "áéíóőúű";
 
+/** Two consonants at the end — or a final dz, which is always long (edz: edzenek, edzettem, edzene). */
 const endsInCluster = (stem: string) => {
   const c = finalConsonant(stem);
   if (!c) return false;
-  return finalConsonant(stem.slice(0, -c.length)) !== null;
+  return c === "dz" || finalConsonant(stem.slice(0, -c.length)) !== null;
 };
 const syllables = (s: string) => [...s].filter((c) => VOWEL.test(c)).length;
 
