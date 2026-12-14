@@ -123,6 +123,9 @@ function joinJ(stem: string, ending: string): string {
 /** The doubled spelling of a consonant: s → ss, sz → ssz, z → zz, dz → ddz. */
 const doubled = (c: string) => (c.length === 2 ? c[0] + c : c + c);
 
+/** How -j meets the end of the stem in the imperative (explained in «Чому так?»). */
+export type ImpJoin = "plain" | "sibilant" | "tShort" | "tLong" | "sibT";
+
 /**
  * Imperative stem (the j-stem): -j assimilates to a final sibilant (olvas →
  * olvass, néz → nézz, játsz → játssz) and to t — after a short vowel t+j → ss
@@ -130,20 +133,21 @@ const doubled = (c: string) => (c.length === 2 ? c[0] + c : c + c);
  * (tanít → taníts, ért → érts), after a sibilant the t drops (fest → fess,
  * választ → válassz). Otherwise -j is kept (vár → várj, mond → mondj, lő → lőj).
  */
-export function impStem(stem: string): string {
-  if (endsWithVowel(stem)) return stem + "j";
+export function impStemInfo(stem: string): { j: string; join: ImpJoin } {
+  if (endsWithVowel(stem)) return { j: stem + "j", join: "plain" };
   const c = finalConsonant(stem)!;
-  if (SIBILANT.has(c)) return stem.slice(0, -c.length) + doubled(c);
+  if (SIBILANT.has(c)) return { j: stem.slice(0, -c.length) + doubled(c), join: "sibilant" };
   if (c === "t") {
     const pre = stem.slice(0, -1);
     const pc = finalConsonant(pre);
-    if (pc && SIBILANT.has(pc)) return pre.slice(0, -pc.length) + doubled(pc);
+    if (pc && SIBILANT.has(pc)) return { j: pre.slice(0, -pc.length) + doubled(pc), join: "sibT" };
     const v = pre.at(-1) ?? "";
-    if (VOWEL.test(v) && !LONG.includes(v)) return pre + "ss";
-    return stem + "s";
+    if (VOWEL.test(v) && !LONG.includes(v)) return { j: pre + "ss", join: "tShort" };
+    return { j: stem + "s", join: "tLong" };
   }
-  return stem + "j";
+  return { j: stem + "j", join: "plain" };
 }
+export const impStem = (stem: string) => impStemInfo(stem).j;
 
 /** Short definite 2sg: the j-stem without its -j / doubling, plus -d: várd, mondd, olvasd, nézd, fizesd, tanítsd, lődd. */
 function impShort(stem: string, j: string): string {
@@ -357,19 +361,48 @@ export const hasImperative = (item: Item) => item.conj?.imp !== false;
  */
 function imperative(item: Item, P: Paradigm, slot: Slot): string {
   if (!hasImperative(item)) return "";
-  const c = item.conj ?? {};
-  const key = slotKey(slot);
-  const separable = !NOT_SEPARABLE.has(item.hu);
   const irr = IRREGULAR[P.base];
   if (irr) {
-    const f = irr[key];
+    const f = irr[slotKey(slot)];
     if (!f) return "";
-    return separable && P.prefix ? `${f} ${P.prefix}` : P.prefix + f;
+    return !NOT_SEPARABLE.has(item.hu) && P.prefix ? `${f} ${P.prefix}` : P.prefix + f;
   }
+  const x = impParts(item, slot)!;
+  return x.separable && x.prefix ? `${x.word} ${x.prefix}` : x.prefix + x.word;
+}
+
+/** One regular imperative form in pieces: the form itself and «Чому так?» are built from this. */
+export interface ImpParts {
+  /** The verb's prefix: after the verb when `separable` (nézd meg), else in front (beszélj). */
+  prefix: string;
+  separable: boolean;
+  /** The stem -j joins: the present stem, or the past stem of the sz/d verbs (`dStem`: alszik → alud). */
+  stem: string;
+  dStem: boolean;
+  /** The j-stem (érts, olvass, várj) and how -j joined; "override" is `conj.imp` (lát → láss). */
+  j: string;
+  join: ImpJoin | "override";
+  /** The ending after the j-stem ("" in the indefinite 2sg); the short definite 2sg (értsd) is only `word`. */
+  ending: string;
+  short: boolean;
+  /** The verb without its prefix. */
+  word: string;
+}
+
+/** Null for the nine irregular verbs (their forms are listed) and for verbs without the imperative. */
+export function impParts(item: Item, slot: Slot): ImpParts | null {
+  if (!hasImperative(item)) return null;
+  const P = analyse(item);
+  if (IRREGULAR[P.base]) return null;
+  const c = item.conj ?? {};
+  const separable = !NOT_SEPARABLE.has(item.hu);
   // The sz/d verbs build the imperative on the d-stem: alsz / alud → aludj.
-  let stem = P.stem.endsWith("sz") && c.pastStem && c.pastStem !== P.stem ? c.pastStem : P.stem;
+  const dStem = P.stem.endsWith("sz") && !!c.pastStem && c.pastStem !== P.stem;
+  let stem = dStem ? c.pastStem! : P.stem;
   // `conj.imp` is a whole word like the other explicit stems: drop a re-attached prefix from it.
-  let j = c.imp ? (P.prefix && c.imp.startsWith(P.prefix) ? c.imp.slice(P.prefix.length) : c.imp) : impStem(stem);
+  let { j, join }: { j: string; join: ImpJoin | "override" } = c.imp
+    ? { j: P.prefix && c.imp.startsWith(P.prefix) ? c.imp.slice(P.prefix.length) : c.imp, join: "override" }
+    : impStemInfo(stem);
   let prefix = P.prefix;
   // Explicit stems are whole words (elromol): peel the prefix off so it can follow the verb.
   if (!prefix && separable) {
@@ -383,13 +416,11 @@ function imperative(item: Item, P: Paradigm, slot: Slot): string {
   const h = harmonyOf(j, item.harmony ?? "back");
   const o = O(h), a = A(h), u = U(h), á = Á(h);
   const e = h === "back" ? "o" : "e"; // -jatok/-jetek, -játok/-jétek
-  let form: string;
-  if (!slot.def) {
-    form = { "1sg": j + a + "k", "2sg": j, "3sg": j + o + "n", "1pl": j + u + "nk", "2pl": j + a + "t" + e + "k", "3pl": j + a + "n" + a + "k" }[slot.person];
-  } else {
-    form = { "1sg": j + a + "m", "2sg": impShort(stem, j), "3sg": j + a, "1pl": j + u + "k", "2pl": j + á + "t" + e + "k", "3pl": j + á + "k" }[slot.person];
-  }
-  return separable && prefix ? `${form} ${prefix}` : prefix + form;
+  const short = slot.def && slot.person === "2sg";
+  const ending = !slot.def
+    ? { "1sg": a + "k", "2sg": "", "3sg": o + "n", "1pl": u + "nk", "2pl": a + "t" + e + "k", "3pl": a + "n" + a + "k" }[slot.person]
+    : { "1sg": a + "m", "2sg": "", "3sg": a, "1pl": u + "k", "2pl": á + "t" + e + "k", "3pl": á + "k" }[slot.person];
+  return { prefix, separable, stem, dStem, j, join, ending, short, word: short ? impShort(stem, j) : j + ending };
 }
 
 /**
@@ -402,21 +433,44 @@ function imperative(item: Item, P: Paradigm, slot: Slot): string {
  * The prefix stays attached (megnézném). Past conditional = past + volna.
  */
 function conditional(item: Item, P: Paradigm, slot: Slot): string {
+  return P.prefix + condParts(item, slot)!.word;
+}
+
+/** One regular conditional form in pieces: stem + linking vowel + na/ne, ná/né + personal ending. */
+export interface CondParts {
+  prefix: string;
+  /** The stem: the present one, or the past stem of the sz/d verbs (`dStem`: aludnék). */
+  stem: string;
+  dStem: boolean;
+  /** The linking vowel ("" for none) and why: after two consonants, or after t with a long vowel before it. */
+  link: string;
+  linkWhy: "cluster" | "t" | null;
+  /** The mood marker (na/ne, ná/né, né in the indefinite 1sg) and the personal ending after it. */
+  marker: string;
+  ending: string;
+  /** The verb without its prefix (the prefix stays in front: megnézném). */
+  word: string;
+}
+
+/** Null for the nine irregular verbs, whose forms are listed. */
+export function condParts(item: Item, slot: Slot): CondParts | null {
+  const P = analyse(item);
+  if (IRREGULAR[P.base]) return null;
   const c = item.conj ?? {};
-  const stem = P.stem.endsWith("sz") && c.pastStem && c.pastStem !== P.stem ? c.pastStem : P.stem;
+  const dStem = P.stem.endsWith("sz") && !!c.pastStem && c.pastStem !== P.stem;
+  const stem = dStem ? c.pastStem! : P.stem;
   const h = harmonyOf(stem, item.harmony ?? "back");
-  const link = c.link !== false;
   const fc = finalConsonant(stem);
-  const tFinal = fc === "t";
-  const before = tFinal ? (stem.slice(0, -1).at(-1) ?? "") : "";
-  const tLink = tFinal && (!VOWEL.test(before) || LONG.includes(before));
-  const base = stem + (link && (endsInCluster(stem) || tLink) ? A(h) : "") + "n";
+  const before = fc === "t" ? (stem.slice(0, -1).at(-1) ?? "") : "";
+  const tLink = fc === "t" && (!VOWEL.test(before) || LONG.includes(before));
+  const linkWhy = c.link === false ? null : endsInCluster(stem) ? "cluster" : tLink ? "t" : null;
+  const link = linkWhy ? A(h) : "";
   const a = A(h), á = Á(h);
   const e = h === "back" ? "o" : "e"; // -nátok / -nétek
   const end = !slot.def
     ? { "1sg": "ék", "2sg": á + "l", "3sg": a, "1pl": á + "nk", "2pl": á + "t" + e + "k", "3pl": á + "n" + a + "k" }[slot.person]
     : { "1sg": á + "m", "2sg": á + "d", "3sg": á, "1pl": á + "nk", "2pl": á + "t" + e + "k", "3pl": á + "k" }[slot.person];
-  return P.prefix + base + end;
+  return { prefix: P.prefix, stem, dStem, link, linkWhy, marker: "n" + end[0], ending: end.slice(1), word: stem + link + "n" + end };
 }
 
 /** Every available slot for a verb: all tenses and moods, definite only when transitive. */
