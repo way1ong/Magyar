@@ -1,0 +1,2441 @@
+{
+  "id": "ehs",
+  "icon": "🦺",
+  "title": "Екологія, здоровʼя й безпека праці",
+  "titleHu": "Környezet, egészség, biztonság",
+  "intro": "Робоча лексика EHS: безпека праці й наряд-допуск, засоби захисту, небезпечні речовини й паспорт безпеки, здоровʼя на роботі, довкілля й викиди, відходи, події, розслідування й аудити.",
+  "themes": [
+    {
+      "id": "safety",
+      "title": "Безпека праці"
+    },
+    {
+      "id": "ppe",
+      "title": "Засоби захисту"
+    },
+    {
+      "id": "chem",
+      "title": "Небезпечні речовини"
+    },
+    {
+      "id": "health",
+      "title": "Здоровʼя на роботі"
+    },
+    {
+      "id": "env",
+      "title": "Довкілля й викиди"
+    },
+    {
+      "id": "waste",
+      "title": "Відходи"
+    },
+    {
+      "id": "audit",
+      "title": "Події, розслідування й аудити"
+    }
+  ],
+  "items": [
+    {
+      "id": "ehs-safety-munkabiztonsag",
+      "hu": "munkabiztonság",
+      "ua": "безпека праці",
+      "example": {
+        "hu": "A munkabiztonság mindannyiunk felelőssége.",
+        "ua": "Безпека праці — відповідальність кожного з нас."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-veszelyforras",
+      "hu": "veszélyforrás",
+      "ua": "джерело небезпеки",
+      "example": {
+        "hu": "A forgó alkatrész komoly veszélyforrás.",
+        "ua": "Деталь, що обертається, — серйозне джерело небезпеки."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkaeszkoz",
+      "hu": "munkaeszköz",
+      "ua": "робоче обладнання",
+      "example": {
+        "hu": "A munkaeszközt használat előtt ellenőrizni kell.",
+        "ua": "Робоче обладнання треба перевіряти перед використанням."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-kockazatcsokkentes",
+      "hu": "kockázatcsökkentés",
+      "ua": "зниження ризику",
+      "example": {
+        "hu": "A kockázatcsökkentés első lépése a veszély megszüntetése.",
+        "ua": "Перший крок зниження ризику — усунути саму небезпеку."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkavedelmi-kepviselo",
+      "hu": "munkavédelmi képviselő",
+      "ua": "представник працівників з охорони праці",
+      "example": {
+        "hu": "A munkavédelmi képviselőt a dolgozók választják.",
+        "ua": "Представника з охорони праці обирають працівники."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkavedelmi-szakember",
+      "hu": "munkavédelmi szakember",
+      "ua": "фахівець з охорони праці",
+      "example": {
+        "hu": "A munkavédelmi szakember minden hónapban bejárja az üzemet.",
+        "ua": "Фахівець з охорони праці щомісяця обходить завод."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkavedelmi-oktatas",
+      "hu": "munkavédelmi oktatás",
+      "ua": "інструктаж з охорони праці",
+      "example": {
+        "hu": "Az új belépőknek az első napon munkavédelmi oktatást tartunk.",
+        "ua": "Новачкам у перший день проводимо інструктаж з охорони праці."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkavegzesi-engedely",
+      "hu": "munkavégzési engedély",
+      "ua": "наряд-допуск",
+      "example": {
+        "hu": "A munkavégzési engedélyt a műszakvezető írja alá.",
+        "ua": "Наряд-допуск підписує керівник зміни."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-energiamentesites",
+      "hu": "energiamentesítés",
+      "ua": "відключення від усіх джерел енергії",
+      "example": {
+        "hu": "Karbantartás előtt kötelező az energiamentesítés.",
+        "ua": "Перед обслуговуванням обовʼязково відключити всі джерела енергії."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-lakat",
+      "hu": "lakat",
+      "ua": "навісний замок",
+      "example": {
+        "hu": "Mindenki a saját lakatját teszi a főkapcsolóra.",
+        "ua": "Кожен вішає свій замок на головний вимикач."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-kizaras-kitablazas",
+      "hu": "kizárás-kitáblázás",
+      "ua": "блокування й маркування (LOTO)",
+      "example": {
+        "hu": "Kizárás-kitáblázás nélkül tilos a gépbe nyúlni.",
+        "ua": "Без блокування й маркування заборонено лізти в машину."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun",
+      "check": true
+    },
+    {
+      "id": "ehs-safety-vedoburkolat",
+      "hu": "védőburkolat",
+      "ua": "захисний кожух",
+      "example": {
+        "hu": "A gép csak zárt védőburkolattal indítható.",
+        "ua": "Машину можна запускати лише із закритим захисним кожухом."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-reteszeles",
+      "hu": "reteszelés",
+      "ua": "блокувальний пристрій (інтерлок)",
+      "example": {
+        "hu": "Ha kinyitod az ajtót, a reteszelés leállítja a gépet.",
+        "ua": "Якщо відчиниш дверцята, блокувальний пристрій зупинить машину."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-fenyfuggony",
+      "hu": "fényfüggöny",
+      "ua": "світлова завіса",
+      "example": {
+        "hu": "A fényfüggöny megállítja a robotot, ha valaki belép.",
+        "ua": "Світлова завіса зупиняє робота, якщо хтось заходить у зону."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-magasban-vegzett-munka",
+      "hu": "magasban végzett munka",
+      "ua": "робота на висоті",
+      "example": {
+        "hu": "Magasban végzett munkához testheveder kell.",
+        "ua": "Для роботи на висоті потрібна страхувальна привʼязь."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-zart-ter",
+      "hu": "zárt tér",
+      "ua": "замкнений простір",
+      "example": {
+        "hu": "Zárt térbe csak gázmérés után lehet belépni.",
+        "ua": "У замкнений простір можна заходити лише після вимірювання газу."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-fuggo-teher",
+      "hu": "függő teher",
+      "ua": "підвішений вантаж",
+      "example": {
+        "hu": "Soha ne állj függő teher alá!",
+        "ua": "Ніколи не ставай під підвішений вантаж!"
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-gyalogos-utvonal",
+      "hu": "gyalogos útvonal",
+      "ua": "пішохідний маршрут",
+      "example": {
+        "hu": "A gyalogos útvonal sárga vonallal van jelölve.",
+        "ua": "Пішохідний маршрут позначено жовтою лінією."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-botlasveszely",
+      "hu": "botlásveszély",
+      "ua": "небезпека спіткнутися",
+      "example": {
+        "hu": "A kábel a padlón botlásveszélyt okoz.",
+        "ua": "Кабель на підлозі створює небезпеку спіткнутися."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-csuszasveszely",
+      "hu": "csúszásveszély",
+      "ua": "небезпека посковзнутися",
+      "example": {
+        "hu": "Az olajfolt miatt csúszásveszély van.",
+        "ua": "Через масляну пляму є небезпека посковзнутися."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-becsipodes",
+      "hu": "becsípődés",
+      "ua": "затискання (руки, одягу)",
+      "example": {
+        "hu": "A görgők között becsípődés veszélye áll fenn.",
+        "ua": "Між роликами є небезпека затискання."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-biztonsagi-tavolsag",
+      "hu": "biztonsági távolság",
+      "ua": "безпечна відстань",
+      "example": {
+        "hu": "Tartsd be a biztonsági távolságot a targoncától!",
+        "ua": "Тримай безпечну відстань від навантажувача!"
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-munkaterulet",
+      "hu": "munkaterület",
+      "ua": "робоча зона",
+      "example": {
+        "hu": "A munkaterületet tisztán és rendben tartjuk.",
+        "ua": "Робочу зону тримаємо в чистоті й порядку."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-biztonsagi-jelzes",
+      "hu": "biztonsági jelzés",
+      "ua": "знак безпеки",
+      "example": {
+        "hu": "A biztonsági jelzéseket nem szabad eltakarni.",
+        "ua": "Знаки безпеки не можна закривати."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-safety-elkeriteni",
+      "hu": "elkeríteni",
+      "ua": "огородити",
+      "example": {
+        "hu": "A gödröt még ma el kell keríteni.",
+        "ua": "Яму треба огородити ще сьогодні."
+      },
+      "theme": "safety",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-safety-allitsd-le-a-gepet-mielott-belenyulsz",
+      "hu": "Állítsd le a gépet, mielőtt belenyúlsz!",
+      "ua": "Зупини машину, перш ніж лізти в неї!",
+      "theme": "safety",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-safety-a-gepet-vedoburkolat-nelkul-tilos-elinditani",
+      "hu": "A gépet védőburkolat nélkül tilos elindítani.",
+      "ua": "Машину заборонено запускати без захисного кожуха.",
+      "theme": "safety",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-safety-ki-adta-ki-a-munkavegzesi-engedelyt",
+      "hu": "Ki adta ki a munkavégzési engedélyt?",
+      "ua": "Хто видав наряд-допуск?",
+      "theme": "safety",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-safety-tedd-ra-a-lakatot-es-a-tablat",
+      "hu": "Tedd rá a lakatot és a táblát!",
+      "ua": "Повісь замок і табличку!",
+      "theme": "safety",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-safety-vigyazz-fuggo-teher",
+      "hu": "Vigyázz, függő teher!",
+      "ua": "Обережно, підвішений вантаж!",
+      "theme": "safety",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-ppe-egyeni-vedoeszkoz",
+      "hu": "egyéni védőeszköz",
+      "ua": "засіб індивідуального захисту (ЗІЗ)",
+      "example": {
+        "hu": "Az egyéni védőeszközt a munkáltató ingyen adja.",
+        "ua": "Засоби індивідуального захисту роботодавець видає безкоштовно."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-arcvedo",
+      "hu": "arcvédő",
+      "ua": "захисний щиток для обличчя",
+      "example": {
+        "hu": "Csiszoláskor arcvédőt viselünk.",
+        "ua": "Під час шліфування носимо захисний щиток."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-hegesztopajzs",
+      "hu": "hegesztőpajzs",
+      "ua": "зварювальна маска",
+      "example": {
+        "hu": "Hegesztőpajzs nélkül ne nézz az ívbe!",
+        "ua": "Без зварювальної маски не дивись на дугу!"
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-fuldugo",
+      "hu": "füldugó",
+      "ua": "беруші",
+      "example": {
+        "hu": "A füldugót mélyen a fülbe kell helyezni.",
+        "ua": "Беруші треба вставляти глибоко у вухо."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-legzesvedo",
+      "hu": "légzésvédő",
+      "ua": "респіратор",
+      "example": {
+        "hu": "Festéskor légzésvédőt kell viselni.",
+        "ua": "Під час фарбування треба носити респіратор."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-szurobetet",
+      "hu": "szűrőbetét",
+      "ua": "фільтр (до респіратора)",
+      "example": {
+        "hu": "A szűrőbetétet rendszeresen cserélni kell.",
+        "ua": "Фільтр треба регулярно міняти."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-porvedo-maszk",
+      "hu": "porvédő maszk",
+      "ua": "пилозахисна маска",
+      "example": {
+        "hu": "A porvédő maszkot egy műszak után kidobjuk.",
+        "ua": "Пилозахисну маску викидаємо після однієї зміни."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-vedoruha",
+      "hu": "védőruha",
+      "ua": "захисний одяг",
+      "example": {
+        "hu": "A vegyszeres munkához védőruha jár.",
+        "ua": "Для роботи з хімікатами належить захисний одяг."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-munkaruha",
+      "hu": "munkaruha",
+      "ua": "робочий одяг",
+      "example": {
+        "hu": "A munkaruhát hetente cseréljük.",
+        "ua": "Робочий одяг міняємо щотижня."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-lathatosagi-melleny",
+      "hu": "láthatósági mellény",
+      "ua": "сигнальний жилет",
+      "example": {
+        "hu": "A raktárban láthatósági mellényt kell hordani.",
+        "ua": "На складі треба носити сигнальний жилет."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-munkavedelmi-cipo",
+      "hu": "munkavédelmi cipő",
+      "ua": "захисне робоче взуття",
+      "example": {
+        "hu": "A munkavédelmi cipő orrában acélkupak van.",
+        "ua": "У носку захисного взуття є сталевий ковпак."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-vagasallo-kesztyu",
+      "hu": "vágásálló kesztyű",
+      "ua": "порізостійкі рукавиці",
+      "example": {
+        "hu": "Lemezvágáshoz vágásálló kesztyű kell.",
+        "ua": "Для різання листового металу потрібні порізостійкі рукавиці."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-vegyszerallo-kesztyu",
+      "hu": "vegyszerálló kesztyű",
+      "ua": "хімічно стійкі рукавиці",
+      "example": {
+        "hu": "A savhoz vegyszerálló kesztyűt használj!",
+        "ua": "Для кислоти використовуй хімічно стійкі рукавиці!"
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-testheveder",
+      "hu": "testheveder",
+      "ua": "страхувальна привʼязь",
+      "example": {
+        "hu": "A testhevedert a kikötési ponthoz rögzítjük.",
+        "ua": "Страхувальну привʼязь кріпимо до точки кріплення."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-kikotesi-pont",
+      "hu": "kikötési pont",
+      "ua": "точка кріплення (анкерна)",
+      "example": {
+        "hu": "A kikötési pontnak bírnia kell a terhelést.",
+        "ua": "Точка кріплення має витримувати навантаження."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-zuhanasgatlo",
+      "hu": "zuhanásgátló",
+      "ua": "пристрій від падіння з висоти",
+      "example": {
+        "hu": "A zuhanásgátló megfogja az esést.",
+        "ua": "Пристрій від падіння зупиняє падіння."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-lejarati-ido",
+      "hu": "lejárati idő",
+      "ua": "термін придатності",
+      "example": {
+        "hu": "A szűrőbetétnek is van lejárati ideje.",
+        "ua": "Фільтр теж має термін придатності."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-ppe-elhasznalodni",
+      "hu": "elhasználódni",
+      "ua": "зношуватися",
+      "example": {
+        "hu": "A kesztyű a forgácsolásnál gyorsan elhasználódik.",
+        "ua": "На механообробці рукавиці швидко зношуються."
+      },
+      "theme": "ppe",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-ppe-milyen-vedoeszkoz-kell-ehhez-a-munkahoz",
+      "hu": "Milyen védőeszköz kell ehhez a munkához?",
+      "ua": "Які засоби захисту потрібні для цієї роботи?",
+      "theme": "ppe",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-ppe-elszakadt-a-kesztyum-kaphatok-ujat",
+      "hu": "Elszakadt a kesztyűm, kaphatok újat?",
+      "ua": "У мене порвалася рукавиця, можна нову?",
+      "theme": "ppe",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-ppe-itt-kotelezo-a-fulvedo",
+      "hu": "Itt kötelező a fülvédő.",
+      "ua": "Тут обовʼязкові протишумові навушники.",
+      "theme": "ppe",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-ppe-ez-a-sisak-lejart-csereld-ki",
+      "hu": "Ez a sisak lejárt, cseréld ki!",
+      "ua": "У цієї каски минув термін, заміни її!",
+      "theme": "ppe",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-ppe-hanyas-cipot-hordasz",
+      "hu": "Hányas cipőt hordasz?",
+      "ua": "Який розмір взуття ти носиш?",
+      "theme": "ppe",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-chem-veszelyes-anyag",
+      "hu": "veszélyes anyag",
+      "ua": "небезпечна речовина",
+      "example": {
+        "hu": "A veszélyes anyagokat külön raktárban tároljuk.",
+        "ua": "Небезпечні речовини зберігаємо на окремому складі."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-biztonsagi-adatlap",
+      "hu": "biztonsági adatlap",
+      "ua": "паспорт безпеки (SDS)",
+      "example": {
+        "hu": "A biztonsági adatlapon minden fontos információ megtalálható.",
+        "ua": "У паспорті безпеки є вся важлива інформація."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-veszelyt-jelzo-piktogram",
+      "hu": "veszélyt jelző piktogram",
+      "ua": "піктограма небезпеки",
+      "example": {
+        "hu": "A hordón két veszélyt jelző piktogram van.",
+        "ua": "На бочці дві піктограми небезпеки."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-figyelmezteto-mondat",
+      "hu": "figyelmeztető mondat",
+      "ua": "H-фраза (опис небезпеки)",
+      "example": {
+        "hu": "A figyelmeztető mondat leírja, mi a veszély.",
+        "ua": "H-фраза описує, у чому небезпека."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-maro",
+      "hu": "maró",
+      "ua": "їдкий",
+      "example": {
+        "hu": "A maró anyag súlyos égési sérülést okoz.",
+        "ua": "Їдка речовина спричиняє тяжкі опіки."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-chem-gyulekony",
+      "hu": "gyúlékony",
+      "ua": "легкозаймистий",
+      "example": {
+        "hu": "A gyúlékony folyadékot fémszekrényben tartjuk.",
+        "ua": "Легкозаймисту рідину тримаємо в металевій шафі."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-chem-rakkelto",
+      "hu": "rákkeltő",
+      "ua": "канцерогенний",
+      "example": {
+        "hu": "Egyes oldószerek rákkeltőek.",
+        "ua": "Деякі розчинники канцерогенні."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-chem-irritalo",
+      "hu": "irritáló",
+      "ua": "подразнювальний",
+      "example": {
+        "hu": "A tisztítószer gőze irritáló hatású.",
+        "ua": "Пара миючого засобу має подразнювальну дію."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-chem-kornyezetre-veszelyes",
+      "hu": "környezetre veszélyes",
+      "ua": "небезпечний для довкілля",
+      "example": {
+        "hu": "Ez a festék környezetre veszélyes.",
+        "ua": "Ця фарба небезпечна для довкілля."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-chem-sav",
+      "hu": "sav",
+      "ua": "кислота",
+      "example": {
+        "hu": "A savat mindig a vízbe öntjük, nem fordítva.",
+        "ua": "Кислоту завжди ллємо у воду, а не навпаки."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-lug",
+      "hu": "lúg",
+      "ua": "луг",
+      "example": {
+        "hu": "A lúg ugyanolyan veszélyes, mint a sav.",
+        "ua": "Луг такий самий небезпечний, як кислота."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-oldoszer",
+      "hu": "oldószer",
+      "ua": "розчинник",
+      "example": {
+        "hu": "Oldószerrel csak jól szellőző helyen dolgozz!",
+        "ua": "З розчинником працюй лише в добре провітрюваному місці!"
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-higito",
+      "hu": "hígító",
+      "ua": "розріджувач",
+      "example": {
+        "hu": "A hígító nagyon gyúlékony.",
+        "ua": "Розріджувач дуже легкозаймистий."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-kenoanyag",
+      "hu": "kenőanyag",
+      "ua": "мастило",
+      "example": {
+        "hu": "A kenőanyag nem kerülhet a csatornába.",
+        "ua": "Мастило не повинно потрапляти в каналізацію."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-huto-keno-folyadek",
+      "hu": "hűtő-kenő folyadék",
+      "ua": "змащувально-охолоджувальна рідина (ЗОР)",
+      "example": {
+        "hu": "A hűtő-kenő folyadék bőrgyulladást okozhat.",
+        "ua": "ЗОР може спричинити запалення шкіри."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-goz",
+      "hu": "gőz",
+      "ua": "пара, випари",
+      "example": {
+        "hu": "A vegyszer gőzét nem szabad belélegezni.",
+        "ua": "Випари хімікату не можна вдихати."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-belelegezni",
+      "hu": "belélegezni",
+      "ua": "вдихати",
+      "example": {
+        "hu": "Ne lélegezd be a port!",
+        "ua": "Не вдихай пил!"
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-chem-froccsenes",
+      "hu": "fröccsenés",
+      "ua": "бризки (хімікату)",
+      "example": {
+        "hu": "A védőszemüveg véd a fröccsenés ellen.",
+        "ua": "Захисні окуляри захищають від бризок."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-vegyszerszekreny",
+      "hu": "vegyszerszekrény",
+      "ua": "шафа для хімікатів",
+      "example": {
+        "hu": "A vegyszerszekrényt mindig zárva tartjuk.",
+        "ua": "Шафу для хімікатів завжди тримаємо зачиненою."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-karmento-talca",
+      "hu": "kármentő tálca",
+      "ua": "піддон для збору протікань",
+      "example": {
+        "hu": "A hordókat kármentő tálcára kell állítani.",
+        "ua": "Бочки треба ставити на піддон для збору протікань."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-cimkezes",
+      "hu": "címkézés",
+      "ua": "маркування",
+      "example": {
+        "hu": "Átöntés után a címkézés kötelező.",
+        "ua": "Після переливання маркування обовʼязкове."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-atonteni",
+      "hu": "átönteni",
+      "ua": "переливати (в іншу ємність)",
+      "example": {
+        "hu": "Vegyszert ne önts át üdítős palackba!",
+        "ua": "Не переливай хімікат у пляшку з-під напою!"
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-chem-expozicio",
+      "hu": "expozíció",
+      "ua": "вплив шкідливого чинника (експозиція)",
+      "example": {
+        "hu": "Az expozíciót rendszeres méréssel ellenőrizzük.",
+        "ua": "Вплив шкідливих чинників перевіряємо регулярними вимірюваннями."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-hatarertek",
+      "hu": "határérték",
+      "ua": "гранично допустиме значення",
+      "example": {
+        "hu": "A mért érték a határérték alatt van.",
+        "ua": "Виміряне значення нижче гранично допустимого."
+      },
+      "theme": "chem",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-chem-hol-talalom-a-biztonsagi-adatlapot",
+      "hu": "Hol találom a biztonsági adatlapot?",
+      "ua": "Де знайти паспорт безпеки?",
+      "theme": "chem",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-chem-ez-a-flakon-nincs-felcimkezve",
+      "hu": "Ez a flakon nincs felcímkézve.",
+      "ua": "Ця пляшка не промаркована.",
+      "theme": "chem",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-chem-ne-keverd-ossze-a-ket-vegyszert",
+      "hu": "Ne keverd össze a két vegyszert!",
+      "ua": "Не змішуй ці два хімікати!",
+      "theme": "chem",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-chem-ha-a-szemedbe-froccsen-oblitsd-ki-bo-vizzel",
+      "hu": "Ha a szemedbe fröccsen, öblítsd ki bő vízzel!",
+      "ua": "Якщо бризне в око, промий великою кількістю води!",
+      "theme": "chem",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-chem-kiomlott-a-sav-hozd-a-felitato-anyagot",
+      "hu": "Kiömlött a sav, hozd a felitató anyagot!",
+      "ua": "Розлилася кислота, принеси абсорбент!",
+      "theme": "chem",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-health-foglalkozas-egeszsegugy",
+      "hu": "foglalkozás-egészségügy",
+      "ua": "медицина праці",
+      "example": {
+        "hu": "A foglalkozás-egészségügy a dolgozók egészségét védi.",
+        "ua": "Медицина праці захищає здоровʼя працівників."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-uzemorvos",
+      "hu": "üzemorvos",
+      "ua": "заводський лікар",
+      "example": {
+        "hu": "Az üzemorvos kedden és csütörtökön rendel.",
+        "ua": "Заводський лікар приймає у вівторок і четвер."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-alkalmassagi-vizsgalat",
+      "hu": "alkalmassági vizsgálat",
+      "ua": "медогляд на придатність до роботи",
+      "example": {
+        "hu": "Felvétel előtt alkalmassági vizsgálaton kell részt venni.",
+        "ua": "Перед прийомом на роботу треба пройти медогляд на придатність."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-foglalkozasi-megbetegedes",
+      "hu": "foglalkozási megbetegedés",
+      "ua": "професійне захворювання",
+      "example": {
+        "hu": "A halláskárosodás gyakori foglalkozási megbetegedés.",
+        "ua": "Втрата слуху — поширене професійне захворювання."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-zajartalom",
+      "hu": "zajártalom",
+      "ua": "шкода від шуму",
+      "example": {
+        "hu": "A zajártalom lassan és fájdalom nélkül alakul ki.",
+        "ua": "Шкода від шуму розвивається повільно й без болю."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-hallaskarosodas",
+      "hu": "halláskárosodás",
+      "ua": "пошкодження слуху",
+      "example": {
+        "hu": "A halláskárosodás nem gyógyítható.",
+        "ua": "Пошкодження слуху не лікується."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-hallasvizsgalat",
+      "hu": "hallásvizsgálat",
+      "ua": "перевірка слуху",
+      "example": {
+        "hu": "Évente hallásvizsgálatra megyünk.",
+        "ua": "Щороку ходимо на перевірку слуху."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-ergonomia",
+      "hu": "ergonómia",
+      "ua": "ергономіка",
+      "example": {
+        "hu": "A jó ergonómia megelőzi a hátfájást.",
+        "ua": "Добра ергономіка запобігає болю в спині."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-kezi-anyagmozgatas",
+      "hu": "kézi anyagmozgatás",
+      "ua": "ручне переміщення вантажів",
+      "example": {
+        "hu": "Kézi anyagmozgatásnál hajlított térddel, egyenes háttal emelünk.",
+        "ua": "Під час ручного переміщення вантажів піднімаємо із зігнутими колінами й рівною спиною."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-hatfajas",
+      "hu": "hátfájás",
+      "ua": "біль у спині",
+      "example": {
+        "hu": "A hátfájás gyakran rossz emelésből ered.",
+        "ua": "Біль у спині часто виникає через неправильне піднімання."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-megeroltetes",
+      "hu": "megerőltetés",
+      "ua": "перенапруження",
+      "example": {
+        "hu": "A megerőltetés izomsérüléshez vezethet.",
+        "ua": "Перенапруження може призвести до травми мʼязів."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-kepernyos-munkahely",
+      "hu": "képernyős munkahely",
+      "ua": "робоче місце з монітором",
+      "example": {
+        "hu": "Képernyős munkahelyen óránként tíz perc szünet jár.",
+        "ua": "На робочому місці з монітором щогодини належить десять хвилин перерви."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-hoterheles",
+      "hu": "hőterhelés",
+      "ua": "теплове навантаження",
+      "example": {
+        "hu": "Nyáron a csarnokban nagy a hőterhelés.",
+        "ua": "Улітку в цеху велике теплове навантаження."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-folyadekpotlas",
+      "hu": "folyadékpótlás",
+      "ua": "поповнення рідини (пиття)",
+      "example": {
+        "hu": "Melegben fontos a rendszeres folyadékpótlás.",
+        "ua": "У спеку важливо регулярно пити."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-pihenoido",
+      "hu": "pihenőidő",
+      "ua": "час відпочинку",
+      "example": {
+        "hu": "A pihenőidőt nem szabad kihagyni.",
+        "ua": "Час відпочинку не можна пропускати."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-pszichoszocialis-kockazat",
+      "hu": "pszichoszociális kockázat",
+      "ua": "психосоціальний ризик",
+      "example": {
+        "hu": "A pszichoszociális kockázatokat is fel kell mérni.",
+        "ua": "Психосоціальні ризики теж треба оцінювати."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-mentalis-egeszseg",
+      "hu": "mentális egészség",
+      "ua": "психічне здоровʼя",
+      "example": {
+        "hu": "A cég a mentális egészségre is figyel.",
+        "ua": "Компанія дбає й про психічне здоровʼя."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-kezfertotlenito",
+      "hu": "kézfertőtlenítő",
+      "ua": "антисептик для рук",
+      "example": {
+        "hu": "A bejáratnál kézfertőtlenítő van.",
+        "ua": "Біля входу є антисептик для рук."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-higienia",
+      "hu": "higiénia",
+      "ua": "гігієна",
+      "example": {
+        "hu": "Az étkezőben különösen fontos a higiénia.",
+        "ua": "В їдальні особливо важлива гігієна."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-borvedo-krem",
+      "hu": "bőrvédő krém",
+      "ua": "захисний крем для шкіри",
+      "example": {
+        "hu": "Munka előtt bőrvédő krémet kenünk a kezünkre.",
+        "ua": "Перед роботою наносимо на руки захисний крем."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-elsosegelynyujto",
+      "hu": "elsősegélynyújtó",
+      "ua": "відповідальний за першу допомогу",
+      "example": {
+        "hu": "Minden műszakban van képzett elsősegélynyújtó.",
+        "ua": "У кожній зміні є навчений відповідальний за першу допомогу."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-szemmoso-allomas",
+      "hu": "szemmosó állomás",
+      "ua": "станція промивання очей",
+      "example": {
+        "hu": "A szemmosó állomás a savtároló mellett van.",
+        "ua": "Станція промивання очей поруч зі сховищем кислот."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-veszzuhany",
+      "hu": "vészzuhany",
+      "ua": "аварійний душ",
+      "example": {
+        "hu": "Ha vegyszer ömlik rád, állj a vészzuhany alá!",
+        "ua": "Якщо на тебе розлився хімікат, стань під аварійний душ!"
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-ujraelesztes",
+      "hu": "újraélesztés",
+      "ua": "серцево-легенева реанімація",
+      "example": {
+        "hu": "Az újraélesztést a mentők érkezéséig folytatjuk.",
+        "ua": "Реанімацію продовжуємо до приїзду швидкої."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-defibrillator",
+      "hu": "defibrillátor",
+      "ua": "дефібрилятор",
+      "example": {
+        "hu": "A defibrillátor a portán van.",
+        "ua": "Дефібрилятор на прохідній."
+      },
+      "theme": "health",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-health-mikor-kell-mennem-az-alkalmassagi-vizsgalatra",
+      "hu": "Mikor kell mennem az alkalmassági vizsgálatra?",
+      "ua": "Коли мені йти на медогляд?",
+      "theme": "health",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-health-faj-a-hatam-az-emelestol",
+      "hu": "Fáj a hátam az emeléstől.",
+      "ua": "У мене болить спина від піднімання.",
+      "theme": "health",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-health-igyal-vizet-nagy-a-meleg",
+      "hu": "Igyál vizet, nagy a meleg!",
+      "ua": "Пий воду, дуже спекотно!",
+      "theme": "health",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-health-rosszul-vagyok-le-kell-ulnom",
+      "hu": "Rosszul vagyok, le kell ülnöm.",
+      "ua": "Мені погано, треба сісти.",
+      "theme": "health",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-health-hivd-az-elsosegelynyujtot",
+      "hu": "Hívd az elsősegélynyújtót!",
+      "ua": "Поклич відповідального за першу допомогу!",
+      "theme": "health",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-env-kornyezeti-hatas",
+      "hu": "környezeti hatás",
+      "ua": "вплив на довкілля",
+      "example": {
+        "hu": "Minden új gép környezeti hatását felmérjük.",
+        "ua": "Оцінюємо вплив кожної нової машини на довкілля."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-kornyezetvedelmi-engedely",
+      "hu": "környezetvédelmi engedély",
+      "ua": "екологічний дозвіл",
+      "example": {
+        "hu": "A festőüzemnek környezetvédelmi engedélye van.",
+        "ua": "Фарбувальний цех має екологічний дозвіл."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-kornyezetkozpontu-iranyitasi-rendszer",
+      "hu": "környezetközpontú irányítási rendszer",
+      "ua": "система екологічного менеджменту",
+      "example": {
+        "hu": "A környezetközpontú irányítási rendszerünk ISO 14001 szerint működik.",
+        "ua": "Наша система екологічного менеджменту працює за ISO 14001."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-legszennyezo-anyag",
+      "hu": "légszennyező anyag",
+      "ua": "забруднювач повітря",
+      "example": {
+        "hu": "A kémény légszennyező anyagait évente mérik.",
+        "ua": "Забруднювачі повітря з димаря вимірюють щороку."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-kibocsatasi-hatarertek",
+      "hu": "kibocsátási határérték",
+      "ua": "гранично допустимий викид",
+      "example": {
+        "hu": "A gyár betartja a kibocsátási határértékeket.",
+        "ua": "Завод дотримується гранично допустимих викидів."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-elszivas",
+      "hu": "elszívás",
+      "ua": "витяжка",
+      "example": {
+        "hu": "A hegesztőasztal fölött elszívás működik.",
+        "ua": "Над зварювальним столом працює витяжка."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-legszuro",
+      "hu": "légszűrő",
+      "ua": "повітряний фільтр",
+      "example": {
+        "hu": "A légszűrőt havonta cserélik.",
+        "ua": "Повітряний фільтр міняють щомісяця."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-szennyviztisztito",
+      "hu": "szennyvíztisztító",
+      "ua": "очисні споруди",
+      "example": {
+        "hu": "Az üzemi szennyvíz a szennyvíztisztítóba kerül.",
+        "ua": "Виробничі стічні води йдуть на очисні споруди."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-olajfogo",
+      "hu": "olajfogó",
+      "ua": "масловідділювач",
+      "example": {
+        "hu": "Az olajfogót rendszeresen ki kell üríteni.",
+        "ua": "Масловідділювач треба регулярно спорожнювати."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-talajszennyezes",
+      "hu": "talajszennyezés",
+      "ua": "забруднення ґрунту",
+      "example": {
+        "hu": "A kiömlött olaj talajszennyezést okozhat.",
+        "ua": "Розлита олива може спричинити забруднення ґрунту."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-talajviz",
+      "hu": "talajvíz",
+      "ua": "ґрунтові води",
+      "example": {
+        "hu": "Vegyszer nem juthat a talajvízbe.",
+        "ua": "Хімікати не повинні потрапляти в ґрунтові води."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-kiomles",
+      "hu": "kiömlés",
+      "ua": "розлив",
+      "example": {
+        "hu": "Minden kiömlést azonnal jelenteni kell.",
+        "ua": "Про кожен розлив треба негайно повідомити."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-felitato-anyag",
+      "hu": "felitató anyag",
+      "ua": "абсорбент (вбирний матеріал)",
+      "example": {
+        "hu": "A felitató anyag a kármentő tálca mellett van.",
+        "ua": "Абсорбент лежить біля піддона для протікань."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-zajterheles",
+      "hu": "zajterhelés",
+      "ua": "шумове навантаження",
+      "example": {
+        "hu": "Éjjel a zajterhelés nem lépheti túl a határértéket.",
+        "ua": "Уночі шумове навантаження не може перевищувати норму."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-porkibocsatas",
+      "hu": "porkibocsátás",
+      "ua": "викид пилу",
+      "example": {
+        "hu": "A porkibocsátást szűrőkkel csökkentjük.",
+        "ua": "Викид пилу зменшуємо фільтрами."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-energiahatekonysag",
+      "hu": "energiahatékonyság",
+      "ua": "енергоефективність",
+      "example": {
+        "hu": "Az új kompresszor javítja az energiahatékonyságot.",
+        "ua": "Новий компресор покращує енергоефективність."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-vizfogyasztas",
+      "hu": "vízfogyasztás",
+      "ua": "споживання води",
+      "example": {
+        "hu": "Idén tíz százalékkal csökkent a vízfogyasztás.",
+        "ua": "Цього року споживання води зменшилося на десять відсотків."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-suritett-levego",
+      "hu": "sűrített levegő",
+      "ua": "стиснене повітря",
+      "example": {
+        "hu": "A sűrített levegő szivárgása sok energiát pazarol.",
+        "ua": "Витоки стисненого повітря марнують багато енергії."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-karbonlabnyom",
+      "hu": "karbonlábnyom",
+      "ua": "вуглецевий слід",
+      "example": {
+        "hu": "A cég célja a karbonlábnyom csökkentése.",
+        "ua": "Мета компанії — зменшити вуглецевий слід."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-fenntarthatosag",
+      "hu": "fenntarthatóság",
+      "ua": "сталий розвиток",
+      "example": {
+        "hu": "A fenntarthatóság a cég stratégiájának része.",
+        "ua": "Сталий розвиток — частина стратегії компанії."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-kornyezettudatos",
+      "hu": "környezettudatos",
+      "ua": "екологічно свідомий",
+      "example": {
+        "hu": "Légy környezettudatos, kapcsold le a villanyt!",
+        "ua": "Будь екологічно свідомим, вимикай світло!"
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "adj"
+    },
+    {
+      "id": "ehs-env-kornyezeti-kar",
+      "hu": "környezeti kár",
+      "ua": "шкода довкіллю",
+      "example": {
+        "hu": "A környezeti kárt a cégnek kell helyreállítania.",
+        "ua": "Шкоду довкіллю має усунути компанія."
+      },
+      "theme": "env",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-env-ne-ontsd-a-lefolyoba",
+      "hu": "Ne öntsd a lefolyóba!",
+      "ua": "Не виливай у стік!",
+      "theme": "env",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-env-kapcsold-ki-a-gepet-ha-nem-hasznalod",
+      "hu": "Kapcsold ki a gépet, ha nem használod!",
+      "ua": "Вимикай машину, коли нею не користуєшся!",
+      "theme": "env",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-env-szivarog-a-suritett-levego-a-csatlakozonal",
+      "hu": "Szivárog a sűrített levegő a csatlakozónál.",
+      "ua": "Біля зʼєднання витікає стиснене повітря.",
+      "theme": "env",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-env-jelentsd-a-kiomlest-a-kornyezetvedelmi-felelosnek",
+      "hu": "Jelentsd a kiömlést a környezetvédelmi felelősnek!",
+      "ua": "Повідом про розлив відповідальному за екологію!",
+      "theme": "env",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-env-poros-a-levego-nem-mukodik-az-elszivas",
+      "hu": "Poros a levegő, nem működik az elszívás.",
+      "ua": "Повітря запилене, витяжка не працює.",
+      "theme": "env",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-waste-veszelyes-hulladek",
+      "hu": "veszélyes hulladék",
+      "ua": "небезпечні відходи",
+      "example": {
+        "hu": "A veszélyes hulladékot külön gyűjtjük.",
+        "ua": "Небезпечні відходи збираємо окремо."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-nem-veszelyes-hulladek",
+      "hu": "nem veszélyes hulladék",
+      "ua": "звичайні (не небезпечні) відходи",
+      "example": {
+        "hu": "A nem veszélyes hulladék nagy része újrahasznosítható.",
+        "ua": "Більшу частину звичайних відходів можна переробити."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hulladekgyujto-edeny",
+      "hu": "hulladékgyűjtő edény",
+      "ua": "контейнер для відходів",
+      "example": {
+        "hu": "Minden hulladékgyűjtő edényen címke van.",
+        "ua": "На кожному контейнері для відходів є етикетка."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-munkahelyi-gyujtohely",
+      "hu": "munkahelyi gyűjtőhely",
+      "ua": "місце збору відходів біля робочого місця",
+      "example": {
+        "hu": "A munkahelyi gyűjtőhely a gép mellett van.",
+        "ua": "Місце збору відходів — поруч із машиною."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-uzemi-gyujtohely",
+      "hu": "üzemi gyűjtőhely",
+      "ua": "заводський майданчик збору відходів",
+      "example": {
+        "hu": "Az üzemi gyűjtőhely fedett és zárható.",
+        "ua": "Заводський майданчик збору відходів має дах і замикається."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hulladekszallito",
+      "hu": "hulladékszállító",
+      "ua": "перевізник відходів",
+      "example": {
+        "hu": "A hulladékszállító minden kedden jön.",
+        "ua": "Перевізник відходів приїжджає щовівторка."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hulladeknyilvantartas",
+      "hu": "hulladéknyilvántartás",
+      "ua": "облік відходів",
+      "example": {
+        "hu": "A hulladéknyilvántartást naprakészen vezetjük.",
+        "ua": "Облік відходів ведемо без запізнень."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hulladekazonosito-kod",
+      "hu": "hulladékazonosító kód",
+      "ua": "код відходів (EWC)",
+      "example": {
+        "hu": "A hordóra rá kell írni a hulladékazonosító kódot.",
+        "ua": "На бочці треба написати код відходів."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-faradt-olaj",
+      "hu": "fáradt olaj",
+      "ua": "відпрацьована олива",
+      "example": {
+        "hu": "A fáradt olajat zárt hordóban gyűjtjük.",
+        "ua": "Відпрацьовану оливу збираємо в закриту бочку."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-olajos-rongy",
+      "hu": "olajos rongy",
+      "ua": "замаслена ганчірка",
+      "example": {
+        "hu": "Az olajos rongy veszélyes hulladék.",
+        "ua": "Замаслена ганчірка — це небезпечні відходи."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hasznalt-elem",
+      "hu": "használt elem",
+      "ua": "використана батарейка",
+      "example": {
+        "hu": "A használt elemet a portán lévő gyűjtődobozba dobjuk.",
+        "ua": "Використані батарейки кидаємо в скриньку для збору на прохідній."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-forgacs",
+      "hu": "forgács",
+      "ua": "стружка",
+      "example": {
+        "hu": "A forgácsot naponta kiszedjük a gép alól.",
+        "ua": "Стружку щодня виймаємо з-під верстата."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-csomagolasi-hulladek",
+      "hu": "csomagolási hulladék",
+      "ua": "пакувальні відходи",
+      "example": {
+        "hu": "A csomagolási hulladékot bálázzuk.",
+        "ua": "Пакувальні відходи пресуємо в тюки."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-balazogep",
+      "hu": "bálázógép",
+      "ua": "пакувальний прес",
+      "example": {
+        "hu": "A kartont a bálázógépbe tesszük.",
+        "ua": "Картон кладемо в пакувальний прес."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-elektronikai-hulladek",
+      "hu": "elektronikai hulladék",
+      "ua": "електронні відходи",
+      "example": {
+        "hu": "A régi monitor elektronikai hulladék.",
+        "ua": "Старий монітор — це електронні відходи."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-artalmatlanitas",
+      "hu": "ártalmatlanítás",
+      "ua": "знешкодження (утилізація)",
+      "example": {
+        "hu": "A veszélyes hulladék ártalmatlanítását engedélyes cég végzi.",
+        "ua": "Знешкодження небезпечних відходів виконує ліцензована фірма."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-hulladeklerako",
+      "hu": "hulladéklerakó",
+      "ua": "полігон відходів",
+      "example": {
+        "hu": "Minél kevesebb hulladék kerüljön a hulladéklerakóra!",
+        "ua": "Хай якомога менше відходів потрапляє на полігон!"
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-ujrafelhasznalas",
+      "hu": "újrafelhasználás",
+      "ua": "повторне використання",
+      "example": {
+        "hu": "A raklapokat újrafelhasználásra visszaküldjük.",
+        "ua": "Піддони повертаємо для повторного використання."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-waste-szetvalogatni",
+      "hu": "szétválogatni",
+      "ua": "розсортувати",
+      "example": {
+        "hu": "A hulladékot ott kell szétválogatni, ahol keletkezik.",
+        "ua": "Відходи треба сортувати там, де вони утворюються."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-waste-keletkezni",
+      "hu": "keletkezni",
+      "ua": "утворюватися",
+      "example": {
+        "hu": "Naponta két konténernyi hulladék keletkezik.",
+        "ua": "Щодня утворюється два контейнери відходів."
+      },
+      "theme": "waste",
+      "level": 1,
+      "pos": "verb"
+    },
+    {
+      "id": "ehs-waste-melyik-kontenerbe-kerul-ez",
+      "hu": "Melyik konténerbe kerül ez?",
+      "ua": "У який контейнер це кидати?",
+      "theme": "waste",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-waste-ez-veszelyes-hulladek-ne-dobd-a-kommunalisba",
+      "hu": "Ez veszélyes hulladék, ne dobd a kommunálisba!",
+      "ua": "Це небезпечні відходи, не викидай їх у побутові!",
+      "theme": "waste",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-waste-megtelt-a-forgacsos-kontener",
+      "hu": "Megtelt a forgácsos konténer.",
+      "ua": "Контейнер для стружки заповнений.",
+      "theme": "waste",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-waste-ird-ra-a-hordora-a-datumot",
+      "hu": "Írd rá a hordóra a dátumot!",
+      "ua": "Напиши на бочці дату!",
+      "theme": "waste",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-waste-a-papirt-es-a-foliat-kulon-gyujtjuk",
+      "hu": "A papírt és a fóliát külön gyűjtjük.",
+      "ua": "Папір і плівку збираємо окремо.",
+      "theme": "waste",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-audit-majdnem-baleset",
+      "hu": "majdnem baleset",
+      "ua": "ледь не нещасний випадок (near miss)",
+      "example": {
+        "hu": "A majdnem balesetet is jelenteni kell.",
+        "ua": "Про випадки, що ледь не стали нещасними, теж треба повідомляти."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-munkabaleseti-jegyzokonyv",
+      "hu": "munkabaleseti jegyzőkönyv",
+      "ua": "акт про нещасний випадок на виробництві",
+      "example": {
+        "hu": "A munkabaleseti jegyzőkönyvet a munkavédelmi szakember tölti ki.",
+        "ua": "Акт про нещасний випадок заповнює фахівець з охорони праці."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-veszelyes-helyzet",
+      "hu": "veszélyes helyzet",
+      "ua": "небезпечна ситуація",
+      "example": {
+        "hu": "Ha veszélyes helyzetet látsz, szólj azonnal!",
+        "ua": "Якщо бачиш небезпечну ситуацію, одразу скажи!"
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-gyokerok",
+      "hu": "gyökérok",
+      "ua": "першопричина",
+      "example": {
+        "hu": "A kivizsgálás célja a gyökérok megtalálása.",
+        "ua": "Мета розслідування — знайти першопричину."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-helyesbito-intezkedes",
+      "hu": "helyesbítő intézkedés",
+      "ua": "коригувальна дія",
+      "example": {
+        "hu": "Minden hiányosságra helyesbítő intézkedést határozunk meg.",
+        "ua": "Для кожного недоліку визначаємо коригувальну дію."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-megelozo-intezkedes",
+      "hu": "megelőző intézkedés",
+      "ua": "запобіжний захід",
+      "example": {
+        "hu": "A megelőző intézkedés olcsóbb, mint egy baleset.",
+        "ua": "Запобіжний захід дешевший за нещасний випадок."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-kiesett-munkanap",
+      "hu": "kiesett munkanap",
+      "ua": "втрачений робочий день",
+      "example": {
+        "hu": "Idén nem volt kiesett munkanappal járó baleset.",
+        "ua": "Цього року не було нещасних випадків із втратою робочих днів."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-biztonsagi-bejaras",
+      "hu": "biztonsági bejárás",
+      "ua": "обхід з безпеки",
+      "example": {
+        "hu": "A vezetőség havonta biztonsági bejárást tart.",
+        "ua": "Керівництво щомісяця проводить обхід з безпеки."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-belso-audit",
+      "hu": "belső audit",
+      "ua": "внутрішній аудит",
+      "example": {
+        "hu": "A belső audit jövő héten lesz.",
+        "ua": "Внутрішній аудит буде наступного тижня."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-auditor",
+      "hu": "auditor",
+      "ua": "аудитор",
+      "example": {
+        "hu": "Az auditor a dokumentumokat is átnézi.",
+        "ua": "Аудитор переглядає й документи."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-nemmegfeleloseg",
+      "hu": "nemmegfelelőség",
+      "ua": "невідповідність",
+      "example": {
+        "hu": "Az audit két nemmegfelelőséget talált.",
+        "ua": "Аудит виявив дві невідповідності."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-jogszabaly",
+      "hu": "jogszabály",
+      "ua": "закон, нормативний акт",
+      "example": {
+        "hu": "A jogszabály előírja az éves oktatást.",
+        "ua": "Закон вимагає щорічного інструктажу."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-munkavedelmi-hatosag",
+      "hu": "munkavédelmi hatóság",
+      "ua": "державний нагляд з охорони праці",
+      "example": {
+        "hu": "Súlyos balesetnél a munkavédelmi hatóság is vizsgálódik.",
+        "ua": "Тяжкий нещасний випадок розслідує й державний нагляд з охорони праці."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-fotodokumentacio",
+      "hu": "fotódokumentáció",
+      "ua": "фотофіксація",
+      "example": {
+        "hu": "A helyszínről fotódokumentáció készül.",
+        "ua": "На місці роблять фотофіксацію."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-ismetlodes",
+      "hu": "ismétlődés",
+      "ua": "повторення (випадку)",
+      "example": {
+        "hu": "Az intézkedés célja, hogy megakadályozza az ismétlődést.",
+        "ua": "Мета заходу — не допустити повторення."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-balesetmegelozes",
+      "hu": "balesetmegelőzés",
+      "ua": "запобігання нещасним випадкам",
+      "example": {
+        "hu": "A balesetmegelőzésről minden hónapban rövid megbeszélést tartunk.",
+        "ua": "Про запобігання нещасним випадкам щомісяця проводимо коротку нараду."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-biztonsagi-kultura",
+      "hu": "biztonsági kultúra",
+      "ua": "культура безпеки",
+      "example": {
+        "hu": "A jó biztonsági kultúrában mindenki szól, ha veszélyt lát.",
+        "ua": "У добрій культурі безпеки кожен каже, коли бачить небезпеку."
+      },
+      "theme": "audit",
+      "level": 1,
+      "pos": "noun"
+    },
+    {
+      "id": "ehs-audit-majdnem-leesett-a-raklap-a-polcrol",
+      "hu": "Majdnem leesett a raklap a polcról.",
+      "ua": "Піддон ледь не впав з полиці.",
+      "theme": "audit",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-audit-ki-volt-a-tanu",
+      "hu": "Ki volt a tanú?",
+      "ua": "Хто був свідком?",
+      "theme": "audit",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-audit-mi-volt-a-baleset-oka",
+      "hu": "Mi volt a baleset oka?",
+      "ua": "Що було причиною нещасного випадку?",
+      "theme": "audit",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-audit-hataridore-lezartuk-az-intezkedeseket",
+      "hu": "Határidőre lezártuk az intézkedéseket.",
+      "ua": "Ми вчасно закрили всі заходи.",
+      "theme": "audit",
+      "level": 2,
+      "pos": "phrase"
+    },
+    {
+      "id": "ehs-audit-az-auditor-a-veszhelyzeti-tervrol-is-kerdezni-fog",
+      "hu": "Az auditor a vészhelyzeti tervről is kérdezni fog.",
+      "ua": "Аудитор питатиме й про план дій у надзвичайній ситуації.",
+      "theme": "audit",
+      "level": 2,
+      "pos": "phrase"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "ehs-d01",
+      "title": "Biztonsági bejárás",
+      "level": 3,
+      "lines": [
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "Jó reggelt! Biztonsági bejárást tartunk, megnézzük a szerelősort.",
+          "ua": "Доброго ранку! Ми проводимо обхід з безпеки, подивимося складальну лінію."
+        },
+        {
+          "who": "Műszakvezető",
+          "hu": "Jó reggelt! Rendben, kezdjük a raktárnál.",
+          "ua": "Доброго ранку! Гаразд, почнімо зі складу."
+        },
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "A gyalogos útvonalon raklapok állnak. Ezeket még ma el kell vinni.",
+          "ua": "На пішохідному маршруті стоять піддони. Їх треба прибрати ще сьогодні."
+        },
+        {
+          "who": "Műszakvezető",
+          "hu": "Igaz, reggel jött a szállítmány. Szólok a targoncásnak.",
+          "ua": "Правда, зранку прийшла поставка. Скажу водієві навантажувача."
+        },
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "A hegesztőnél pedig nincs bekapcsolva az elszívás.",
+          "ua": "А в зварювальника не ввімкнена витяжка."
+        },
+        {
+          "who": "Műszakvezető",
+          "hu": "Azonnal bekapcsolom, és felírjuk a hiányosságot.",
+          "ua": "Зараз увімкну, і запишемо недолік."
+        }
+      ],
+      "question": {
+        "q": "Що стоїть на пішохідному маршруті?",
+        "options": [
+          "Піддони",
+          "Бочки з оливою",
+          "Візок зі стружкою",
+          "Зварювальний апарат"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "ehs-d02",
+      "title": "Kiömlött olaj",
+      "level": 3,
+      "lines": [
+        {
+          "who": "Dolgozó",
+          "hu": "Szia, a kettes gépnél kiömlött vagy öt liter olaj.",
+          "ua": "Привіт, біля другої машини розлилося десь пʼять літрів оливи."
+        },
+        {
+          "who": "Környezetvédelmi felelős",
+          "hu": "Nem folyt bele a lefolyóba?",
+          "ua": "У стік не затекло?"
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Nem, felitató anyaggal körbevettük.",
+          "ua": "Ні, ми обклали все абсорбентом."
+        },
+        {
+          "who": "Környezetvédelmi felelős",
+          "hu": "Nagyon jó. Az olajos anyagot tegyétek a veszélyes hulladékos hordóba.",
+          "ua": "Дуже добре. Замаслений матеріал покладіть у бочку для небезпечних відходів."
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Rendben. Kell jelentést írni?",
+          "ua": "Гаразд. Треба писати звіт?"
+        },
+        {
+          "who": "Környezetvédelmi felelős",
+          "hu": "Igen, és nézzük meg azt is, miért szivárgott a gép.",
+          "ua": "Так, і подивімося також, чому машина протекла."
+        }
+      ],
+      "question": {
+        "q": "Куди покласти використаний абсорбент?",
+        "options": [
+          "У бочку для небезпечних відходів",
+          "У побутове сміття",
+          "У каналізацію",
+          "У контейнер для картону"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "ehs-d03",
+      "title": "Az üzemorvosnál",
+      "level": 3,
+      "lines": [
+        {
+          "who": "Üzemorvos",
+          "hu": "Jó napot! Időszakos alkalmassági vizsgálatra jött?",
+          "ua": "Добрий день! Ви на періодичний медогляд?"
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Igen. A présgépnél dolgozom, ott nagy a zaj.",
+          "ua": "Так. Я працюю біля преса, там дуже шумно."
+        },
+        {
+          "who": "Üzemorvos",
+          "hu": "Egész műszakban viseli a fülvédőt?",
+          "ua": "Ви носите навушники всю зміну?"
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Általában igen, de néha leveszem, mert melegem van.",
+          "ua": "Зазвичай так, але іноді знімаю, бо мені жарко."
+        },
+        {
+          "who": "Üzemorvos",
+          "hu": "A hallásvizsgálat enyhe romlást mutat. Mindig viselje!",
+          "ua": "Перевірка слуху показує невелике погіршення. Носіть їх завжди!"
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Értem. Kaphatok füldugót is?",
+          "ua": "Зрозуміло. А можна ще й беруші?"
+        }
+      ],
+      "question": {
+        "q": "Що показала перевірка слуху?",
+        "options": [
+          "Невелике погіршення",
+          "Слух у нормі",
+          "Повну втрату слуху",
+          "Результату ще нема"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "ehs-d04",
+      "title": "Új tisztítószer",
+      "level": 3,
+      "lines": [
+        {
+          "who": "Dolgozó",
+          "hu": "Ezt az új tisztítószert kaptuk. Kell hozzá valami védőeszköz?",
+          "ua": "Ми отримали цей новий миючий засіб. Потрібен для нього якийсь захист?"
+        },
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "Nézzük meg a biztonsági adatlapot. Maró hatású, tehát védőszemüveg és vegyszerálló kesztyű kell.",
+          "ua": "Подивімося паспорт безпеки. Він їдкий, тож потрібні захисні окуляри й хімічно стійкі рукавиці."
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "Hígíthatom vízzel egy üdítős palackban?",
+          "ua": "Можна розвести його водою в пляшці з-під напою?"
+        },
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "Nem! Csak felcímkézett edényt használj, soha ne élelmiszeres palackot.",
+          "ua": "Ні! Користуйся лише промаркованою ємністю, ніколи не пляшкою з-під харчів."
+        },
+        {
+          "who": "Dolgozó",
+          "hu": "És ha a bőrömre kerül?",
+          "ua": "А якщо потрапить на шкіру?"
+        },
+        {
+          "who": "Munkavédelmi szakember",
+          "hu": "Azonnal mosd le bő vízzel, és szólj az elsősegélynyújtónak.",
+          "ua": "Одразу змий великою кількістю води й скажи відповідальному за першу допомогу."
+        }
+      ],
+      "question": {
+        "q": "Які засоби захисту потрібні для нового засобу?",
+        "options": [
+          "Захисні окуляри й хімічно стійкі рукавиці",
+          "Лише каска",
+          "Беруші",
+          "Жодних, він безпечний"
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "ehs-t01",
+      "title": "A veszélyes hulladék útja",
+      "level": 3,
+      "hu": "A gyárban sokféle veszélyes hulladék keletkezik: fáradt olaj, olajos rongy, festékes flakonok és használt szűrők. Ezeket nem szabad a kommunális hulladékkal összekeverni.\nA dolgozók a hulladékot a munkahelyi gyűjtőhelyen, címkézett edényekben gyűjtik. Az edényen szerepel a hulladék neve, a hulladékazonosító kód és a gyűjtés kezdetének dátuma.\nAz edények innen az üzemi gyűjtőhelyre kerülnek, amely fedett, zárható, és kármentővel van ellátva. Végül engedéllyel rendelkező cég szállítja el és ártalmatlanítja a hulladékot, a mennyiséget pedig beírjuk a nyilvántartásba.",
+      "ua": "На заводі утворюється багато видів небезпечних відходів: відпрацьована олива, замаслені ганчірки, пляшки з-під фарби й використані фільтри. Їх не можна змішувати з побутовими відходами.\nПрацівники збирають відходи на місці збору біля робочого місця, у промаркованих ємностях. На ємності вказано назву відходів, код відходів і дату початку збору.\nЗвідти ємності потрапляють на заводський майданчик збору, який має дах, замикається й обладнаний піддонами для протікань. Зрештою ліцензована фірма вивозить і знешкоджує відходи, а кількість ми записуємо в облік.",
+      "questions": [
+        {
+          "q": "З чим не можна змішувати небезпечні відходи?",
+          "options": [
+            "З побутовими відходами",
+            "З металобрухтом",
+            "З водою",
+            "З папером"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Що пишуть на ємності?",
+          "options": [
+            "Назву відходів, код і дату",
+            "Лише імʼя працівника",
+            "Ціну утилізації",
+            "Нічого"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Хто вивозить відходи із заводу?",
+          "options": [
+            "Ліцензована фірма",
+            "Працівники самі",
+            "Пожежна служба",
+            "Ніхто, їх спалюють на місці"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "ehs-t02",
+      "title": "Zaj a munkahelyen",
+      "level": 3,
+      "hu": "A zaj az egyik leggyakoribb ártalom a gyárakban. A hallás lassan romlik, és a károsodás nem gyógyítható, ezért a megelőzés a legfontosabb.\n80 decibel felett a munkáltató hallásvédőt biztosít, 85 decibel felett pedig kötelező viselni. A füldugót tiszta kézzel, mélyen kell behelyezni.\nA dolgozók évente hallásvizsgálaton vesznek részt az üzemorvosnál. Ha a vizsgálat romlást mutat, megnézzük, hol lehet csendesebbé tenni a gépeket, vagy rövidebb ideig dolgozni a zajban.",
+      "ua": "Шум — одна з найпоширеніших шкідливостей на заводах. Слух погіршується повільно, а пошкодження не лікується, тому найважливіше — запобігання.\nПонад 80 децибел роботодавець видає засоби захисту слуху, а понад 85 децибел їх обовʼязково носити. Беруші треба вставляти чистими руками й глибоко.\nПрацівники щороку проходять перевірку слуху в заводського лікаря. Якщо перевірка показує погіршення, дивимося, де можна зробити машини тихішими або менше часу працювати в шумі.",
+      "questions": [
+        {
+          "q": "Від якого рівня шуму засоби захисту слуху обовʼязково носити?",
+          "options": [
+            "Понад 85 децибел",
+            "Понад 50 децибел",
+            "Лише понад 120 децибел",
+            "Завжди, навіть у тиші"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Як правильно вставляти беруші?",
+          "options": [
+            "Чистими руками й глибоко",
+            "Неглибоко, щоб не боліло",
+            "У рукавицях",
+            "Лише в одне вухо"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Що роблять, якщо слух погіршився?",
+          "options": [
+            "Шукають, як зменшити шум або час у шумі",
+            "Нічого",
+            "Видають другу каску",
+            "Переводять на нічну зміну"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "ehs-t03",
+      "title": "Kézi anyagmozgatás",
+      "level": 3,
+      "hu": "A raktárban és a gyártásban sokat emelünk kézzel. A rossz emelés a hátfájás leggyakoribb oka.\nEmelés előtt nézd meg, milyen nehéz a teher, és ha túl nehéz, kérj segítséget vagy használj emelőeszközt. Hajlítsd be a térded, tartsd egyenesen a hátad, a terhet pedig tartsd közel a testedhez.\nEmelés közben ne csavard el a törzsed, inkább a lábaddal fordulj. A rendszeres szünet és a mozgás is segít megelőzni a megerőltetést.",
+      "ua": "На складі й у виробництві ми багато піднімаємо руками. Неправильне піднімання — найчастіша причина болю в спині.\nПеред підніманням перевір, наскільки важкий вантаж, а якщо він заважкий, попроси допомоги або скористайся підйомним пристроєм. Зігни коліна, тримай спину рівно, а вантаж тримай близько до тіла.\nПід час піднімання не скручуй тулуб, краще повертайся, переступаючи ногами. Регулярні перерви й рух теж допомагають запобігти перенапруженню.",
+      "questions": [
+        {
+          "q": "Що найчастіше спричиняє біль у спині на роботі?",
+          "options": [
+            "Неправильне піднімання",
+            "Холод",
+            "Шум",
+            "Довге сидіння в їдальні"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Що робити, якщо вантаж заважкий?",
+          "options": [
+            "Попросити допомоги або взяти підйомний пристрій",
+            "Підняти дуже швидко",
+            "Тягнути по підлозі",
+            "Підняти однією рукою"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Як тримати вантаж?",
+          "options": [
+            "Близько до тіла",
+            "На витягнутих руках",
+            "Над головою",
+            "Збоку, однією рукою"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}
