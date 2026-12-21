@@ -53,7 +53,7 @@ const MODELS: [string, string][] = [
 ];
 
 const IRREGULAR_HU: [string, string][] = [
-  ["lenni", "бути"], ["menni", "іти, їхати"], ["jönni", "приходити"], ["enni", "їсти"], ["inni", "пити"],
+  ["lenni", "бути"], ["menni", "іти, їхати (туди)"], ["jönni", "іти, їхати сюди"], ["enni", "їсти"], ["inni", "пити"],
   ["venni", "купувати; брати"], ["vinni", "нести, везти"], ["tenni", "класти; робити"], ["hinni", "вірити"],
 ];
 

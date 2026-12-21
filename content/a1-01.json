@@ -98,8 +98,8 @@
     { "id": "a1-01-hideg", "type": "word", "hu": "hideg", "ua": "холодний", "pos": "adj", "harmony": "front", "tags": ["grad"] },
     { "id": "a1-01-zold", "type": "word", "hu": "zöld", "ua": "зелений", "pos": "adj", "harmony": "front_rounded", "tags": ["grad"] },
 
-    {"id": "a1-01-menni", "type": "word", "hu": "menni", "ua": "іти, їхати", "pos": "verb", "harmony": "front", "example": {"hu": "Hazamegyek.", "ua": "Я йду додому."}},
-    {"id": "a1-01-jonni", "type": "word", "hu": "jönni", "ua": "приходити", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Jövök!", "ua": "Іду! (вже йду до вас)"}},
+    {"id": "a1-01-menni", "type": "word", "hu": "menni", "ua": "іти, їхати (туди)", "pos": "verb", "harmony": "front", "example": {"hu": "Hazamegyek.", "ua": "Я йду додому."}},
+    {"id": "a1-01-jonni", "type": "word", "hu": "jönni", "ua": "іти, їхати сюди; приходити", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Jön a busz.", "ua": "Їде автобус (сюди, до нас)."}},
     {"id": "a1-01-enni", "type": "word", "hu": "enni", "ua": "їсти", "pos": "verb", "harmony": "front", "forms": {"stem": "ev"}, "example": {"hu": "Eszem egy almát.", "ua": "Я їм яблуко."}, "tags": ["partpast", "partpres", "nominal"]},
     {"id": "a1-01-inni", "type": "word", "hu": "inni", "ua": "пити", "pos": "verb", "harmony": "back", "forms": {"stem": "iv"}, "example": {"hu": "Iszom egy kávét.", "ua": "Я пʼю каву."}, "tags": ["partpast", "partpres", "nominal", "exception"]},
     {"id": "a1-01-aludni", "type": "word", "hu": "aludni", "ua": "спати", "pos": "verb", "harmony": "back", "example": {"hu": "Jól aludtam.", "ua": "Я добре спав."}, "forms": {"stem": "alv"}, "tags": ["partpast", "partpres", "nominal"], "conj": {"stem": "alsz", "pastStem": "alud", "past": "t", "ik": true}},
