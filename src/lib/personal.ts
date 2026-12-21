@@ -5,6 +5,7 @@ import { autoNote } from "./sentences";
 import { getGating } from "./settings";
 import metal from "@content/personal/metal-detecting.json";
 import fire from "@content/personal/fire-safety.json";
+import ehs from "@content/personal/ehs.json";
 
 /**
  * Personal topics ("Персональні"): small self-contained vocabularies for the
@@ -67,7 +68,7 @@ export interface PTopic {
   texts: PText[];
 }
 
-export const topics: PTopic[] = [metal as PTopic, fire as PTopic];
+export const topics: PTopic[] = [metal as PTopic, fire as PTopic, ehs as PTopic];
 export const topicById = (id: string) => topics.find((t) => t.id === id);
 
 const owner = new Map<string, PTopic>();

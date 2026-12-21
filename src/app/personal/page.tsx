@@ -43,7 +43,9 @@ export default function PersonalPage() {
                   {t.titleHu}
                 </span>
               </span>
-              <span className="muted">{s ? `${s.seen} / ${s.total}` : "…"}</span>
+              <span className="muted" style={{ whiteSpace: "nowrap", marginLeft: 8 }}>
+                {s ? `${s.seen} / ${s.total}` : "…"}
+              </span>
             </div>
             <div className="pbar">
               <i style={{ width: `${s && s.total ? (s.seen / s.total) * 100 : 0}%` }} />
@@ -56,7 +58,7 @@ export default function PersonalPage() {
         );
       })}
       <p className="muted" style={{ fontSize: 14 }}>
-        ⚠ — термін, у якому автор не впевнений: варто перевірити з носієм чи в музеї, перш ніж покладатися на нього. Контент тем лежить у файлах <code>content/personal/</code> і легко редагується.
+        ⚠ — термін, у якому автор не впевнений: варто перевірити з носієм мови чи фахівцем, перш ніж покладатися на нього. Контент тем лежить у файлах <code>content/personal/</code> і легко редагується.
       </p>
       <Link href="/" className="btn ghost" style={{ marginTop: 8 }}>
         На головну

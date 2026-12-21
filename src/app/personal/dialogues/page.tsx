@@ -108,7 +108,7 @@ export default function PersonalDialoguesPage() {
       <div className="row">
         <span className="muted">{topic.icon} Діалоги · {deal.kind === "question" ? "прочитай і дай відповідь" : "яка репліка пропущена?"}</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted" style={{ whiteSpace: "nowrap", marginLeft: 8 }}>
           {i + 1} / {queue.length}
         </span>
       </div>
