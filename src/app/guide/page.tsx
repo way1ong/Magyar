@@ -1,149 +1,118 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import guide from "@content/guide.json";
-import { allPatterns, patternShort } from "@/lib/content";
-import { ConjTables, conjGuideText } from "@/components/ConjGuide";
-import { grammarSections } from "@/components/GrammarTables";
-import { SuffixNoteBody } from "@/components/SuffixMore";
-import { suffixNote } from "@/lib/suffixnotes";
+import { useRouter } from "next/navigation";
+import { allPatterns } from "@/lib/content";
+import { addRecent, goTo, recentEntries, specifics, takeQuery, terms, type GuideTarget, type RecentEntry } from "@/lib/guide";
+import { GuideResults, type Hit } from "@/components/GuideSearch";
 
-interface Example {
-  hu: string;
-  ua: string;
-}
+/** Shortcuts to what is looked up most often, one tap from «Ще». */
+const TILES: { icon: string; title: string; hint: string; target: GuideTarget }[] = [
+  { icon: "⚡", title: "Неправильні дієслова", hint: "lenni, menni, jönni, enni, inni…", target: { href: "/guide/verbs", view: "irregular" } },
+  { icon: "📋", title: "Відмінки", hint: "-t, -ban, -ba, -ból… на трьох словах", target: { href: "/guide/tables", view: "cases" } },
+  { icon: "🧭", title: "Суфікси місця", hint: "де? куди? звідки? 3 × 3", target: { href: "/guide/suffixes", view: "local" } },
+  { icon: "👤", title: "Присвійні", hint: "házam, házad, háza…", target: { href: "/guide/tables", view: "possessive" } },
+  { icon: "⏪", title: "Минулий час", hint: "-t чи -ott: три групи", target: { href: "/guide/verbs", view: "past" } },
+  { icon: "❗", title: "Наказовий спосіб", hint: "várj, nézz, fizess, menj el", target: { href: "/guide/verbs", view: "imp" } },
+];
 
-function Examples({ items }: { items: Example[] }) {
-  return (
-    <ul className="guide-ex">
-      {items.map((e) => (
-        <li key={e.hu}>
-          <b lang="hu">{e.hu}</b> — {e.ua}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const SECTIONS = [
+  { href: "/guide/verbs", icon: "🏃", title: "Дієслова", hint: "часи й способи, неправильні, будь-яке дієслово" },
+  { href: "/guide/tables", icon: "📊", title: "Таблиці", hint: "алфавіт, відмінки, присвійні, займенники, числа, час" },
+  { href: "/guide/suffixes", icon: "🧩", title: "Суфікси", hint: `${allPatterns.length} суфіксів за групами` },
+  { href: "/guide/specifics", icon: "🆚", title: "Чим угорська не схожа на українську", hint: `${specifics.length} особливостей` },
+  { href: "/guide/terms", icon: "📘", title: "Словник термінів", hint: `${terms.length} термінів: основа, відмінок, артикль…` },
+];
 
 /**
- * Reference: how Hungarian differs from Ukrainian, and the grammar terms the
- * exercises use, plus the alphabet and grammar tables. Content lives in
- * content/guide.json and components/GrammarTables.tsx. The sections are
- * collapsible (closed by default, forced open while searching); the browser
- * keeps a <details> toggle, so nothing is stored.
+ * The reference hub: one search over everything, shortcuts, the places opened
+ * last, and the five sections, each on its own page (lib/guide.ts).
  */
 export default function GuidePage() {
+  const router = useRouter();
   const [q, setQ] = useState("");
-  const needle = q.trim().toLowerCase();
-  const hit = (...texts: string[]) => !needle || texts.some((t) => t.toLowerCase().includes(needle));
+  const [recent, setRecent] = useState<RecentEntry[]>([]);
 
-  const specifics = guide.specifics.filter((s) =>
-    hit(s.title, s.text, ...s.examples.flatMap((e) => [e.hu, e.ua]))
-  );
-  const terms = guide.terms.filter((t) =>
-    hit(t.term, t.def, t.diff ?? "", ...t.examples.flatMap((e) => [e.hu, e.ua]))
-  );
-  const suffixes = allPatterns.filter((p) =>
-    hit(p.name, patternShort(p), p.meaning, ...(suffixNote(p.id)?.text ?? []), ...p.examples.flatMap((e) => [e.result, e.ua]))
-  );
-  const tables = grammarSections().filter((t) => hit(t.title, t.text));
-  const conjNotes = guide.conjugation.filter((c) => hit(c.title, c.text));
-  const conjTables = hit("дієвідміна дієслово відміна", conjGuideText());
+  useEffect(() => {
+    setRecent(recentEntries());
+    const saved = takeQuery();
+    if (saved) setQ(saved);
+  }, []);
+
+  const openHit = (h: Hit) => {
+    addRecent({ ...h.target, label: h.recent });
+    goTo(h.target, router.push, q);
+  };
+  const searching = q.trim().length > 0;
 
   return (
     <>
       <h1 className="title">Довідка</h1>
       <input
         id="guide-search"
+        type="search"
         className="dictation-input"
         style={{ fontSize: 17, marginBottom: 14 }}
-        placeholder="Пошук: суфікс, артикль, gy…"
+        placeholder="Пошук: mész, -ból, артикль, наказ…"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
         aria-label="Пошук у довідці"
       />
 
-      <details className="guide-section" open={!!needle || undefined}>
-      <summary><h2 className="guide-h2">Чим угорська не схожа на українську <span className="muted">({specifics.length})</span></h2></summary>
-      {specifics.length === 0 && <p className="muted">Нічого не знайдено.</p>}
-      {specifics.map((s) => (
-        <details key={s.id} className="guide-item" open={!!needle}>
-          <summary>{s.title}</summary>
-          <p>{s.text}</p>
-          <Examples items={s.examples} />
-        </details>
-      ))}
-
-      </details>
-
-      <details className="guide-section" open={!!needle || undefined}>
-      <summary><h2 className="guide-h2">Алфавіт і таблиці <span className="muted">({tables.length})</span></h2></summary>
-      {tables.length === 0 && <p className="muted">Нічого не знайдено.</p>}
-      {tables.map((t) => (
-        <details key={t.key} className="guide-item" open={!!needle}>
-          <summary>{t.title}</summary>
-          {t.body}
-        </details>
-      ))}
-      </details>
-
-      <details className="guide-section" open={!!needle || undefined}>
-      <summary><h2 className="guide-h2">Словник термінів <span className="muted">({terms.length})</span></h2></summary>
-      {terms.length === 0 && <p className="muted">Нічого не знайдено.</p>}
-      {terms.map((t) => (
-        <details key={t.term} className="guide-item" open={!!needle}>
-          <summary>{t.term}</summary>
-          <p>{t.def}</p>
-          <Examples items={t.examples} />
-          {t.diff && (
-            <p className="guide-diff">
-              <span className="muted">Відмінність від української: </span>
-              {t.diff}
-            </p>
-          )}
-        </details>
-      ))}
-
-      </details>
-
-      <details className="guide-section" open={!!needle || undefined}>
-      <summary><h2 className="guide-h2">Суфікси в застосунку <span className="muted">({suffixes.length})</span></h2></summary>
-      {suffixes.length === 0 && <p className="muted">Нічого не знайдено.</p>}
-      {suffixes.map((p) => (
-        <details key={p.id} className="guide-item" open={!!needle}>
-          <summary>
-            <span>
-              <b lang="hu">{p.name}</b> — {patternShort(p)}
-            </span>
-          </summary>
-          <p>{p.meaning}</p>
-          <div className="why" style={{ marginBottom: 8 }}>
-            <SuffixNoteBody pattern={p} />
+      {searching ? (
+        <GuideResults query={q} onGo={openHit} />
+      ) : (
+        <>
+          <h2 className="guide-h2">Часто потрібне</h2>
+          <div className="guide-tiles">
+            {TILES.map((t) => (
+              <button key={t.title} type="button" className="guide-tile" onClick={() => goTo(t.target, router.push)}>
+                <span className="ic" aria-hidden>
+                  {t.icon}
+                </span>
+                <b>{t.title}</b>
+                <small>{t.hint}</small>
+              </button>
+            ))}
           </div>
-          <Examples items={p.examples.slice(0, 5).map((e) => ({ hu: e.result, ua: e.ua }))} />
-        </details>
-      ))}
-      </details>
 
-      <details className="guide-section" open={!!needle || undefined}>
-      <summary><h2 className="guide-h2">Дієвідміна <span className="muted">({conjNotes.length + (conjTables ? 1 : 0)})</span></h2></summary>
-      {conjNotes.length === 0 && !conjTables && <p className="muted">Нічого не знайдено.</p>}
-      {conjNotes.map((c) => (
-        <details key={c.title} className="guide-item" open={!!needle}>
-          <summary>{c.title}</summary>
-          <p>{c.text}</p>
-        </details>
-      ))}
-      {conjTables && (
-        <details className="guide-item" open={!!needle}>
-          <summary>Таблиці: закінчення, зразки, неправильні дієслова</summary>
-          <ConjTables />
-        </details>
+          {recent.length > 0 && (
+            <>
+              <h2 className="guide-h2">Останні</h2>
+              <div className="chips">
+                {recent.map((r) => (
+                  <button key={r.label} type="button" onClick={() => goTo(r, router.push)}>
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          <h2 className="guide-h2">Розділи</h2>
+          <nav className="guide-menu" aria-label="Розділи довідки">
+            {SECTIONS.map((s) => (
+              <Link key={s.href} href={s.href}>
+                <span className="ic" aria-hidden>
+                  {s.icon}
+                </span>
+                <span>
+                  <b>{s.title}</b>
+                  <small>{s.hint}</small>
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </>
       )}
-      </details>
 
-      <Link href="/settings" className="btn ghost" style={{ marginTop: 20 }}>← Назад до «Ще»</Link>
+      <Link href="/settings" className="btn ghost" style={{ marginTop: 20 }}>
+        ← Назад до «Ще»
+      </Link>
     </>
   );
 }

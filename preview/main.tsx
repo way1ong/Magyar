@@ -17,6 +17,11 @@ import StatsPage from "@/app/stats/page";
 import DictationPage from "@/app/dictation/page";
 import BossPage from "@/app/boss/page";
 import GuidePage from "@/app/guide/page";
+import GuideVerbsPage from "@/app/guide/verbs/page";
+import GuideTablesPage from "@/app/guide/tables/page";
+import GuideSuffixesPage from "@/app/guide/suffixes/page";
+import GuideSpecificsPage from "@/app/guide/specifics/page";
+import GuideTermsPage from "@/app/guide/terms/page";
 import SettingsPage from "@/app/settings/page";
 import PersonalPage from "@/app/personal/page";
 import PersonalTopicPage from "@/app/personal/topic/page";
@@ -46,6 +51,11 @@ const PAGES: Record<string, ComponentType> = {
   "/dictation": DictationPage,
   "/boss": BossPage,
   "/guide": GuidePage,
+  "/guide/verbs": GuideVerbsPage,
+  "/guide/tables": GuideTablesPage,
+  "/guide/suffixes": GuideSuffixesPage,
+  "/guide/specifics": GuideSpecificsPage,
+  "/guide/terms": GuideTermsPage,
   "/settings": SettingsPage,
   "/personal": PersonalPage,
   "/personal/topic": PersonalTopicPage,
