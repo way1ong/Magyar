@@ -7,7 +7,7 @@ import {
   addRecent, conjCards, irregular, IRREGULAR_VERBS, MODEL_VERBS, remember, remembered, takeTarget, VERB_VIEWS, verbItem,
   verbViewTitle, type VerbView,
 } from "@/lib/guide";
-import { Chips, GuideBottom, GuideTop, useFocus } from "@/components/GuideUI";
+import { Chips, GuideBottom, GuideTop, Hu, useFocus } from "@/components/GuideUI";
 import { ConjCardView, EndingsTable, SampleForms, VerbForms } from "@/components/ConjGuide";
 
 const HREF = "/guide/verbs";
@@ -116,7 +116,11 @@ function IrregularView({ hu, onPick }: { hu: string; onPick: (hu: string) => voi
           </div>
         ))}
       </div>
-      {fam && <p className="guide-family">{fam.text}</p>}
+      {fam && (
+        <p className="guide-family">
+          <Hu text={fam.text} />
+        </p>
+      )}
       <VerbForms item={verbItem(hu)} tip={irregular.tips[hu]} />
     </>
   );
