@@ -1,148 +1,231 @@
 "use client";
-import { conjugate, PERSONS, PRONOUN, type Tense } from "@/lib/conj";
-import { stemByHu } from "@/lib/content";
+import { conjugate, hasImperative, isTransitive, PERSONS, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
+import { verbItem, type ConjCard } from "@/lib/guide";
 import type { Item } from "@/lib/types";
+import { DataTable, Hu } from "./GuideUI";
 
 /**
- * Conjugation reference tables for the guide, computed from lib/conj.ts so
- * they can never disagree with the exercises: the endings, model verbs for
- * every stem type, and the irregular verbs.
+ * Conjugation reference for the guide, computed from lib/conj.ts so it can
+ * never disagree with the exercises: the endings of each tense, the tense on
+ * three verbs side by side, and every form of one verb as narrow tables that
+ * fit a phone. The explanations themselves are cards in content/guide.json.
  */
 
-const ENDINGS = [
-  ["én", "-ok / -ek / -ök · -ik: -om / -em / -öm", "-om / -em / -öm", "-tam / -tem", "-tam / -tem"],
-  ["te", "-sz · після s, sz, z: -ol / -el / -öl · після двох приголосних та -ít: -asz / -esz", "-od / -ed / -öd", "-tál / -tél", "-tad / -ted"],
-  ["ő", "— · -ik: -ik", "-ja / -i", "-t · або -ott / -ett / -ött", "-ta / -te"],
-  ["mi", "-unk / -ünk", "-juk / -jük", "-tunk / -tünk", "-tuk / -tük"],
-  ["ti", "-tok / -tek / -tök", "-játok / -itek", "-tatok / -tetek", "-tátok / -tétek"],
-  ["ők", "-nak / -nek · після двох приголосних та -ít: -anak / -enek", "-ják / -ik", "-tak / -tek", "-ták / -ték"],
-];
-const IMP_ENDINGS = [
-  ["én", "-jak / -jek", "-jam / -jem"],
-  ["te", "-j (довга форма -jál / -jél)", "-d (коротка: nézd, mondd, add) · довга -jad / -jed"],
-  ["ő", "-jon / -jen / -jön", "-ja / -je"],
-  ["mi", "-junk / -jünk", "-juk / -jük"],
-  ["ti", "-jatok / -jetek", "-játok / -jétek"],
-  ["ők", "-janak / -jenek", "-ják / -jék"],
-];
-const IMPERATIVE = "Наказовий спосіб (felszólító mód): до основи додається -j, а до нього — закінчення з таблиці. -j зливається з кінцевим приголосним: після s, sz, z він подвоює їх (olvas → olvass, néz → nézz, főz → főzz, játsz → játssz); після t за короткою голосною t + j → ss (fizet → fizess, nyit → nyiss, szeret → szeress); після t за довгою голосною чи приголосною → ts (tanít → taníts, ért → érts, tart → tarts); після st, szt t випадає, а s/sz подвоюється (fest → fess, választ → válassz). Інакше -j лишається: vár → várj, mond → mondj, ül → ülj, lő → lőj. Коротка означена форма 2-ї особи — основа без -j плюс -d: várd, mondd, add, nézd, olvasd, fizesd, tanítsd. Відокремлюваний префікс у наказі йде після дієслова: Menj el! Nézd meg! Vedd be! (але в підрядному лишається: azt akarom, hogy elmenj). Неправильні: egyél / edd, igyál / idd, vegyél / vedd, vigyél / vidd, tegyél / tedd, higgyél / hidd, menj, gyere (ti: gyertek), légy / legyél; lát → láss, lásd.";
-const COND_ENDINGS = [
-  ["én", "-nék", "-nám / -ném"],
-  ["te", "-nál / -nél", "-nád / -néd"],
-  ["ő", "-na / -ne", "-ná / -né"],
-  ["mi", "-nánk / -nénk", "-nánk / -nénk"],
-  ["ti", "-nátok / -nétek", "-nátok / -nétek"],
-  ["ők", "-nának / -nének", "-nák / -nék"],
-];
-const CONDITIONAL = "Умовний спосіб (feltételes mód, «би»): до основи додається -n- і закінчення з таблиці: várnék (я б чекав), várnál, várna, várnánk, várnátok, várnának; означена: várnám, várnád, várná, várnánk, várnátok, várnák. 1-ша особа однини неозначеної відміни завжди -nék, навіть у задніх основ: várnék, olvasnék. Сполучна голосна -a-/-e- стоїть там само, де в -asz/-anak: після двох приголосних та після -ít чи приголосної + t — mondanék, értenék, tanítanék, hallanék; після s/sz/z і короткої голосної + t її нема — olvasnék, fizetnék, szeretnék. Неправильні: ennék / enném, innék / innám, vennék / venném, vinnék, tennék, hinnék, mennék, jönnék, lennék. Найчастіше вживана форма — szeretnék (я б хотів): Szeretnék egy kávét. Szeretném megnézni. Минулий умовний — минулий час + незмінне volna: olvastam volna (я б прочитав), elmentünk volna.";
-const POTENTIAL = "Можливість -hat/-het («може, можна»): до основи додається -hat (задні) / -het (передні), далі звичайні закінчення теперішнього часу: parkolhatok, parkolhatsz, parkolhat; означена: megnézhetem, megnézheted. Неправильні: ehet, ihat, vehet, vihet, tehet, hihet, mehet, jöhet, lehet, alhat. Minden lehet. Itt parkolhatok?";
-const FUTURE = "Майбутній: fog + інфінітив — fogok, fogsz, fog, fogunk, fogtok, fognak (означена: fogom, fogod, fogja, fogjuk, fogjátok, fogják) + dolgozni; відокремлюваний префікс іде наперед: el fogok menni, meg fogom nézni. lenni: leszek, leszel, lesz, leszünk, lesztek, lesznek.";
+const ENDINGS: Partial<Record<Tense, { rows: string[][]; note?: string }>> = {
+  pres: {
+    rows: [
+      ["én", "-ok / -ek / -ök (-ik дієслова: -om / -em / -öm)", "-om / -em / -öm"],
+      ["te", "-sz (після s, sz, z: -ol / -el / -öl)", "-od / -ed / -öd"],
+      ["ő", "без закінчення (-ik дієслова: -ik)", "-ja / -i"],
+      ["mi", "-unk / -ünk", "-juk / -jük"],
+      ["ti", "-tok / -tek / -tök", "-játok / -itek"],
+      ["ők", "-nak / -nek", "-ják / -ik"],
+    ],
+    note: "Після двох приголосних і після -ít у te та ők вставляється голосна: mondasz, mondanak; tanítasz, tanítanak.",
+  },
+  past: {
+    rows: [
+      ["én", "-tam / -tem", "-tam / -tem"],
+      ["te", "-tál / -tél", "-tad / -ted"],
+      ["ő", "-t або -ott / -ett / -ött", "-ta / -te"],
+      ["mi", "-tunk / -tünk", "-tuk / -tük"],
+      ["ti", "-tatok / -tetek", "-tátok / -tétek"],
+      ["ők", "-tak / -tek", "-ták / -ték"],
+    ],
+    note: "Чи стоїть голосна перед t, показують групи вище: értettem, mondtam, vártam.",
+  },
+  fut: {
+    rows: [
+      ["én", "fogok", "fogom"],
+      ["te", "fogsz", "fogod"],
+      ["ő", "fog", "fogja"],
+      ["mi", "fogunk", "fogjuk"],
+      ["ti", "fogtok", "fogjátok"],
+      ["ők", "fognak", "fogják"],
+    ],
+    note: "Після fog — інфінітив: fogok dolgozni, fogom megnézni.",
+  },
+  imp: {
+    rows: [
+      ["én", "-jak / -jek", "-jam / -jem"],
+      ["te", "-j (довше: -jál / -jél)", "-d (nézd, mondd); довше -jad / -jed"],
+      ["ő", "-jon / -jen / -jön", "-ja / -je"],
+      ["mi", "-junk / -jünk", "-juk / -jük"],
+      ["ti", "-jatok / -jetek", "-játok / -jétek"],
+      ["ők", "-janak / -jenek", "-ják / -jék"],
+    ],
+  },
+  cond: {
+    rows: [
+      ["én", "-nék", "-nám / -ném"],
+      ["te", "-nál / -nél", "-nád / -néd"],
+      ["ő", "-na / -ne", "-ná / -né"],
+      ["mi", "-nánk / -nénk", "-nánk / -nénk"],
+      ["ti", "-nátok / -nétek", "-nátok / -nétek"],
+      ["ők", "-nának / -nének", "-nák / -nék"],
+    ],
+  },
+};
 
-const MODELS: [string, string][] = [
-  ["látni", "звичайна основа"],
-  ["kérni", "передня основа"],
-  ["ülni", "передня огублена"],
-  ["olvasni", "s / sz / z: -ol, olvassa"],
-  ["mondani", "дві приголосні"],
-  ["tanítani", "-ít: голосна скрізь у минулому"],
-  ["fizetni", "коротка голосна + t"],
-  ["lakni", "-ik дієслово"],
-  ["érezni", "випадна голосна: érz-ek"],
-  ["festeni", "-st: fess, fesd"],
-  ["megnézni", "префікс після дієслова в наказі"],
-];
-
-const IRREGULAR_HU: [string, string][] = [
-  ["lenni", "бути"], ["menni", "іти, їхати (туди)"], ["jönni", "іти, їхати сюди"], ["enni", "їсти"], ["inni", "пити"],
-  ["venni", "купувати; брати"], ["vinni", "нести, везти"], ["tenni", "класти; робити"], ["hinni", "вірити"],
-];
-
-function verb(hu: string, ua = ""): Item {
-  return stemByHu(hu) ?? { id: `guide-${hu}`, type: "word", hu, ua, pos: "verb", harmony: "front" };
+export function EndingsTable({ tense }: { tense: Tense }) {
+  const e = ENDINGS[tense];
+  if (!e) return null;
+  return (
+    <>
+      <h3 className="guide-h3">{tense === "fut" ? "Форми fog" : "Закінчення"}</h3>
+      <DataTable head={["особа", "неозначена", "означена"]} rows={e.rows} />
+      {e.note && (
+        <p className="guide-note">
+          <Hu text={e.note} />
+        </p>
+      )}
+    </>
+  );
 }
 
-function Paradigm({ item, note }: { item: Item; note?: string }) {
-  const cols: [Tense, boolean, string][] = [["pres", false, "теперішній"], ["pres", true, "теп. означена"], ["past", false, "минулий"], ["past", true, "мин. означена"], ["fut", false, "майбутній"], ["pot", false, "може (-hat/-het)"], ["imp", false, "наказовий"], ["imp", true, "наказ. означена"], ["cond", false, "умовний"], ["cond", true, "умов. означена"]];
-  const has = cols.filter(([t, d]) => conjugate(item, { tense: t, def: d, person: "1sg" }));
+const SAMPLE = ["várni", "kérni", "köszönni"];
+
+/** One tense on three verbs, one per vowel-harmony class, side by side. */
+export function SampleForms({ tense }: { tense: Tense }) {
+  if (tense === "fut") return null;
+  const verbs = SAMPLE.map((hu) => verbItem(hu));
+  const rows = (def: boolean) => PERSONS.map((p) => [PRONOUN[p], ...verbs.map((v) => conjugate(v, { tense, def, person: p }))]);
   return (
-    <div className="guide-table-wrap">
-      <table className="guide-table">
-        <thead>
-          <tr>
-            <th lang="hu">{item.hu}{note ? ` — ${note}` : item.ua ? ` — ${item.ua}` : ""}</th>
-            {has.map(([t, d, label]) => <th key={`${t}${d}`}>{label}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {PERSONS.map((p) => (
-            <tr key={p}>
-              <td>{PRONOUN[p]}</td>
-              {has.map(([t, d]) => <td key={`${t}${d}`} lang="hu">{conjugate(item, { tense: t, def: d, person: p })}</td>)}
-            </tr>
+    <>
+      <h3 className="guide-h3">На трьох дієсловах</h3>
+      <p className="guide-note">
+        <Hu text="várni — чекати (задні голосні), kérni — просити (передні), köszönni — дякувати, вітатися (передні огублені)." />
+      </p>
+      <p className="guide-sub">неозначена: нема обʼєкта або він неконкретний</p>
+      <DataTable head={["особа", ...SAMPLE]} rows={rows(false)} hu={[1, 2, 3]} />
+      <p className="guide-sub">означена: конкретний обʼєкт</p>
+      <DataTable head={["особа", ...SAMPLE]} rows={rows(true)} hu={[1, 2, 3]} />
+    </>
+  );
+}
+
+export function ConjCardView({ card }: { card: ConjCard }) {
+  return (
+    <section id={`g-${card.id}`} className="guide-card">
+      <h3>{card.title}</h3>
+      <p className="guide-lead">
+        <Hu text={card.lead} />
+      </p>
+      {card.points && (
+        <ul className="guide-points">
+          {card.points.map((p) => (
+            <li key={p}>
+              <Hu text={p} />
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+      )}
+      {card.table && (card.table.rows.some((r) => r.some((c) => c.length > 24)) ? <Rules {...card.table} /> : <DataTable head={card.table.head} rows={card.table.rows} />)}
+    </section>
+  );
+}
+
+/** A table with long cells, as one block per row: it reads better on a phone than squeezed columns. */
+function Rules({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="rules">
+      {rows.map((r) => (
+        <div key={r[0]} className="rule">
+          <p className="rule-h">
+            <small>{head[0]}</small> <Hu text={r[0]} />
+          </p>
+          {r.slice(1, -1).map((c) => (
+            <p key={c}>
+              <Hu text={c} />
+            </p>
+          ))}
+          {r.length > 1 && (
+            <p className="rule-ex">
+              <Hu text={r[r.length - 1]} />
+            </p>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
 
-/** Plain text of everything the tables show — for the guide's search box. */
-export function conjGuideText(): string {
-  const items = [...MODELS.map(([hu]) => verb(hu)), ...IRREGULAR_HU.map(([hu, ua]) => verb(hu, ua))];
-  const forms = items.flatMap((it) => ["pres", "past", "fut", "pot", "imp", "cond"].flatMap((t) => [false, true].flatMap((d) => PERSONS.map((p) => conjugate(it, { tense: t as Tense, def: d, person: p })))));
-  return [...ENDINGS.flat(), FUTURE, POTENTIAL, IMPERATIVE, CONDITIONAL, ...IMP_ENDINGS.flat(), ...COND_ENDINGS.flat(), ...MODELS.flat(), ...IRREGULAR_HU.flat(), ...forms].join(" ");
-}
+const BLOCKS: Tense[] = ["pres", "past", "fut", "pot", "imp", "cond"];
 
-export function ConjTables() {
+/** Every form of one verb: the key forms first, then one narrow table per tense. */
+export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
+  const tr = isTransitive(item);
+  const imp = hasImperative(item);
+  const f = (tense: Tense, def: boolean, person: Person) => conjugate(item, { tense, def, person });
+  const fut = f("fut", false, "1sg");
+  const futIsFog = fut.includes(" ");
+  const key: [string, string, string][] = [
+    ["теперішній", f("pres", false, "1sg"), "я"],
+    ["минулий", f("past", false, "3sg"), "він, вона"],
+    ["майбутній", fut, "я"],
+    ...(imp ? ([["наказовий", f("imp", false, "2sg") + "!", "ти"]] as [string, string, string][]) : []),
+    ["умовний", f("cond", false, "1sg"), "я б"],
+    ["може", f("pot", false, "3sg"), "він, вона"],
+  ];
+  const fogLine = (def: boolean) => (["1sg", "2sg", "3sg"] as Person[]).map((p) => f("fut", def, p)).join(", ") + "…";
   return (
-    <>
-      <h3 className="guide-h3">Закінчення</h3>
-      <div className="guide-table-wrap">
-        <table className="guide-table">
-          <thead>
-            <tr><th>особа</th><th>теперішній, неозначена</th><th>теперішній, означена</th><th>минулий, неозначена</th><th>минулий, означена</th></tr>
-          </thead>
-          <tbody>
-            {ENDINGS.map((r) => (
-              <tr key={r[0]}>{r.map((c, i) => <td key={i} lang={i ? "hu" : undefined} style={i === 1 ? { whiteSpace: "normal", minWidth: 220 } : undefined}>{c}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="verb-forms">
+      <h3 className="verb-title">
+        <span lang="hu">{item.hu}</span> {item.ua && <span className="muted">— {item.ua}</span>}
+      </h3>
+      {tip && (
+        <p className="guide-note">
+          <Hu text={tip} />
+        </p>
+      )}
+      <dl className="key-forms">
+        {key.map(([label, form, who]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <b lang="hu">{form}</b> <small>{who}</small>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {!tr && <p className="guide-sub">Лише неозначена відміна: обʼєкта в цього дієслова нема.</p>}
+      <div className={tr ? "tense-grid" : "tense-grid two"}>
+        {BLOCKS.filter((t) => (t !== "imp" || imp) && (t !== "fut" || !futIsFog)).map((t) => (
+          <div key={t}>
+            <h4 className="guide-sub">{tenseLabel(t)}</h4>
+            <table className="guide-table forms">
+              {tr && (
+                <thead>
+                  <tr>
+                    <th />
+                    <th>неозначена</th>
+                    <th>означена</th>
+                  </tr>
+                </thead>
+              )}
+              <tbody>
+                {PERSONS.map((p) => (
+                  <tr key={p}>
+                    <td>{PRONOUN[p]}</td>
+                    <td lang="hu">{f(t, false, p)}</td>
+                    {tr && <td lang="hu">{f(t, true, p)}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
       </div>
-      <p style={{ fontSize: 15 }}>{FUTURE}</p>
-      <p style={{ fontSize: 15 }}>{POTENTIAL}</p>
-      <h3 className="guide-h3">Наказовий спосіб</h3>
-      <div className="guide-table-wrap">
-        <table className="guide-table">
-          <thead>
-            <tr><th>особа</th><th>неозначена</th><th>означена</th></tr>
-          </thead>
-          <tbody>
-            {IMP_ENDINGS.map((r) => (
-              <tr key={r[0]}>{r.map((c, i) => <td key={i} lang={i ? "hu" : undefined} style={i ? { whiteSpace: "normal", minWidth: 180 } : undefined}>{c}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p style={{ fontSize: 15 }}>{IMPERATIVE}</p>
-      <h3 className="guide-h3">Умовний спосіб</h3>
-      <div className="guide-table-wrap">
-        <table className="guide-table">
-          <thead>
-            <tr><th>особа</th><th>неозначена</th><th>означена</th></tr>
-          </thead>
-          <tbody>
-            {COND_ENDINGS.map((r) => (
-              <tr key={r[0]}>{r.map((c, i) => <td key={i} lang={i ? "hu" : undefined}>{c}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p style={{ fontSize: 15 }}>{CONDITIONAL}</p>
-      <h3 className="guide-h3">Зразки за типом основи</h3>
-      {MODELS.map(([hu, note]) => <Paradigm key={hu} item={verb(hu)} note={note} />)}
-      <h3 className="guide-h3">Неправильні дієслова</h3>
-      {IRREGULAR_HU.map(([hu, ua]) => <Paradigm key={hu} item={verb(hu, ua)} />)}
-    </>
+      {futIsFog && (
+        <p className="guide-note">
+          <b>Майбутній час</b> — fog + інфінітив: <span lang="hu">{fogLine(false)}</span>
+          {tr && (
+            <>
+              ; з конкретним обʼєктом: <span lang="hu">{fogLine(true)}</span>
+            </>
+          )}
+        </p>
+      )}
+    </div>
   );
 }

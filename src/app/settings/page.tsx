@@ -106,10 +106,10 @@ export default function SettingsPage() {
         📖 Словник: усі слова й форми
       </Link>
       <Link href="/guide" className="btn" style={{ marginBottom: 10 }}>
-        📖 Довідка: терміни й особливості угорської
+        📚 Довідка: дієслова, відмінки, суфікси, терміни
       </Link>
       <Link href="/personal" className="btn" style={{ marginBottom: 14 }}>
-        🗂️ Персональні теми: металошукач, пожежна безпека
+        🗂️ Персональні теми: металошукач, пожежна безпека, EHS
       </Link>
 
       <div className="card">

@@ -250,5 +250,44 @@ for (const f of readdirSync(pdir).filter((x) => x.endsWith(".json")).sort()) {
   console.log(`✓ suffix-notes.json: ${Object.keys(sn.notes ?? {}).length} notes, ${(sn.families ?? []).length} family`);
 }
 
+// Guide (content/guide.json, lib/guide.ts): verb cards per view, irregular verbs the model knows, specifics, terms.
+{
+  const g = JSON.parse(readFileSync(new URL("../content/guide.json", import.meta.url), "utf8"));
+  const conj = await loadLib("src/lib/conj.ts");
+  const VIEWS = ["basics", "pres", "past", "fut", "pot", "imp", "cond"];
+  const seen = new Set();
+  for (const c of g.conjugation ?? []) {
+    const tag = `guide/conjugation/${c.id}`;
+    if (!c.id || seen.has(c.id)) err(`${tag}: missing or duplicate id`);
+    seen.add(c.id);
+    if (!VIEWS.includes(c.view)) err(`${tag}: view must be one of ${VIEWS.join(", ")}`);
+    if (!c.title || !c.lead) err(`${tag}: needs title and lead`);
+    if (c.points && (!Array.isArray(c.points) || c.points.some((p) => typeof p !== "string" || !p))) err(`${tag}: points must be a list of lines`);
+    if (c.table && (!c.table.head?.length || c.table.rows?.some((r) => r.length !== c.table.head.length))) err(`${tag}: every table row needs as many cells as the head`);
+  }
+  for (const v of VIEWS) if (!(g.conjugation ?? []).some((c) => c.view === v)) warn(`guide: no card for the verb view ${v}`);
+  const fam = g.irregular?.families ?? [];
+  const verbs = fam.flatMap((f) => f.verbs ?? []);
+  for (const f of fam) if (!f.title || !f.text || !f.verbs?.length) err(`guide/irregular: family needs title, text and verbs`);
+  for (const v of verbs) {
+    if (!conj.IRREGULAR_BASES.includes(v)) err(`guide/irregular: ${v} is not an irregular verb in lib/conj.ts`);
+    if (!g.irregular.tips?.[v]) warn(`guide/irregular: no tip for ${v}`);
+  }
+  for (const b of conj.IRREGULAR_BASES) if (!verbs.includes(b)) warn(`guide/irregular: ${b} (lib/conj.ts) is not in any family`);
+  const sids = new Set();
+  for (const s of g.specifics ?? []) {
+    if (!s.id || sids.has(s.id) || !s.title || !s.text) err(`guide/specifics/${s.id}: needs a unique id, title and text`);
+    sids.add(s.id);
+    for (const e of s.examples ?? []) if (!e.hu || !e.ua) err(`guide/specifics/${s.id}: example needs hu and ua`);
+  }
+  const tids = new Set();
+  for (const t of g.terms ?? []) {
+    if (!t.term || tids.has(t.term) || !t.def) err(`guide/terms/${t.term}: needs a unique term and def`);
+    tids.add(t.term);
+    for (const e of t.examples ?? []) if (!e.hu || !e.ua) err(`guide/terms/${t.term}: example needs hu and ua`);
+  }
+  console.log(`✓ guide.json: ${(g.conjugation ?? []).length} verb cards, ${verbs.length} irregular verbs, ${sids.size} specifics, ${tids.size} terms`);
+}
+
 if (warnings) console.warn(`${warnings} warning(s)`);
 process.exit(errors ? 1 : 0);

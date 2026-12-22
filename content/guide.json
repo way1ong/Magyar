@@ -502,64 +502,345 @@
   ],
   "conjugation": [
     {
-      "title": "Особа без займенника",
-      "text": "Закінчення дієслова вже каже, хто діє, тому én, te, ő зазвичай опускають: dolgozom = «я працюю», dolgozol = «ти працюєш». Займенник ставлять лише для наголосу: Én dolgozom, nem te."
+      "id": "person",
+      "view": "basics",
+      "title": "Особу показує закінчення",
+      "lead": "Закінчення дієслова вже каже, хто діє, тому én, te, ő зазвичай пропускають.",
+      "points": [
+        "dolgozom — я працюю, dolgozol — ти працюєш, dolgozik — він чи вона працює.",
+        "Займенник кажуть лише для наголосу: Én dolgozom, nem te. — Працюю я, а не ти."
+      ]
     },
     {
+      "id": "def",
+      "view": "basics",
       "title": "Дві відміни: неозначена й означена",
-      "text": "Головна особливість угорського дієслова. Якщо обʼєкт дії конкретний (з артиклем a/az, azt, őt, імʼя, присвійна форма), дієслово бере означені закінчення: Olvasom a könyvet. Látom őt. Якщо обʼєкта нема або він невизначений (egy könyvet, valamit, semmit), неозначені: Olvasok. Olvasok egy könyvet. Неперехідні дієслова (ülni, menni, aludni) мають лише неозначену відміну."
+      "lead": "Одне дієслово має два набори закінчень. Який брати, залежить від обʼєкта: конкретний він чи ні.",
+      "points": [
+        "Означена — обʼєкт конкретний: з артиклем a / az, azt, őt, власне імʼя, присвійна форма. Olvasom a könyvet. Látom őt. Ismerem Pétert.",
+        "Неозначена — обʼєкта нема або він неконкретний: egy, valamit, semmit, питання mit? Olvasok. Olvasok egy könyvet. Mit olvasol?",
+        "engem, téged, minket, titeket — теж неозначена: Látsz engem? «Я — тебе» має окреме закінчення -lak / -lek: Látlak. Szeretlek.",
+        "Неперехідні дієслова (ülni, menni, aludni, lenni) мають лише неозначену відміну."
+      ]
     },
     {
-      "title": "Три ряди закінчень — за гармонією",
-      "text": "Закінчення має варіанти для задніх (-ok, -unk, -tam), передніх (-ek, -ünk, -tem) і передніх огублених (-ök, -tök) основ: lát → látok, kér → kérek, ül → ülök. Минулий час розрізняє лише задні й передні: láttam, kértem, ültem."
+      "id": "harmony",
+      "view": "basics",
+      "title": "Голосна в закінченні — за гармонією",
+      "lead": "Закінчення, як і суфікси, мають два-три варіанти голосної.",
+      "points": [
+        "Задні основи (a, o, u): -ok, -unk, -tok — várok, várunk, vártok.",
+        "Передні (e, é, i): -ek, -ünk, -tek — kérek, kérünk, kértek.",
+        "Передні огублені (ö, ü): -ök, -tök — ülök, ültök.",
+        "Минулий час має лише два ряди: vártam, kértem, ültem."
+      ]
     },
     {
+      "id": "ik",
+      "view": "basics",
       "title": "-ik дієслова",
-      "text": "Словникова форма 3-ї особи закінчується на -ik (lakik, dolgozik, eszik), а 1-ша особа неозначеної відміни бере -om/-em/-öm замість -ok: lakom, dolgozom. В інфінітиві -ik не видно (lakni, dolgozni), тож у застосунку такі дієслова позначено окремо."
+      "lead": "У словнику ці дієслова стоять у формі «він, вона» на -ik: lakik, dolgozik, eszik.",
+      "points": [
+        "«Én» бере -om / -em / -öm замість -ok: lakom, dolgozom, eszem.",
+        "В інфінітиві -ik не видно (lakni, dolgozni), тому такі дієслова запамʼятовують разом із формою «він»: lakni — lakik.",
+        "Інші особи — як у звичайних дієслів: laksz, lakunk, laktok, laknak."
+      ]
     },
     {
-      "title": "Сполучні голосні й s/sz/z",
-      "text": "Після двох приголосних та після -ít у 2-й особі однини і 3-й множини вставляється голосна: mond → mondasz, mondanak; tanít → tanítasz, tanítanak; ért → értesz, értenek. Після s, sz, z друга особа має -ol/-el/-öl замість -sz: olvasol, keresel, főzöl. В означеній відміні -j- зливається з s/sz/z: olvas + ja → olvassa, hoz + juk → hozzuk, főz + jük → főzzük."
+      "id": "pres",
+      "view": "pres",
+      "title": "Теперішній час: основа + закінчення",
+      "lead": "До основи додається закінчення особи: неозначене, якщо обʼєкта нема, і означене, якщо він конкретний.",
+      "points": [
+        "vár — чекати: várok, vársz, vár, várunk, vártok, várnak.",
+        "Означена: várom, várod, várja, várjuk, várjátok, várják — чекаю його, це.",
+        "Передні основи в означеній замість -ja беруть -i: kérem, kéred, kéri, kérjük, kéritek, kérik."
+      ]
     },
     {
-      "title": "Минулий час: -t чи -ott",
-      "text": "Ознака минулого — -t; між основою і -t часто стоїть голосна. Три групи: (1) голосна в усіх особах — основи на приголосну + t, на -ít і односкладові на коротку голосну + t: értettem, tanítottam, sütöttem; (2) голосна лише в 3-й особі неозначеної відміни — дві приголосні, s/sz/z, p/b/g/k/d/v та довші основи на коротку голосну + t: mondtam, de mondott; olvastam, olvasott; fizettem, fizetett; (3) без голосної — одна l, r, n, ny, j: vártam, várt; kértem, kért. Винятки: láttam / látott, álltam / állt, hallottam."
+      "id": "link-sib",
+      "view": "pres",
+      "title": "Сполучна голосна й s / sz / z",
+      "lead": "Деякі основи вимагають додаткової голосної, а s, sz, z змінюють закінчення.",
+      "points": [
+        "Після двох приголосних і після -ít у «te» та «ők» (часто й у «ti») вставляється голосна: mondasz, mondanak; tanítasz, tanítanak, tanítotok; értesz, értetek, értenek.",
+        "Після s, sz, z у «te» замість -sz буде -ol / -el / -öl: olvasol, keresel, főzöl.",
+        "В означеній відміні j зливається з s, sz, z: olvas + ja → olvassa, hoz + juk → hozzuk, főz + jük → főzzük."
+      ]
     },
     {
-      "title": "Можливість: -hat/-het",
-      "text": "«Може, можна» виражає суфікс -hat/-het на основі дієслова, після якого йдуть звичайні закінчення: parkol → parkolhat → parkolhatok (я можу паркуватися), parkolhatsz, parkolhatunk; означена: megnézhetem (я можу це подивитися). Запитання «Itt parkolhatok?» = «Тут можна паркуватися?». Неправильні: enni → ehet, inni → ihat, venni → vehet, menni → mehet, jönni → jöhet, lenni → lehet (lehet = можливо, можна), aludni → alhat."
+      "id": "past",
+      "view": "past",
+      "title": "Минулий час: t, а перед ним голосна чи ні",
+      "lead": "Знак минулого — t. Різниця лише в тому, чи стоїть між основою і t голосна.",
+      "points": [
+        "«Лише в ő» — це про неозначену відміну: mondott, але з обʼєктом mondta."
+      ],
+      "table": {
+        "head": [
+          "голосна перед t",
+          "які основи",
+          "приклад"
+        ],
+        "rows": [
+          [
+            "в усіх особах",
+            "дві приголосні з t у кінці (ért, tart, fest), -ít, односкладові на коротку голосну + t (süt, nyit), -ll після короткої голосної (hall)",
+            "értettem, értett; tanítottam; sütöttem; hallottam"
+          ],
+          [
+            "лише в «ő»",
+            "інші дві приголосні, s / sz / z, p / b / g / k / d, багатоскладові на коротку голосну + t, одна t після довгої голосної (lát)",
+            "mondtam, mondott; olvastam, olvasott; adtam, adott; fizettem, fizetett; láttam, látott"
+          ],
+          [
+            "ніде",
+            "l, r, n, ny, j (і áll — після довгої голосної)",
+            "vártam, várt; kértem, kért; álltam, állt"
+          ]
+        ]
+      }
     },
     {
+      "id": "fut",
+      "view": "fut",
       "title": "Майбутній час",
-      "text": "Майбутнє найчастіше виражають теперішнім часом з обставиною: Holnap dolgozom. Окрема форма — fog + інфінітив: Holnap fogok dolgozni (fogok, fogsz, fog, fogunk, fogtok, fognak; означена: fogom, fogod, fogja, fogjuk, fogjátok, fogják). Відокремлюваний префікс стає перед fog: el fogok menni, meg fogom nézni. У lenni свій майбутній: leszek, leszel, lesz (Orvos leszek)."
+      "lead": "Найчастіше майбутнє кажуть теперішнім часом зі словом часу: Holnap dolgozom. — Завтра працюю.",
+      "points": [
+        "Окрема форма — fog + інфінітив: Holnap fogok dolgozni.",
+        "fog відмінюється: fogok, fogsz, fog, fogunk, fogtok, fognak; з конкретним обʼєктом — fogom, fogod, fogja, fogjuk, fogjátok, fogják.",
+        "Відокремлюваний префікс стає перед fog: el fogok menni, meg fogom nézni.",
+        "lenni має власну форму: leszek, leszel, lesz, leszünk, lesztek, lesznek. Orvos leszek."
+      ]
     },
     {
-      "title": "Наказовий спосіб: -j і його злиття",
-      "text": "Наказ, прохання й «хай» (felszólító mód) будуються на основі з -j: vár → várj! (чекай), várjon! (хай чекає / чекайте, ви), várjunk! (чекаймо). Після s, sz, z -j зливається в подвоєний приголосний: olvass!, nézz!, főzz!. Після t за короткою голосною t + j → ss: fizess!, nyiss!, szeress!; після довгої голосної чи приголосної → ts: taníts!, érts!, tarts!; після st/szt t зникає: fess!, válassz!. Решта лишає -j: mondj!, ülj!, írj!."
+      "id": "pot",
+      "view": "pot",
+      "title": "Може, можна: -hat / -het",
+      "lead": "-hat / -het додається до основи, а за ним ідуть звичайні закінчення теперішнього часу.",
+      "points": [
+        "parkol → parkolhat → parkolhatok (я можу паркуватися), parkolhatsz, parkolhatunk.",
+        "З конкретним обʼєктом: megnézhetem — я можу це подивитися.",
+        "Itt parkolhatok? — Тут можна паркуватися? Lehet. — Можна, можливо.",
+        "Неправильні: enni → ehet, inni → ihat, venni → vehet, vinni → vihet, tenni → tehet, hinni → hihet, menni → mehet, jönni → jöhet, lenni → lehet, aludni → alhat."
+      ]
     },
     {
-      "title": "Наказ з означеним обʼєктом: nézd!",
-      "text": "Якщо обʼєкт конкретний, наказ бере означені закінчення: Nézd meg a filmet! Olvasd el a levelet! Add ide! У 2-й особі однини коротка форма — основа без -j плюс -d: várd, mondd, add, nézd, olvasd, fizesd, tanítsd (довга: várjad, nézzed — рідше). Решта осіб: nézzem, nézze, nézzük, nézzétek, nézzék. Неперехідні дієслова мають лише неозначений наказ: menj!, ülj le!, aludj!"
+      "id": "imp",
+      "view": "imp",
+      "title": "Наказовий спосіб: основа + j + закінчення",
+      "lead": "Наказ, прохання й «хай»: vár → várj! — чекай, várjon! — хай чекає (і «чекайте» до Ön), várjunk! — чекаймо.",
+      "points": [
+        "Як j зливається з кінцем основи:"
+      ],
+      "table": {
+        "head": [
+          "основа на",
+          "що стається з j",
+          "приклад"
+        ],
+        "rows": [
+          [
+            "s, sz, z",
+            "подвоює їх",
+            "olvas → olvass, néz → nézz, főz → főzz"
+          ],
+          [
+            "коротку голосну + t",
+            "t + j → ss",
+            "fizet → fizess, nyit → nyiss"
+          ],
+          [
+            "довгу голосну чи приголосну + t",
+            "t + j → ts, вимовляється «ч»",
+            "tanít → taníts, ért → érts, tart → tarts"
+          ],
+          [
+            "st, szt",
+            "t зникає, s / sz подвоюється",
+            "fest → fess, választ → válassz"
+          ],
+          [
+            "щось інше",
+            "j лишається",
+            "vár → várj, mond → mondj, ül → ülj"
+          ]
+        ]
+      }
     },
     {
-      "title": "Префікс у наказі стоїть після дієслова",
-      "text": "У прямому наказі відокремлюваний префікс переходить за дієслово: elmenni → Menj el! megnézni → Nézd meg! bevenni → Vedd be a gyógyszert! felkelni → Kelj fel! Так само в усіх особах: Menjünk el! Nézzétek meg! Але в підрядному реченні з hogy префікс лишається спереду: Azt kérem, hogy elmenj. Заперечний наказ — ne + та сама форма: Ne menj el! Ne nézd meg!"
+      "id": "imp-def",
+      "view": "imp",
+      "title": "Наказ з конкретним обʼєктом: nézd!",
+      "lead": "Якщо обʼєкт конкретний, наказ бере означені закінчення: Nézd meg a filmet! Olvasd el a levelet!",
+      "points": [
+        "Для «te» є коротка форма — основа без j плюс d: várd, mondd, add, nézd, olvasd, fizesd, tanítsd. Довша (várjad, nézzed) звучить рідше.",
+        "Інші особи: nézzem, nézze, nézzük, nézzétek, nézzék.",
+        "Неперехідні дієслова мають лише неозначений наказ: menj!, ülj le!, aludj!"
+      ]
     },
     {
-      "title": "Неправильні в наказі та ввічливі прохання",
-      "text": "enni → egyél! / edd meg!; inni → igyál! / idd meg!; venni → vegyél! / vedd!; vinni → vigyél! / vidd!; tenni → tegyél! / tedd!; hinni → higgyél! / hidd el!; menni → menj!; jönni → gyere! (ti: gyertek!), ő: jöjjön!; lenni → légy / legyél!, legyen!; látni → láss! / lásd!; aludni → aludj!. Ввічливо (önözés) наказ іде в 3-й особі: Jöjjön be! Várjon egy kicsit! Legyen szíves… (будьте ласкаві), Tessék! (прошу, будь ласка), Kérem (прошу)."
+      "id": "imp-prefix",
+      "view": "imp",
+      "title": "Префікс у наказі йде після дієслова",
+      "lead": "У прямому наказі відокремлюваний префікс переходить за дієслово: elmenni → Menj el! megnézni → Nézd meg!",
+      "points": [
+        "Так у всіх особах: Menjünk el! Nézzétek meg! Vedd be a gyógyszert!",
+        "Заперечення — ne + та сама форма: Ne menj el! Ne nézd meg!",
+        "Після hogy префікс лишається спереду: Azt kérem, hogy elmenj."
+      ]
     },
     {
-      "title": "Умовний спосіб: -na/-ne, -ná/-né",
-      "text": "«Би» виражає -n- з власними закінченнями: várnék (я б чекав), várnál, várna, várnánk, várnátok, várnának; з конкретним обʼєктом — várnám, várnád, várná, várnánk, várnátok, várnák. 1-ша особа однини неозначеної відміни завжди -nék: olvasnék, tanulnék. Сполучна голосна там само, де в -asz/-anak: mondanék, értenék, tanítanék (але olvasnék, fizetnék). Неправильні: ennék, innék, vennék, vinnék, tennék, hinnék, mennék, jönnék, lennék."
+      "id": "imp-irr",
+      "view": "imp",
+      "title": "Неправильні накази й ввічливість",
+      "lead": "Кілька частих дієслів мають власний наказ — його просто запамʼятовують.",
+      "points": [
+        "До «Ви» (Ön) наказ іде в 3-й особі: Jöjjön be! Várjon egy kicsit! Legyen szíves… — будьте ласкаві.",
+        "Ще ввічливіше — питання з умовним способом: Tudna segíteni? — Не могли б Ви допомогти?"
+      ],
+      "table": {
+        "head": [
+          "дієслово",
+          "te",
+          "te + обʼєкт"
+        ],
+        "rows": [
+          [
+            "enni",
+            "egyél!",
+            "edd meg!"
+          ],
+          [
+            "inni",
+            "igyál!",
+            "idd meg!"
+          ],
+          [
+            "venni",
+            "vegyél!",
+            "vedd!"
+          ],
+          [
+            "vinni",
+            "vigyél!",
+            "vidd!"
+          ],
+          [
+            "tenni",
+            "tegyél!",
+            "tedd!"
+          ],
+          [
+            "hinni",
+            "higgyél!",
+            "hidd el!"
+          ],
+          [
+            "menni",
+            "menj!",
+            "—"
+          ],
+          [
+            "jönni",
+            "gyere! (ti: gyertek!)",
+            "—"
+          ],
+          [
+            "lenni",
+            "légy! / legyél!",
+            "—"
+          ],
+          [
+            "látni",
+            "láss!",
+            "lásd!"
+          ]
+        ]
+      }
     },
     {
+      "id": "cond",
+      "view": "cond",
+      "title": "Умовний спосіб: основа + na / ne + закінчення",
+      "lead": "«Би»: várnék — я б чекав, várnál, várna, várnánk, várnátok, várnának; з конкретним обʼєктом — várnám, várnád, várná, várnánk, várnátok, várnák.",
+      "points": [
+        "«Én» у неозначеній завжди -nék, навіть із задніми голосними: várnék, olvasnék.",
+        "Сполучна голосна там, де й у -asz / -anak: mondanék, értenék, tanítanék; але olvasnék, fizetnék.",
+        "Неправильні: ennék, innék, vennék, vinnék, tennék, hinnék, mennék, jönnék, lennék."
+      ]
+    },
+    {
+      "id": "cond-polite",
+      "view": "cond",
       "title": "szeretnék — ввічливе бажання",
-      "text": "Найуживаніша умовна форма — szeretnék «я б хотів», ввічливіше за akarok: Szeretnék egy kávét. Szeretnék kérdezni valamit. З означеним обʼєктом szeretném: Szeretném megnézni a lakást. Szeretném, ha jönnél. Так само ввічливо: Tudna segíteni? (Не могли б ви допомогти?) Kérhetnék egy pohár vizet? Умовний часто йде з ha «якщо»: Ha lenne időm, elmennék."
+      "lead": "Найчастіша умовна форма — szeretnék, «я б хотів». Вона ввічливіша за akarok.",
+      "points": [
+        "Szeretnék egy kávét. — Я б хотів каву.",
+        "З конкретним обʼєктом — szeretném: Szeretném megnézni a lakást.",
+        "Прохання: Kérhetnék egy pohár vizet? — Можна мені склянку води?",
+        "З ha «якщо»: Ha lenne időm, elmennék. — Якби мав час, я б пішов."
+      ]
     },
     {
+      "id": "cond-past",
+      "view": "cond",
       "title": "Минулий умовний: volna",
-      "text": "«Було б, якби…» утворює минулий час плюс незмінне volna: olvastam volna (я б прочитав), elmentünk volna, megnézte volna. Volna стоїть після дієслова і не змінюється за особами: Ha tudtam volna, szóltam volna. У застосунку окремих карток на нього нема — досить знати минулий час."
+      "lead": "«Було б, якби…» — минулий час + незмінне volna: olvastam volna — я б прочитав.",
+      "points": [
+        "volna стоїть після дієслова й не змінюється за особами: elmentünk volna, megnézte volna.",
+        "Ha tudtam volna, szóltam volna. — Якби я знав, я б сказав.",
+        "У тренажері окремих карток на нього нема — досить знати минулий час."
+      ]
     }
-  ]
+  ],
+  "irregular": {
+    "intro": "Девʼять найчастіших дієслів відмінюються не за правилами. Їх запамʼятовують, а групи допомагають побачити, що в них спільного.",
+    "families": [
+      {
+        "title": "бути",
+        "verbs": [
+          "lenni"
+        ],
+        "text": "Пʼять різних основ: vagyok, voltam, leszek, legyek, lennék."
+      },
+      {
+        "title": "рух",
+        "verbs": [
+          "menni",
+          "jönni"
+        ],
+        "text": "Основа змінюється: megyek, mentem; jövök, jöttem; наказ menj!, gyere!"
+      },
+      {
+        "title": "їсти й пити",
+        "verbs": [
+          "enni",
+          "inni"
+        ],
+        "text": "У теперішньому — як -ik дієслова: eszem, iszom. У минулому tt у «я» і v в «ő»: ettem, evett; ittam, ivott."
+      },
+      {
+        "title": "sz-група",
+        "verbs": [
+          "venni",
+          "vinni",
+          "tenni",
+          "hinni"
+        ],
+        "text": "Відмінюються однаково: sz у теперішньому (veszek), tt у минулому (vettem), gy у наказі (vegyél), nn в умовному (vennék)."
+      }
+    ],
+    "tips": {
+      "lenni": "З іменником чи прикметником van у «ő» та «ők» не кажуть: Ő tanár. A ház nagy. Але про місце й наявність кажуть: Otthon van. Van kávé?",
+      "menni": "Рух туди, від того, хто говорить. З префіксом так само: elmegyek, elmentem, menj el!",
+      "jönni": "Рух сюди, до того, хто говорить. Наказ gyere! (ti: gyertek!), але для ő — jöjjön!",
+      "enni": "Наказ egyél!, з обʼєктом edd meg!",
+      "inni": "Наказ igyál!, з обʼєктом idd meg!",
+      "venni": "Купувати, брати: Veszek kenyeret. З префіксом fel — одягати: Vedd fel a kabátot!",
+      "vinni": "Нести туди; нести сюди — hozni. Пара така сама, як menni і jönni.",
+      "tenni": "Класти, ставити; робити: Hova tetted? Mit tegyek?",
+      "hinni": "Вірити: Nem hiszem. — Не думаю. Hidd el! — Повір!"
+    }
+  }
 }
