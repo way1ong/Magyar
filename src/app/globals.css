@@ -96,7 +96,8 @@ button { font: inherit; color: inherit; }
 .badge { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 600; }
 
 nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; display: flex;
+  /* z-index: above the sticky first column of .guide-table (z-index 1), which would cover the tabs when scrolled under them. */
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex;
   background: var(--card); border-top: 1px solid var(--line);
   padding: 8px max(8px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-bottom));
 }
