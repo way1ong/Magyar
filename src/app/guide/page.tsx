@@ -9,6 +9,7 @@ import { GuideResults, type Hit } from "@/components/GuideSearch";
 /** Shortcuts to what is looked up most often, one tap from «Ще». */
 const TILES: { icon: string; title: string; hint: string; target: GuideTarget }[] = [
   { icon: "⚡", title: "Неправильні дієслова", hint: "lenni, menni, jönni, enni, inni…", target: { href: "/guide/verbs", view: "irregular" } },
+  { icon: "🎯", title: "Означена чи неозначена", hint: "olvasok чи olvasom, Szeretlek", target: { href: "/guide/verbs", view: "basics", item: "def" } },
   { icon: "📋", title: "Відмінки", hint: "-t, -ban, -ba, -ból… на трьох словах", target: { href: "/guide/tables", view: "cases" } },
   { icon: "🧭", title: "Суфікси місця", hint: "де? куди? звідки? 3 × 3", target: { href: "/guide/suffixes", view: "local" } },
   { icon: "👤", title: "Присвійні", hint: "házam, házad, háza…", target: { href: "/guide/tables", view: "possessive" } },
