@@ -1,4 +1,4 @@
-import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isTransitive, personTenseUa, PRONOUN, PRONOUN_UA, slotsFor, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
+import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isTransitive, isTwinSlot, personTenseUa, presPastTwin, PRONOUN, PRONOUN_UA, slotsFor, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
 import { finalConsonant } from "./harmony";
 import type { Item } from "./types";
 
@@ -54,7 +54,7 @@ export function splitForm(item: Item, slot: Slot, form: string): { kind: "pot" |
   return null;
 }
 
-/** «Будова» line: the form's parts in words, a tt that is not the past marker, and a twin form of another person or tense. */
+/** «Будова» line: the form's parts in words and a tt that is not the past marker. */
 function partsLine(item: Item, slot: Slot, form: string): string | null {
   const sp = splitForm(item, slot, form);
   if (!sp) return null;
@@ -69,8 +69,6 @@ function partsLine(item: Item, slot: Slot, form: string): string | null {
   const before = sp.kind === "pot" ? b : sp.kind === "pres" ? a : "";
   const ending = sp.kind === "pot" ? c : sp.kind === "pres" ? b : "";
   if (before.endsWith("t") && ending?.startsWith("t")) text += ` Подвійне tt тут — кінцеве t ${sp.kind === "pot" ? `від -${b}` : "основи"} плюс t закінчення, а не знак минулого часу.`;
-  // The same word as another slot: szerettek is «ti» now and «ők» in the past.
-  if (sp.kind === "pres" && slot.person !== "3pl" && conjugate(item, { tense: "past", def: slot.def, person: "3pl" }) === form) text += ` Та сама форма буває й минулим часом для «ők» («вони …» у минулому); що саме, видно з особи.`;
   if (sp.kind === "pot" && slot.person === "2pl" && !slot.def && form.endsWith("hettek")) text += ` Та сама форма буває й минулим часом від -het для «ők» («вони могли …»); у тренажері минулого від -hat/-het нема, тож тут це «ti».`;
   return text;
 }
@@ -221,6 +219,15 @@ function partsLines(item: Item, slot: Slot, form: string, brief = false): string
   const out: string[] = [];
   const line = partsLine(item, slot, form);
   if (line) out.push(line);
+  // mentek, szerettek: «ti» now and «ők» in the past are one word, in irregular verbs too.
+  // A wrong answer gets a line aimed at the asked person instead (explainConj).
+  const twin = presPastTwin(item);
+  if (!brief && twin && isTwinSlot(slot) && same(twin, form))
+    out.push(
+      slot.tense === "pres"
+        ? `${form} — та сама форма й у минулому часі для «ők» («вони …» у минулому); що саме, видно з особи.`
+        : `${form} — та сама форма й у теперішньому часі для «ti» («ви …» зараз); що саме, видно з особи.`,
+    );
   // kérjük, tanulja: the same word is also the imperative.
   if (!brief && slot.tense === "pres" && hasImperative(item) && same(conjugate(item, { ...slot, tense: "imp" }), form))
     out.push(`Таку саму форму має й наказовий спосіб для ${who(slot)} (${personTenseUa(slot.person, "imp")}); що саме, видно з речення.`);
@@ -304,6 +311,12 @@ export function explainConj(item: Item, asked: Slot, opts: { correct: string; wr
         );
       if (ws.person !== asked.person)
         whyNot.push(`${wrong} — форма для «${PRONOUN[ws.person]}» (${PRONOUN_UA[ws.person]}), а тут «${PRONOUN[asked.person]}» (${PRONOUN_UA[asked.person]}).`);
+      // mentek for «ti» in the past: the word is «ti» too, but in the present (and «ők» the other way round).
+      if (isTwinSlot(ws) && same(presPastTwin(item) ?? "", wrong)) {
+        const other: Slot = ws.tense === "pres" ? { tense: "past", def: false, person: "3pl" } : { tense: "pres", def: false, person: "2pl" };
+        if (other.person === asked.person && other.tense !== asked.tense)
+          whyNot.push(`Для «${PRONOUN[asked.person]}» ${wrong} — ${tenseLabel(other.tense)}, а тут ${tenseLabel(asked.tense)}: ${correct}.`);
+      }
     }
   }
   return { why, whyNot };

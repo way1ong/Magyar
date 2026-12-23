@@ -1,8 +1,9 @@
 "use client";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { formsFor, packOf, roleLabel, searchItems } from "@/lib/dictionary";
-import { conjugate, hasImperative, isConjugable, isTransitive, PERSONS, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { conjugate, hasImperative, isConjugable, isTransitive, PERSONS, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { TwinNote, twinClass } from "@/components/TwinNote";
 import type { Item } from "@/lib/types";
 
 const POS_UA: Record<string, string> = { noun: "іменник", verb: "дієслово", adj: "прикметник", adv: "прислівник", num: "числівник", pron: "займенник", phrase: "фраза", other: "" };
@@ -10,29 +11,35 @@ const POS_UA: Record<string, string> = { noun: "іменник", verb: "дієс
 function Conjugation({ item }: { item: Item }) {
   const tr = isTransitive(item);
   const tenses = TENSES.filter((t) => t !== "imp" || hasImperative(item));
+  const twin = presPastTwin(item);
   return (
     <>
       {tenses.map((t) => (
-        <div key={t} className="guide-table-wrap">
-          <table className="guide-table">
-            <thead>
-              <tr>
-                <th>{tenseLabel(t)}</th>
-                <th>неозначена</th>
-                {tr && <th>означена</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {PERSONS.map((p) => (
-                <tr key={p}>
-                  <td>{PRONOUN[p]}</td>
-                  <td lang="hu">{conjugate(item, { tense: t, def: false, person: p })}</td>
-                  {tr && <td lang="hu">{conjugate(item, { tense: t, def: true, person: p })}</td>}
+        <Fragment key={t}>
+          <div className="guide-table-wrap">
+            <table className="guide-table">
+              <thead>
+                <tr>
+                  <th>{tenseLabel(t)}</th>
+                  <th>неозначена</th>
+                  {tr && <th>означена</th>}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {PERSONS.map((p) => (
+                  <tr key={p}>
+                    <td>{PRONOUN[p]}</td>
+                    <td lang="hu" className={twinClass(twin, t, false, p)}>
+                      {conjugate(item, { tense: t, def: false, person: p })}
+                    </td>
+                    {tr && <td lang="hu">{conjugate(item, { tense: t, def: true, person: p })}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {t === "past" && twin && <TwinNote form={twin} />}
+        </Fragment>
       ))}
     </>
   );

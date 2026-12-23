@@ -96,7 +96,8 @@ button { font: inherit; color: inherit; }
 .badge { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 600; }
 
 nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; display: flex;
+  /* z-index: above the sticky first column of .guide-table (z-index 1), which would cover the tabs when scrolled under them. */
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex;
   background: var(--card); border-top: 1px solid var(--line);
   padding: 8px max(8px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-bottom));
 }
@@ -251,6 +252,11 @@ nav.tabs span { display: block; font-size: 20px; }
 .tense-grid h4 { margin-top: 10px; }
 .guide-table.forms { width: 100%; font-size: 15px; margin-bottom: 4px; }
 .guide-table.forms th { color: var(--muted); font-size: 13px; font-weight: 600; }
+/* mentek: one form for present «ti» and past «ők» — both cells and the note share the tint. */
+.guide-table td.twin, b.twin { background: color-mix(in srgb, var(--warn) 24%, var(--card)); }
+b.twin { padding: 0 4px; border-radius: 4px; color: var(--ink); }
+.tense-grid .span-all { grid-column: 1 / -1; }
+.twin-note { margin-top: 6px; }
 .family-table.pick button { border: 0; background: none; padding: 2px 4px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
 
 /* Home: pack list grouped by level */
