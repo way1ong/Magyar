@@ -353,6 +353,21 @@ export function conjugate(item: Item, slot: Slot): string {
 export const hasImperative = (item: Item) => item.conj?.imp !== false;
 
 /**
+ * The present «ti» form that is also the past «ők» form (mentek, kértek,
+ * szerettek), or null. Usual with e, é, i; with a, o, u or ö, ü the two
+ * differ (vártok / vártak, ültök / ültek). Indefinite only: the definite
+ * forms never meet (kéritek / kérték).
+ */
+export function presPastTwin(item: Item): string | null {
+  const ti = conjugate(item, { tense: "pres", def: false, person: "2pl" });
+  return ti && ti === conjugate(item, { tense: "past", def: false, person: "3pl" }) ? ti : null;
+}
+
+/** Whether a slot is one of the two that share the form presPastTwin() gives. */
+export const isTwinSlot = (slot: Slot) =>
+  !slot.def && ((slot.tense === "pres" && slot.person === "2pl") || (slot.tense === "past" && slot.person === "3pl"));
+
+/**
  * Imperative. The j-stem comes from the present stem — or from the past stem
  * of the sz/d verbs (alszik → aludj, haragszik → haragudj) — and takes:
  *   indefinite  -jak/-jek, -j, -jon/-jen/-jön, -junk/-jünk, -jatok/-jetek, -janak/-jenek

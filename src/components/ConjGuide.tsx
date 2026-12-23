@@ -1,8 +1,10 @@
 "use client";
-import { conjugate, hasImperative, isTransitive, PERSONS, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
+import { Fragment } from "react";
+import { conjugate, hasImperative, isTransitive, PERSONS, presPastTwin, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
 import { verbItem, type ConjCard } from "@/lib/guide";
 import type { Item } from "@/lib/types";
 import { DataTable, Hu } from "./GuideUI";
+import { TwinNote, twinClass } from "./TwinNote";
 
 /**
  * Conjugation reference for the guide, computed from lib/conj.ts so it can
@@ -159,6 +161,7 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
   const f = (tense: Tense, def: boolean, person: Person) => conjugate(item, { tense, def, person });
   const fut = f("fut", false, "1sg");
   const futIsFog = fut.includes(" ");
+  const twin = presPastTwin(item);
   const key: [string, string, string][] = [
     ["теперішній", f("pres", false, "1sg"), "я"],
     ["минулий", f("past", false, "3sg"), "він, вона"],
@@ -191,29 +194,39 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
       {!tr && <p className="guide-sub">Лише неозначена відміна: обʼєкта в цього дієслова нема.</p>}
       <div className={tr ? "tense-grid" : "tense-grid two"}>
         {BLOCKS.filter((t) => (t !== "imp" || imp) && (t !== "fut" || !futIsFog)).map((t) => (
-          <div key={t}>
-            <h4 className="guide-sub">{tenseLabel(t)}</h4>
-            <table className="guide-table forms">
-              {tr && (
-                <thead>
-                  <tr>
-                    <th />
-                    <th>неозначена</th>
-                    <th>означена</th>
-                  </tr>
-                </thead>
-              )}
-              <tbody>
-                {PERSONS.map((p) => (
-                  <tr key={p}>
-                    <td>{PRONOUN[p]}</td>
-                    <td lang="hu">{f(t, false, p)}</td>
-                    {tr && <td lang="hu">{f(t, true, p)}</td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Fragment key={t}>
+            <div>
+              <h4 className="guide-sub">{tenseLabel(t)}</h4>
+              <table className="guide-table forms">
+                {tr && (
+                  <thead>
+                    <tr>
+                      <th />
+                      <th>неозначена</th>
+                      <th>означена</th>
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {PERSONS.map((p) => (
+                    <tr key={p}>
+                      <td>{PRONOUN[p]}</td>
+                      <td lang="hu" className={twinClass(twin, t, false, p)}>
+                        {f(t, false, p)}
+                      </td>
+                      {tr && <td lang="hu">{f(t, true, p)}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {/* Right under the present and past tables, which show the twin. */}
+            {t === "past" && twin && (
+              <div className="span-all">
+                <TwinNote form={twin} />
+              </div>
+            )}
+          </Fragment>
         ))}
       </div>
       {futIsFog && (
