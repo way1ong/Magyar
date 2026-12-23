@@ -1,7 +1,9 @@
 "use client";
 import { patternById, stemByHu } from "@/lib/content";
 import { apply } from "@/lib/harmony";
+import { Fragment } from "react";
 import type { Item } from "@/lib/types";
+import { Hu } from "./GuideUI";
 
 /**
  * Reference tables for the guide: the alphabet with pronunciation hints and
@@ -84,22 +86,39 @@ const CASES: [string, string][] = [
   ["suf-essive-formal", "як хто, у ролі"],
 ];
 
-/** Possessive endings: singular possessor rows are computed, the rest spelled out. */
-const POSSESSIVE: [string, string, string[]][] = [
-  ["мій (-m)", "suf-poss1", []],
-  ["твій (-d)", "suf-poss2", []],
-  ["його, її (-a/-e, -ja/-je)", "suf-poss3", []],
-  ["наш (-unk/-ünk)", "", ["házunk", "kertünk", "sofőrünk"]],
-  ["ваш (-tok/-tek/-tök)", "", ["házatok", "kertetek", "sofőrötök"]],
-  ["їхній (-uk/-ük, -juk/-jük)", "", ["házuk", "kertjük", "sofőrjük"]],
-  ["мої (-im, -aim/-eim, -jaim/-jeim)", "", ["házaim", "kertjeim", "sofőrjeim"]],
-  ["твої (-id, -aid/-eid)", "", ["házaid", "kertjeid", "sofőrjeid"]],
-  ["його, її … (-i, -ai/-ei)", "", ["házai", "kertjei", "sofőrjei"]],
-  ["наші (-ink, -aink/-eink)", "", ["házaink", "kertjeink", "sofőrjeink"]],
-  ["ваші (-itok/-itek, -aitok/-eitek)", "", ["házaitok", "kertjeitek", "sofőrjeitek"]],
-  ["їхні (-ik, -aik/-eik)", "", ["házaik", "kertjeik", "sofőrjeik"]],
+/**
+ * Possessive endings on three model nouns: autó (ends in a vowel), ház (back)
+ * and kert (front, takes -je). One owned thing and several are separate
+ * tables; each row names the owner and the bare ending, and the three forms
+ * show how it attaches. «мій», «твій», «його» rows come from the model
+ * (pattern id), the rest are spelled out.
+ */
+const POSS_NOUNS = ["autó", "ház", "kert"];
+const POSS_ONE: [string, string, string | string[]][] = [
+  ["мій", "-m", "suf-poss1"],
+  ["твій", "-d", "suf-poss2"],
+  ["його, її", "-a/-e, -ja/-je", "suf-poss3"],
+  ["наш", "-nk", ["autónk", "házunk", "kertünk"]],
+  ["ваш", "-tok/-tek", ["autótok", "házatok", "kertetek"]],
+  ["їхній", "-uk/-ük, -juk/-jük", ["autójuk", "házuk", "kertjük"]],
 ];
-const POSS_NOTE = "Присвійне закінчення стоїть перед відмінковим: házamban (у моєму домі), kertjében (у його саду), sofőrünkkel (з нашим водієм). Власник у давальному або без суфікса: a szomszéd háza / a szomszédnak a háza (будинок сусіда). «У мене є» = nekem van + присвійна форма: Nekem van autóm.";
+const POSS_MANY: [string, string, string[]][] = [
+  ["мої", "-im", ["autóim", "házaim", "kertjeim"]],
+  ["твої", "-id", ["autóid", "házaid", "kertjeid"]],
+  ["його, її", "-i", ["autói", "házai", "kertjei"]],
+  ["наші", "-ink", ["autóink", "házaink", "kertjeink"]],
+  ["ваші", "-itok/-itek", ["autóitok", "házaitok", "kertjeitek"]],
+  ["їхні", "-ik", ["autóik", "házaik", "kertjeik"]],
+];
+const POSS_LEAD = "Закінчення показує, чий предмет: ház — дім, házam — мій дім. Окреме слово «мій» не потрібне.";
+const POSS_POINTS = [
+  "Після голосної закінчення стає одразу: autóm, autónk. Після приголосної між ними та сама голосна, що й у множині: lakások → lakásom, házak → házam, kertek → kertem, sofőrök → sofőröm. У «наш» після приголосної завжди u/ü: házunk, kertünk. Кінцеві a/e подовжуються: alma → almám.",
+  "«Його, її» буває -a/-e або -ja/-je, і це треба знати про слово: háza, але kertje. Після голосної завжди -ja/-je: autója. Форму будь-якого слова курсу видно в словнику.",
+  "Кілька речей — це -i- перед закінченням, а не -k: házak — доми, але házaim — мої доми. Після голосної -i- стає одразу: autóim; після приголосної — після форми «його, її»: háza → házaim, kertje → kertjeim.",
+  "Відмінок іде після присвійного закінчення: házamban — у моєму домі, kertjében — у його саду, sofőrünkkel — з нашим водієм.",
+  "Чий саме, кажуть словом перед річчю, а річ бере закінчення «його»: a szomszéd háza — будинок сусіда.",
+  "«У мене є» — van + присвійна форма: Van autóm. — У мене є авто (з наголосом: Nekem van autóm). У когось — з -nak/-nek: Péternek van autója. — У Петра є авто.",
+];
 
 const PERSONS = ["én", "te", "ő", "mi", "ti", "ők"];
 /** Personal pronouns in the cases: suffixes become stems with possessive endings. */
@@ -274,7 +293,51 @@ function Table({ head, rows, hu = [] }: { head: string[]; rows: string[][]; hu?:
 
 const nouns = () => MODEL_NOUNS.map(noun);
 const caseRows = () => CASES.map(([id, q]) => [patternById(id)?.name ?? id, q, ...nouns().map((n) => form(n, id))]);
-const possRows = () => POSSESSIVE.map(([label, id, fixed]) => [label, ...(id ? nouns().map((n) => form(n, id)) : fixed)]);
+const possOne = (): [string, string, string[]][] =>
+  POSS_ONE.map(([who, end, src]) => [who, end, typeof src === "string" ? POSS_NOUNS.map((hu) => form(noun(hu), src)) : src]);
+
+/** One possessive table: owner and bare ending in the first column, then the form on each model noun. */
+function PossTable({ rows }: { rows: [string, string, string[]][] }) {
+  return (
+    <div className="guide-table-wrap">
+      <table className="guide-table poss">
+        <thead>
+          <tr>
+            <th>чий</th>
+            {POSS_NOUNS.map((n) => (
+              <th key={n} lang="hu">
+                {n}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([who, end, forms]) => (
+            <tr key={who + end}>
+              <td>
+                {who}
+                <b className="poss-end" lang="hu">
+                  {/* Break only after a comma, never inside -juk/-jük. */}
+                  {end.split(", ").map((e, i) => (
+                    <Fragment key={e}>
+                      {i > 0 && ", "}
+                      <span>{e}</span>
+                    </Fragment>
+                  ))}
+                </b>
+              </td>
+              {forms.map((f) => (
+                <td key={f} lang="hu">
+                  {f}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export interface GrammarSection {
   key: string;
@@ -286,7 +349,7 @@ export interface GrammarSection {
 
 export function grammarSections(): GrammarSection[] {
   const cases = caseRows();
-  const poss = possRows();
+  const poss = possOne();
   return [
     {
       key: "alphabet",
@@ -314,11 +377,23 @@ export function grammarSections(): GrammarSection[] {
     {
       key: "possessive",
       title: "Присвійні закінчення",
-      text: [...poss.flat(), POSS_NOTE].join(" "),
+      text: [POSS_LEAD, ...poss.flat(2), ...POSS_MANY.flat(2), ...POSS_POINTS].join(" "),
       body: (
         <>
-          <Table head={["чий", "ház", "kert", "sofőr"]} rows={poss} hu={[1, 2, 3]} />
-          <p style={{ fontSize: 15 }}>{POSS_NOTE}</p>
+          <p className="guide-lead">
+            <Hu text={POSS_LEAD} />
+          </p>
+          <h3 className="guide-sub poss-h">Одна річ: мій дім, наш сад</h3>
+          <PossTable rows={poss} />
+          <h3 className="guide-sub poss-h">Кілька речей: мої доми, наші сади</h3>
+          <PossTable rows={POSS_MANY} />
+          <ul className="guide-points">
+            {POSS_POINTS.map((t) => (
+              <li key={t}>
+                <Hu text={t} />
+              </li>
+            ))}
+          </ul>
         </>
       ),
     },
