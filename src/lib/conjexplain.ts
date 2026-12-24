@@ -270,10 +270,10 @@ function defReason(item: Item, def: boolean, shared: boolean, synthetic: boolean
   if (def)
     return synthetic
       ? "Обʼєкт azt («те, це») конкретний, тому означена відміна."
-      : "Означена відміна: обʼєкт конкретний — з артиклем a/az, вказівний (azt, ezt), власна назва чи «мій, твій…» (a könyvemet).";
+      : "Означена відміна: обʼєкт конкретний — з артиклем a/az, вказівний (azt, ezt), власна назва чи «мій, твій…» (a könyvemet). Обʼєкта може й не бути в реченні, коли мається на увазі «це» (Nem tudom. — «Не знаю цього»); обʼєктом буває й ціле речення: Remélem, (hogy) sikerül.";
   return synthetic
     ? "Обʼєкт valamit («щось») невизначений, тому неозначена відміна."
-    : "Неозначена відміна: обʼєкт невизначений (egy könyvet, valamit, слово без артикля) або його немає.";
+    : "Неозначена відміна: обʼєкт невизначений (egy könyvet, valamit, слово без артикля) або його немає. «Мене, тебе, нас, вас» (engem, téged, minket, titeket) теж беруть неозначену, навіть коли їх не названо: Meggyőztél. — «Ти мене переконав». Лише «я — тебе» має своє закінчення: látlak.";
 }
 
 /** The slot of the verb that a wrong answer stands for: the one closest to the asked slot. */

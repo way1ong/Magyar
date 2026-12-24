@@ -9,7 +9,7 @@ import { HELD_BACK_TEXT, heldBack } from "@/lib/readiness";
 import { mistakeCards, mistakeModeRequested, takeMistakeMode } from "@/lib/mistakes";
 import { conjTaskById, randomPerson, type ConjTask } from "@/lib/conjcards";
 import { pickCloze, type Cloze } from "@/lib/conjcloze";
-import { conjugate, isTransitive, paradigmOf, personTenseUa, PRONOUN, slotsFor, tenseLabel } from "@/lib/conj";
+import { conjugate, frameUa, isTransitive, paradigmOf, PRONOUN, slotsFor, tenseLabel } from "@/lib/conj";
 import { compare, type Verdict } from "@/lib/dictation";
 import { explainConj, slotOfForm } from "@/lib/conjexplain";
 import { answer, Rating, sessionCards, type Grade } from "@/lib/scheduler";
@@ -147,13 +147,17 @@ export default function ConjPage() {
   const imp = tense === "imp";
   const mark = imp ? "!" : ".";
   // A sentence whose form is the same in both conjugations (eszem, olvastam) must not claim one of them.
-  const defLabel = cloze?.shared
-    ? "форма однакова в означеній і неозначеній відміні"
+  const defLabel = cloze?.shared ? "форма однакова в означеній і неозначеній відміні" : def ? "означена відміна" : "неозначена відміна";
+  // Why this conjugation, in terms of the synthetic frame's own object. A real sentence
+  // is explained after the answer («Чому так?»): its object can be implied (Nem tudom)
+  // or be "me" (Meggyőztél — indefinite), which one line cannot cover.
+  const reason = cloze
+    ? null
     : def
-      ? "означена відміна — конкретний обʼєкт (azt, a könyvet)"
+      ? "означена, бо azt — конкретний обʼєкт"
       : tr
-        ? "неозначена відміна — обʼєкт невизначений (valamit, egy könyvet)"
-        : "неозначена відміна";
+        ? "неозначена, бо valamit — неконкретний обʼєкт"
+        : "неозначена: у цього дієслова немає обʼєкта";
 
   const grade = async (rating: Grade, right: boolean) => {
     const took = Date.now() - shownAt.current;
@@ -222,14 +226,18 @@ export default function ConjPage() {
             <p className="ua" style={{ marginTop: 0 }}>{cloze.ua}</p>
           </>
         ) : (
-          <p className="hu" lang="hu" style={{ fontSize: 26 }}>
-            ({PRONOUN[person]}) <b>___</b>
-            {object && ` ${object}`}{mark}
-          </p>
+          <>
+            <p className="hu" lang="hu" style={{ fontSize: 26 }}>
+              ({PRONOUN[person]}) <b>___</b>
+              {object && ` ${object}`}{mark}
+            </p>
+            <p className="ua" style={{ marginTop: 0 }}>{frameUa(person, tense, object)}</p>
+          </>
         )}
         <p className="ua" style={{ fontSize: 16 }}>
-          <b lang="hu">{item.hu}</b> — {item.ua} · {personTenseUa(person, tense)}
+          <b lang="hu">{item.hu}</b> — {item.ua}
         </p>
+        {reason && <p className="muted" style={{ fontSize: 14, margin: "0 0 4px" }}>{reason}</p>}
         {done && (
           <>
             {typing && outcome && <p className="muted" style={{ margin: "0 0 4px", color }}>{VERDICT_TEXT[outcome]}</p>}

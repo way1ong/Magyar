@@ -47,6 +47,25 @@ const COND_UA: Record<Person, string> = { "1sg": "я б …", "2sg": "ти б �
 export const personTenseUa = (person: Person, t: Tense) =>
   t === "pot" ? POT_UA[person] : t === "imp" ? IMP_UA[person] : t === "cond" ? COND_UA[person] : `${PRONOUN_UA[person]}, ${tenseLabel(t)}`;
 
+/**
+ * Ukrainian reading of the synthetic drill frame "(én) ___ azt." — "Я б … це.":
+ * the gap and the object stand where they stand in the Hungarian, so every
+ * word of the frame has its meaning (azt = це, valamit = щось) and the mood
+ * shows as Ukrainian does it (б, можу, буду, хай, давайте). The verb itself stays
+ * "…": Ukrainian forms are not modelled.
+ */
+const CAN_UA: Record<Person, string> = { "1sg": "можу", "2sg": "можеш", "3sg": "може", "1pl": "можемо", "2pl": "можете", "3pl": "можуть" };
+const WILL_UA: Record<Person, string> = { "1sg": "буду", "2sg": "будеш", "3sg": "буде", "1pl": "будемо", "2pl": "будете", "3pl": "будуть" };
+const IMP_HEAD_UA: Record<Person, string> = { "1sg": "Хай я", "2sg": "(Ти)", "3sg": "Хай він / вона", "1pl": "Давайте", "2pl": "(Ви)", "3pl": "Хай вони" };
+export function frameUa(person: Person, t: Tense, object: "azt" | "valamit" | ""): string {
+  const obj = object === "azt" ? " це" : object === "valamit" ? " щось" : "";
+  if (t === "imp") return `${IMP_HEAD_UA[person]} …${obj}!`;
+  const who = PRONOUN_UA[person].replace(/^./, (c) => c.toUpperCase());
+  // The future reads like fog + infinitive: "Ми будемо …" ~ "(mi) fogunk …".
+  const head = t === "cond" ? `${who} б …` : t === "pot" ? `${who} ${CAN_UA[person]} …` : t === "fut" ? `${who} ${WILL_UA[person]} …` : `${who} …`;
+  return obj ? `${head}${obj}.` : head;
+}
+
 export const tenseLabel = (t: Tense) => (t === "pot" ? TENSE_UA[t] : t === "imp" || t === "cond" ? `${TENSE_UA[t]} спосіб` : `${TENSE_UA[t]} час`);
 
 export interface Slot {
