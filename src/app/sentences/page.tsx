@@ -186,7 +186,7 @@ export default function SentencesPage() {
       <div className="row">
         <span className="muted">Речення · склади речення зі слів</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>

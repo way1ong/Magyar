@@ -171,7 +171,7 @@ export default function HarmonyPage() {
       <div className="row">
         <span className="muted">Гармонія · {pattern.name}</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>

@@ -153,7 +153,7 @@ export default function BossPage() {
       <div className="row">
         <span className="muted">{KIND_LABEL[q.kind]}</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {qs.length}
         </span>
       </div>

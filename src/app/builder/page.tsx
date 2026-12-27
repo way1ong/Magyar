@@ -165,7 +165,7 @@ export default function BuilderPage() {
       <div className="row">
         <span className="muted">Конструктор · збери слово з блоків</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>
