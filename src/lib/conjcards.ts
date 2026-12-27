@@ -1,11 +1,11 @@
 import { allItems, packIndexOf } from "./content";
-import { hasImperative, isConjugable, isTransitive, parseSlot, PERSONS, TENSES, type Person, type Tense } from "./conj";
+import { hasImperative, isConjugable, isTransitive, parseSlot, askablePersons, TENSES, type Person, type Tense } from "./conj";
 import type { Item } from "./types";
 
 /**
  * Conjugation exercise cards: one per verb and tense (present, past, future, potential -hat/-het, imperative, conditional) × definiteness
  * (definite only for transitive verbs); the person is drawn at random each
- * time, since every verb has all six. Card key: `conj:<itemId>+<tense>.<def>`.
+ * time from those the verb is used in. Card key: `conj:<itemId>+<tense>.<def>`.
  */
 export interface ConjTask {
   id: string;
@@ -30,7 +30,8 @@ export const conjTaskById = (id: string) => tasks.get(id);
 export const conjTaskPackIndex = (t: ConjTask) => packIndexOf(t.item.id);
 
 /** A random person for a task; the slot key is what conjugate() takes. */
-export function randomPerson(): Person {
-  return PERSONS[Math.floor(Math.random() * PERSONS.length)];
+export function randomPerson(item: Item, tense: Tense, def: boolean): Person {
+  const persons = askablePersons(item, tense, def);
+  return persons[Math.floor(Math.random() * persons.length)];
 }
 export { parseSlot };

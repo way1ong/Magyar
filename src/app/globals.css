@@ -263,6 +263,19 @@ nav.tabs span { display: block; font-size: 20px; }
 .guide-table td.twin, b.twin { background: color-mix(in srgb, var(--warn) 24%, var(--card)); }
 b.twin { padding: 0 4px; border-radius: 4px; color: var(--ink); }
 .tense-grid .span-all { grid-column: 1 / -1; }
+/* «Усі дієслова»: groups that open in place, verbs that open under their row. */
+.verb-section { margin-top: 18px; }
+.verb-group { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; min-height: 48px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; margin-bottom: 6px; cursor: pointer; scroll-margin-top: 12px; }
+.verb-group.on { border-color: var(--accent); }
+.verb-list { margin-bottom: 14px; }
+.verb-row { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.verb-row > button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 4px; min-height: 44px; background: none; border: 0; cursor: pointer; font-size: 16px; line-height: 1.35; }
+.verb-row > button small { display: block; font-size: 14px; }
+.verb-row.on > button { font-size: 18px; }
+.verb-open { padding: 0 0 16px; }
+.verb-open .verb-title { display: none; }
+.verb-reset { margin-bottom: 8px; }
+.azt { flex: none; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
 .twin-note { margin-top: 6px; }
 .family-table.pick button { border: 0; background: none; padding: 2px 4px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
 

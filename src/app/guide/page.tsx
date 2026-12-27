@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { allPatterns } from "@/lib/content";
+import { allItems, allPatterns } from "@/lib/content";
+import { isConjugable } from "@/lib/conj";
 import { addRecent, goTo, recentEntries, specifics, takeQuery, terms, type GuideTarget, type RecentEntry } from "@/lib/guide";
 import { GuideResults, type Hit } from "@/components/GuideSearch";
 
@@ -19,6 +20,7 @@ const TILES: { icon: string; title: string; hint: string; target: GuideTarget }[
 
 const SECTIONS = [
   { href: "/guide/verbs", icon: "🏃", title: "Дієслова", hint: "часи й способи, неправильні, будь-яке дієслово" },
+  { href: "/guide/all-verbs", icon: "🔤", title: "Усі дієслова", hint: `${allItems.filter(isConjugable).length} дієслів курсу з усіма формами: за темою, змінами, префіксом` },
   { href: "/guide/tables", icon: "📊", title: "Таблиці", hint: "алфавіт, відмінки, присвійні, займенники, числа, час" },
   { href: "/guide/suffixes", icon: "🧩", title: "Суфікси", hint: `${allPatterns.length} суфіксів за групами` },
   { href: "/guide/specifics", icon: "🆚", title: "Чим угорська не схожа на українську", hint: `${specifics.length} особливостей` },

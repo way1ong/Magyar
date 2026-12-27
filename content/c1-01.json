@@ -100,7 +100,7 @@
     {"id": "c1-01-idezni", "type": "word", "hu": "idézni", "ua": "цитувати", "pos": "verb", "harmony": "front", "example": {"hu": "Idézem a szerzőt.", "ua": "Я цитую автора."}, "tags": ["nominal", "partpast"], "conj": {"tr": true}},
     {"id": "c1-01-kidolgozni", "type": "word", "hu": "kidolgozni", "ua": "розробити (метод, план)", "pos": "verb", "harmony": "back", "example": {"hu": "Kidolgoztunk egy új módszert.", "ua": "Ми розробили новий метод."}, "tags": ["nominal", "partpast"], "conj": {"tr": true}},
     {"id": "c1-01-megjelenni", "type": "word", "hu": "megjelenni", "ua": "виходити (про публікацію); зʼявлятися", "pos": "verb", "harmony": "front", "example": {"hu": "A cikk júniusban jelent meg.", "ua": "Стаття вийшла в червні."}, "conj": {"ik": true}},
-    {"id": "c1-01-folyni", "type": "word", "hu": "folyni", "ua": "тривати; текти", "pos": "verb", "harmony": "back", "example": {"hu": "A kutatás még folyik.", "ua": "Дослідження ще триває."}, "tags": ["exception"], "conj": {"ik": true}},
+    {"id": "c1-01-folyni", "type": "word", "hu": "folyni", "ua": "тривати; текти", "pos": "verb", "harmony": "back", "example": {"hu": "A kutatás még folyik.", "ua": "Дослідження ще триває."}, "tags": ["exception"], "conj": {"ik": true, "persons": "3"}},
     {"id": "c1-01-statisztikailag", "type": "word", "hu": "statisztikailag", "ua": "статистично", "pos": "adv", "example": {"hu": "Statisztikailag jelentős.", "ua": "Статистично значуще."}}
   ],
   "patterns": [

@@ -1,9 +1,10 @@
 "use client";
 import { Fragment } from "react";
-import { conjugate, hasImperative, isTransitive, PERSONS, presPastTwin, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
+import { conjugate, hasImperative, isRare, isTransitive, PERSONS, personsOf, presPastTwin, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
 import { verbItem, type ConjCard } from "@/lib/guide";
 import type { Item } from "@/lib/types";
 import { DataTable, Hu } from "./GuideUI";
+import { RareMark } from "./RareMark";
 import { TwinNote, twinClass } from "./TwinNote";
 
 /**
@@ -159,18 +160,23 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
   const tr = isTransitive(item);
   const imp = hasImperative(item);
   const f = (tense: Tense, def: boolean, person: Person) => conjugate(item, { tense, def, person });
-  const fut = f("fut", false, "1sg");
+  const persons = personsOf(item);
+  // A verb used only of things and events (történik) shows its 3rd person instead of «я», «ти».
+  const all = persons.length === 6;
+  const me: Person = all ? "1sg" : "3sg";
+  const presWho: Person = isRare(item, { tense: "pres", def: false, person: me }) ? "3sg" : me;
+  const fut = f("fut", false, me);
   const futIsFog = fut.includes(" ");
   const twin = presPastTwin(item);
   const key: [string, string, string][] = [
-    ["теперішній", f("pres", false, "1sg"), "я"],
-    ["минулий", f("past", false, "3sg"), "він, вона"],
-    ["майбутній", fut, "я"],
-    ...(imp ? ([["наказовий", f("imp", false, "2sg") + "!", "ти"]] as [string, string, string][]) : []),
-    ["умовний", f("cond", false, "1sg"), "я б"],
-    ["може", f("pot", false, "3sg"), "він, вона"],
+    ["теперішній", f("pres", false, presWho), !all ? "воно" : presWho === "1sg" ? "я" : "він, вона"],
+    ["минулий", f("past", false, "3sg"), all ? "він, вона" : "воно"],
+    ["майбутній", fut, all ? "я" : "воно"],
+    ...(imp ? ([["наказовий", f("imp", false, all ? "2sg" : "3sg") + "!", all ? "ти" : "хай"]] as [string, string, string][]) : []),
+    ["умовний", f("cond", false, me), all ? "я б" : "воно б"],
+    ["може", f("pot", false, "3sg"), all ? "він, вона" : "воно"],
   ];
-  const fogLine = (def: boolean) => (["1sg", "2sg", "3sg"] as Person[]).map((p) => f("fut", def, p)).join(", ") + "…";
+  const fogLine = (def: boolean) => persons.slice(0, 3).map((p) => f("fut", def, p)).join(", ") + (all ? "…" : "");
   return (
     <div className="verb-forms">
       <h3 className="verb-title">
@@ -191,6 +197,7 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
           </div>
         ))}
       </dl>
+      {!all && <p className="guide-sub">{persons.length === 1 ? "Лише форма «ő»: так кажуть про погоду." : "Лише форми «ő» і «ők»: так кажуть про речі й події."}</p>}
       {!tr && <p className="guide-sub">Лише неозначена відміна: обʼєкта в цього дієслова нема.</p>}
       <div className={tr ? "tense-grid" : "tense-grid two"}>
         {BLOCKS.filter((t) => (t !== "imp" || imp) && (t !== "fut" || !futIsFog)).map((t) => (
@@ -208,11 +215,12 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
                   </thead>
                 )}
                 <tbody>
-                  {PERSONS.map((p) => (
+                  {persons.map((p) => (
                     <tr key={p}>
                       <td>{PRONOUN[p]}</td>
                       <td lang="hu" className={twinClass(twin, t, false, p)}>
                         {f(t, false, p)}
+                        {isRare(item, { tense: t, def: false, person: p }) && <RareMark />}
                       </td>
                       {tr && <td lang="hu">{f(t, true, p)}</td>}
                     </tr>
