@@ -100,7 +100,7 @@
   ],
   "patterns": [
     {"id":"suf-sociative","name":"-stul / -stül (разом із)","short":"разом із кимось / чимось як одне ціле (családostul — усією сімʼєю)","meaning":"«разом із …, з усім …»: család → családostul (усією сімʼєю), gyerek → gyerekestül (разом із дітьми), kutya → kutyástul (разом із собакою), ház → házastul (разом із будинком); mindenestül — з усім разом. Сполучна голосна як у прикметника на -s (házas, gyerekes).","forms":{"back":"stul","front":"stül","front_rounded":"stül"},"attachesTo":["noun"],"inflect":"stul","frames":{"*":{"hu":"___ jöttek.","ua":"Вони прийшли ___."}},"examples":[{"stem":"család","result":"családostul","ua":"усією сімʼєю"},{"stem":"gyerek","result":"gyerekestül","ua":"разом із дітьми"},{"stem":"kutya","result":"kutyástul","ua":"разом із собакою"},{"stem":"ház","result":"házastul","ua":"разом із будинком"},{"stem":"autó","result":"autóstul","ua":"разом із авто"},{"stem":"bőrönd","result":"bőröndöstül","ua":"разом із валізою"},{"stem":"bútor","result":"bútorostul","ua":"разом із меблями"}]},
-    {"id": "suf-family", "name": "-ék (родина, компанія когось)", "short": "родина чи компанія когось (szomszédék — сусіди)", "meaning": "«такий-то з родиною / з компанією»: szomszéd → szomszédék (сусіди як сімʼя), Kovács → Kovácsék (Ковачі), anya → anyáék (мама з родиною, батьки); одна форма для всіх основ, кінцеве -a/-e подовжується: kolléga → kollégáék; далі слово поводиться як множина: Kovácsék elköltöztek", "forms": {"back": "ék", "front": "ék", "front_rounded": "ék"}, "roles": ["person"], "frames": {"person": {"hu": "A ___ átjönnek.", "ua": "___ прийдуть у гості."}}, "examples": [
+    {"id": "suf-family", "name": "-ék (родина, компанія когось)", "short": "родина чи компанія когось (szomszédék — сусіди)", "meaning": "«такий-то з родиною / з компанією»: szomszéd → szomszédék (сусіди як сімʼя), Kovács → Kovácsék (Ковачі), anya → anyáék (мама з родиною, батьки); одна форма для всіх основ, кінцеве -a/-e подовжується: kolléga → kollégáék; далі слово поводиться як множина: Kovácsék elköltöztek. Кажуть про знайомих і близьких: сусідів, друзів, рідню, прізвища; з посадою (igazgatóék) звучить рідко або іронічно", "forms": {"back": "ék", "front": "ék", "front_rounded": "ék"}, "roles": ["person"], "frames": {"person": {"hu": "A ___ átjönnek.", "ua": "___ прийдуть у гості."}}, "examples": [
       {"stem": "szomszéd", "result": "szomszédék", "ua": "сусіди (сімʼя)"},
       {"stem": "Kovács", "result": "Kovácsék", "ua": "Ковачі", "frame": {"hu": "___ átjönnek.", "ua": "___ прийдуть у гості."}},
       {"stem": "Szabó", "result": "Szabóék", "ua": "Сабо (родина)", "frame": {"hu": "___ átjönnek.", "ua": "___ прийдуть у гості."}},
@@ -110,13 +110,7 @@
       {"stem": "anya", "result": "anyáék", "ua": "мама з родиною; батьки", "frame": {"hu": "___ átjönnek.", "ua": "___ прийдуть у гості."}},
       {"stem": "apa", "result": "apáék", "ua": "тато з родиною", "frame": {"hu": "___ átjönnek.", "ua": "___ прийдуть у гості."}},
       {"stem": "nagymama", "result": "nagymamáék", "ua": "бабуся з дідусем", "frame": {"hu": "___ átjönnek.", "ua": "___ прийдуть у гості."}},
-      {"stem": "tulajdonos", "result": "tulajdonosék", "ua": "власники (родина власника)"},
-      {"stem": "főnök", "result": "főnökék", "ua": "начальник із родиною"},
-      {"stem": "kolléga", "result": "kollégáék", "ua": "колега з родиною"},
-      {"stem": "tanár", "result": "tanárék", "ua": "учитель із родиною"},
-      {"stem": "orvos", "result": "orvosék", "ua": "лікар із родиною"},
-      {"stem": "igazgató", "result": "igazgatóék", "ua": "директор із родиною"},
-      {"stem": "albérlő", "result": "albérlőék", "ua": "орендарі (родина)"}
+      {"stem": "kolléga", "result": "kollégáék", "ua": "колега з родиною"}
     ] }
   ],
   "examples": [

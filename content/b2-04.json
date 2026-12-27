@@ -242,7 +242,7 @@
     {"pattern": "suf-instrumental", "stem": "közönség", "result": "közönséggel", "ua": "з публікою"},
     {"pattern": "suf-instrumental", "stem": "művész", "result": "művésszel", "ua": "з митцем"},
     {"pattern": "suf-instrumental", "stem": "tánc", "result": "tánccal", "ua": "танцем", "frame": {"hu": "___ ünneplünk.", "ua": "Ми святкуємо ___."}},
-    {"pattern": "suf-instrumental", "stem": "jelmez", "result": "jelmezzel", "ua": "із костюмом", "frame": {"hu": "___ jövök.", "ua": "Я приходжу ___."}},
+    {"pattern": "suf-inessive", "stem": "jelmez", "result": "jelmezben", "ua": "у костюмі", "frame": {"hu": "___ megyek a buliba.", "ua": "Я йду на вечірку ___."}},
     {"pattern": "suf-causal", "stem": "kultúra", "result": "kultúráért", "ua": "за культуру", "frame": {"hu": "Küzdünk a ___.", "ua": "Ми боремося ___."}},
     {"pattern": "suf-terminative", "stem": "hétvége", "result": "hétvégéig", "ua": "до вихідних"},
     {"pattern": "suf-terminative", "stem": "fesztivál", "result": "fesztiválig", "ua": "до фестивалю"},
