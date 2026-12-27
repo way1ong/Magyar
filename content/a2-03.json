@@ -100,7 +100,7 @@
     {"id": "a2-03-kiadni", "type": "word", "hu": "kiadni", "ua": "здавати в оренду", "pos": "verb", "tags": ["potadj"], "harmony": "back", "example": {"hu": "Kiadom a lakást.", "ua": "Я здаю квартиру."}, "conj": {"tr": true}},
     {"id": "a2-03-koltozni", "type": "word", "hu": "költözni", "ua": "переїжджати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Jövő héten költözünk.", "ua": "Наступного тижня ми переїжджаємо."}, "conj": {"ik": true}},
     {"id": "a2-03-mosni", "type": "word", "hu": "mosni", "ua": "прати; мити", "pos": "verb", "harmony": "back", "example": {"hu": "Hétvégén mosok.", "ua": "На вихідних я перу."}, "tags": ["caus", "partpast", "partpres", "nominal"], "conj": {"tr": true}},
-    {"id": "a2-03-mosogatni", "type": "word", "hu": "mosogatni", "ua": "мити посуд", "pos": "verb", "harmony": "back", "example": {"hu": "Én mosogatok.", "ua": "Посуд мию я."}},
+    {"id": "a2-03-mosogatni", "type": "word", "hu": "mosogatni", "ua": "мити посуд", "pos": "verb", "harmony": "back", "example": {"hu": "Én mosogatok.", "ua": "Посуд мию я."}, "conj": {"tr": true}},
     {"id": "a2-03-porszivozni", "type": "word", "hu": "porszívózni", "ua": "пилососити", "pos": "verb", "harmony": "back", "example": {"hu": "Szombaton porszívózom.", "ua": "У суботу я пилосошу."}, "conj": {"ik": true}},
     {"id": "a2-03-vasalni", "type": "word", "hu": "vasalni", "ua": "прасувати", "pos": "verb", "harmony": "back", "example": {"hu": "Vasalom az inget.", "ua": "Я прасую сорочку."}, "conj": {"tr": true}},
     {"id": "a2-03-sutni", "type": "word", "hu": "sütni", "ua": "пекти; смажити; світити (про сонце)", "pos": "verb", "tags": ["caus", "partpast"], "harmony": "front_rounded", "example": {"hu": "Süteményt sütök.", "ua": "Я печу тістечка."}, "conj": {"tr": true}},
@@ -108,7 +108,7 @@
     {"id": "a2-03-felkapcsolni", "type": "word", "hu": "felkapcsolni", "ua": "увімкнути (світло)", "pos": "verb", "harmony": "back", "example": {"hu": "Kapcsold fel a villanyt!", "ua": "Увімкни світло!"}, "conj": {"tr": true}},
     {"id": "a2-03-lekapcsolni", "type": "word", "hu": "lekapcsolni", "ua": "вимкнути (світло)", "pos": "verb", "harmony": "back", "example": {"hu": "Lekapcsoltam a villanyt.", "ua": "Я вимкнув світло."}, "conj": {"tr": true}},
     {"id": "a2-03-szerelni", "type": "word", "hu": "szerelni", "ua": "ремонтувати, монтувати", "pos": "verb", "harmony": "front", "example": {"hu": "A szerelő szereli a csapot.", "ua": "Сантехнік ремонтує кран."}, "conj": {"tr": true}},
-    {"id": "a2-03-csopogni", "type": "word", "hu": "csöpögni", "ua": "капати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Csöpög a csap.", "ua": "Кран капає."}},
+    {"id": "a2-03-csopogni", "type": "word", "hu": "csöpögni", "ua": "капати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Csöpög a csap.", "ua": "Кран капає."}, "conj": {"persons": "3"}},
     { "id": "a2-03-rendet-rakni", "type": "word", "hu": "rendet rakni", "ua": "наводити лад", "pos": "verb" }
   ],
   "patterns": [

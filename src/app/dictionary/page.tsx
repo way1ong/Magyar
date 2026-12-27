@@ -2,7 +2,7 @@
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { formsFor, packOf, roleLabel, searchItems } from "@/lib/dictionary";
-import { conjugate, hasImperative, isConjugable, isTransitive, PERSONS, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { conjugate, hasImperative, isConjugable, isTransitive, personsOf, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
 import { TwinNote, twinClass } from "@/components/TwinNote";
 import type { Item } from "@/lib/types";
 
@@ -26,7 +26,7 @@ function Conjugation({ item }: { item: Item }) {
                 </tr>
               </thead>
               <tbody>
-                {PERSONS.map((p) => (
+                {personsOf(item).map((p) => (
                   <tr key={p}>
                     <td>{PRONOUN[p]}</td>
                     <td lang="hu" className={twinClass(twin, t, false, p)}>

@@ -164,6 +164,8 @@ export interface VerbConj {
   past?: "t" | "ott" | "full" | "tt";
   /** No linking vowels despite a final consonant cluster: áll → állsz, állnak. */
   link?: false;
+  /** Only these persons are used: "3sg" weather (havazik), "3" things and events (történik, elromlik). */
+  persons?: "3" | "3sg";
   /** Full-form overrides by slot key ("past.indef.3sg": "…"). */
   forms?: Record<string, string>;
 }

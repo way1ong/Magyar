@@ -93,7 +93,7 @@ export default function ConjPage() {
     if (!task) return null;
     // A real sentence from the content when one uses this verb in this tense; its person is fixed.
     const cloze: Cloze | null = pickCloze(task);
-    const person = cloze?.person ?? randomPerson();
+    const person = cloze?.person ?? randomPerson(task.item);
     const correct = conjugate(task.item, { tense: task.tense, def: task.def, person });
     const pool = slotsFor(task.item)
       .map((s) => ({ s, f: conjugate(task.item, s) }))
@@ -231,7 +231,7 @@ export default function ConjPage() {
               ({PRONOUN[person]}) <b>___</b>
               {object && ` ${object}`}{mark}
             </p>
-            <p className="ua" style={{ marginTop: 0 }}>{frameUa(person, tense, object)}</p>
+            <p className="ua" style={{ marginTop: 0 }}>{frameUa(person, tense, object, !!item.conj?.persons)}</p>
           </>
         )}
         <p className="ua" style={{ fontSize: 16 }}>

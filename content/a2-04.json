@@ -88,7 +88,7 @@
     { "id": "a2-04-enyhe", "type": "word", "hu": "enyhe", "ua": "легкий, незначний", "pos": "adj", "harmony": "front", "tags": ["grad"] },
     { "id": "a2-04-fajdalmas", "type": "word", "hu": "fájdalmas", "ua": "болючий", "pos": "adj", "harmony": "back", "tags": ["grad"] },
 
-    {"id": "a2-04-fajni", "type": "word", "hu": "fájni", "ua": "боліти", "pos": "verb", "harmony": "back", "example": {"hu": "Fáj a lábam.", "ua": "У мене болить нога."}},
+    {"id": "a2-04-fajni", "type": "word", "hu": "fájni", "ua": "боліти", "pos": "verb", "harmony": "back", "example": {"hu": "Fáj a lábam.", "ua": "У мене болить нога."}, "conj": {"persons": "3"}},
     {"id": "a2-04-kohogni", "type": "word", "hu": "köhögni", "ua": "кашляти", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Egész éjjel köhögtem.", "ua": "Я кашляв цілу ніч."}, "tags": ["nominal"]},
     {"id": "a2-04-tusszenteni", "type": "word", "hu": "tüsszenteni", "ua": "чхати", "pos": "verb", "harmony": "front", "example": {"hu": "Sokat tüsszentek.", "ua": "Я багато чхаю."}},
     {"id": "a2-04-megfazni", "type": "word", "hu": "megfázni", "ua": "застудитися", "pos": "verb", "harmony": "back", "example": {"hu": "Megfáztam.", "ua": "Я застудився."}, "conj": {"ik": true}},

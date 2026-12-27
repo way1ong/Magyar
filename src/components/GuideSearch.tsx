@@ -117,7 +117,7 @@ export function searchGuide(q: string): { group: Group; title: string; hits: Hit
   for (const { it, hu, ua } of index.course) {
     const s = cyr ? (ua.startsWith(needle) ? 1 : ua.includes(needle) ? 2 : -1) : hu === needle ? 0 : hu.startsWith(needle) ? 1 : -1;
     if (s < 0) continue;
-    scored.push(["course", s * 1000 + it.hu.length, { label: `${it.hu} — ${it.ua}`, target: { href: "/guide/verbs", view: "any", item: it.hu }, recent: it.hu }]);
+    scored.push(["course", s * 1000 + it.hu.length, { label: `${it.hu} — ${it.ua}`, target: { href: "/guide/all-verbs", item: it.hu }, recent: it.hu }]);
   }
   // Groups in their fixed order, but a group whose title matched comes before groups that matched only in text.
   return GROUPS.flatMap(([group, title], order) => {

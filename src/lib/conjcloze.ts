@@ -1,5 +1,5 @@
 import { allItems } from "./content";
-import { conjugate, isPrefixWord, isTransitive, PERSONS, type Person } from "./conj";
+import { conjugate, isPrefixWord, isTransitive, personsOf, type Person } from "./conj";
 import type { ConjTask } from "./conjcards";
 
 /**
@@ -72,7 +72,7 @@ export function clozesFor(task: ConjTask): Cloze[] {
   const twins: Cloze[] = [];
   const { item, tense, def } = task;
   const tr = isTransitive(item);
-  for (const person of PERSONS) {
+  for (const person of personsOf(item)) {
     const form = conjugate(item, { tense, def, person });
     if (!form || form.length < 3 || nonVerbs.has(form.toLowerCase()) || HOMONYMS.has(form.toLowerCase())) continue;
     const shared = tr && conjugate(item, { tense, def: !def, person }) === form;

@@ -57,10 +57,12 @@ export const personTenseUa = (person: Person, t: Tense) =>
 const CAN_UA: Record<Person, string> = { "1sg": "можу", "2sg": "можеш", "3sg": "може", "1pl": "можемо", "2pl": "можете", "3pl": "можуть" };
 const WILL_UA: Record<Person, string> = { "1sg": "буду", "2sg": "будеш", "3sg": "буде", "1pl": "будемо", "2pl": "будете", "3pl": "будуть" };
 const IMP_HEAD_UA: Record<Person, string> = { "1sg": "Хай я", "2sg": "(Ти)", "3sg": "Хай він / вона", "1pl": "Давайте", "2pl": "(Ви)", "3pl": "Хай вони" };
-export function frameUa(person: Person, t: Tense, object: "azt" | "valamit" | ""): string {
+/** `thing`: a verb said only of things and events (történik) — «воно», not «він / вона». */
+export function frameUa(person: Person, t: Tense, object: "azt" | "valamit" | "", thing = false): string {
   const obj = object === "azt" ? " це" : object === "valamit" ? " щось" : "";
-  if (t === "imp") return `${IMP_HEAD_UA[person]} …${obj}!`;
-  const who = PRONOUN_UA[person].replace(/^./, (c) => c.toUpperCase());
+  const it = thing && person === "3sg";
+  if (t === "imp") return `${it ? "Хай воно" : IMP_HEAD_UA[person]} …${obj}!`;
+  const who = (it ? "воно" : PRONOUN_UA[person]).replace(/^./, (c) => c.toUpperCase());
   // The future reads like fog + infinitive: "Ми будемо …" ~ "(mi) fogunk …".
   const head = t === "cond" ? `${who} б …` : t === "pot" ? `${who} ${CAN_UA[person]} …` : t === "fut" ? `${who} ${WILL_UA[person]} …` : `${who} …`;
   return obj ? `${head}${obj}.` : head;
@@ -88,6 +90,12 @@ const PREFIXES = [
   "meg", "el", "ki", "be", "fel", "föl", "le", "át", "oda", "ide", "szét", "rá", "alá", "elő", "túl", "fenn", "benn", "lenn", "kinn",
 ].sort((a, b) => b.length - a.length);
 
+/** First parts that leave the verb the way a prefix does (lakj jól!, együtt fogunk működni) but are ordinary words on their own. */
+const COMPOUND_FIRST = ["együtt", "jól"];
+
+/** Verbs whose first syllables merely look like a prefix (be-szél, fel-el, kirándul): never split. */
+const NOT_SEPARABLE = new Set(["beszélni", "beszélgetni", "felelni", "lélegezni", "ellenőrizni", "kiabálni", "elemezni", "lelkesedni", "kelni", "menni", "túlórázni", "előzni", "betegeskedni", "becsülni", "fellebbezni", "kölcsönözni", "ellenezni", "kicsinyíteni", "befolyásolni", "lektorálni", "felejteni", "kirándulni", "feltételezni"]);
+
 const VOWEL = /[aáeéiíoóöőuúüű]/;
 
 /** True for a separable verb prefix standing on its own (meg, el, egyet…). */
@@ -95,7 +103,8 @@ export const isPrefixWord = (w: string) => PREFIXES.includes(w.toLowerCase());
 
 /** Split "bevenni" into ["be", "venni"]; the base must keep a vowel and end in -ni. */
 export function splitPrefix(inf: string): [string, string] {
-  for (const p of PREFIXES) {
+  if (NOT_SEPARABLE.has(inf)) return ["", inf];
+  for (const p of [...COMPOUND_FIRST, ...PREFIXES]) {
     const base = inf.slice(p.length);
     if (inf.startsWith(p) && base.endsWith("ni") && base.length >= 4 && VOWEL.test(base.slice(0, -2))) return [p, base];
   }
@@ -134,10 +143,10 @@ const endsInCluster = (stem: string) => {
 };
 const syllables = (s: string) => [...s].filter((c) => VOWEL.test(c)).length;
 
-/** Join a j-initial ending to a sibilant stem: olvas+ja → olvassa, főz+jük → főzzük. */
+/** Join a j-initial ending to a sibilant stem: olvas+ja → olvassa, főz+jük → főzzük, úsz+ja → ússza. */
 function joinJ(stem: string, ending: string): string {
   const c = finalConsonant(stem);
-  return c && SIBILANT.has(c) && ending.startsWith("j") ? stem + c + ending.slice(1) : stem + ending;
+  return c && SIBILANT.has(c) && ending.startsWith("j") ? stem.slice(0, -c.length) + doubled(c) + ending.slice(1) : stem + ending;
 }
 
 /** The doubled spelling of a consonant: s → ss, sz → ssz, z → zz, dz → ddz. */
@@ -213,8 +222,6 @@ const POT_STEM: Record<string, string> = { enni: "ehet", inni: "ihat", venni: "v
 
 /** fog in the present: the auxiliary of the future. */
 const FOG = { indef: "fogok fogsz fog fogunk fogtok fognak".split(" "), def: "fogom fogod fogja fogjuk fogjátok fogják".split(" ") };
-/** Verbs whose first syllables merely look like a prefix (be-szél, fel-el, lé-legez): never split for the future. */
-const NOT_SEPARABLE = new Set(["beszélni", "beszélgetni", "felelni", "lélegezni", "ellenőrizni", "kiabálni", "elemezni", "lelkesedni", "kelni", "menni", "túlórázni", "előzni", "betegeskedni", "becsülni", "fellebbezni", "kölcsönözni", "ellenezni", "kicsinyíteni", "befolyásolni", "lektorálni", "felejteni"]);
 
 function p(pi: string, pd: string | null, qi: string, qd: string | null): Record<string, string> {
   const out: Record<string, string> = {};
@@ -300,13 +307,17 @@ export function conjugate(item: Item, slot: Slot): string {
   if (slot.tense === "cond" && !irr) return conditional(item, P, slot);
   if (slot.tense === "pot") {
     // -hat/-het on the full stem (parkolhat, érezhet, mozoghat), then present endings.
-    const stem = POT_STEM[P.base] ?? P.stem + (harmonyOf(P.stem, item.harmony ?? "back") === "back" ? "hat" : "het");
-    const derived: Item = { ...item, hu: P.prefix + stem + "ni", conj: { tr: c.tr, ik: false } };
+    // The sz/d verbs take the d-stem (haragudhat, megnyugodhat), except alhat and fekhet.
+    const [pre, base] = splitPrefix(item.hu);
+    const own = POT_STEM[base] ?? null;
+    const full = P.stem.endsWith("sz") && c.pastStem ? c.pastStem : P.stem;
+    const stem = own ?? full + (harmonyOf(full, item.harmony ?? "back") === "back" ? "hat" : "het");
+    const derived: Item = { ...item, hu: (own ? pre : P.prefix) + stem + "ni", conj: { tr: c.tr, ik: false } };
     return conjugate(derived, { ...slot, tense: "pres" });
   }
   if (slot.tense === "fut") {
     // fog + infinitive; a separable prefix comes first: el fogok menni, meg fogom nézni.
-    const [pre, base] = NOT_SEPARABLE.has(item.hu) ? ["", item.hu] : splitPrefix(item.hu);
+    const [pre, base] = splitPrefix(item.hu);
     const aux = FOG[slot.def ? "def" : "indef"][PERSONS.indexOf(slot.person)];
     return `${pre ? pre + " " : ""}${aux} ${base}`;
   }
@@ -368,6 +379,14 @@ export function conjugate(item: Item, slot: Slot): string {
   return P.prefix + form;
 }
 
+/**
+ * The persons a verb is really used in: "havazom" or "történek" are forms nobody
+ * says. `conj.persons`: "3sg" for the weather (havazik), "3" for things and
+ * events (történik, elromlik, fáj). Drills, options and tables keep to these.
+ */
+export const personsOf = (item: Item): Person[] =>
+  item.conj?.persons === "3sg" ? ["3sg"] : item.conj?.persons === "3" ? ["3sg", "3pl"] : PERSONS;
+
 /** Does the verb take the imperative? (`conj.imp: false` removes it: tetszik.) */
 export const hasImperative = (item: Item) => item.conj?.imp !== false;
 
@@ -378,6 +397,7 @@ export const hasImperative = (item: Item) => item.conj?.imp !== false;
  * forms never meet (kéritek / kérték).
  */
 export function presPastTwin(item: Item): string | null {
+  if (item.conj?.persons) return null;
   const ti = conjugate(item, { tense: "pres", def: false, person: "2pl" });
   return ti && ti === conjugate(item, { tense: "past", def: false, person: "3pl" }) ? ti : null;
 }
@@ -400,17 +420,16 @@ function imperative(item: Item, P: Paradigm, slot: Slot): string {
   if (irr) {
     const f = irr[slotKey(slot)];
     if (!f) return "";
-    return !NOT_SEPARABLE.has(item.hu) && P.prefix ? `${f} ${P.prefix}` : P.prefix + f;
+    return P.prefix ? `${f} ${P.prefix}` : f;
   }
   const x = impParts(item, slot)!;
-  return x.separable && x.prefix ? `${x.word} ${x.prefix}` : x.prefix + x.word;
+  return x.prefix ? `${x.word} ${x.prefix}` : x.word;
 }
 
 /** One regular imperative form in pieces: the form itself and «Чому так?» are built from this. */
 export interface ImpParts {
-  /** The verb's prefix: after the verb when `separable` (nézd meg), else in front (beszélj). */
+  /** The verb's prefix, which stands after the verb here (nézd meg). */
   prefix: string;
-  separable: boolean;
   /** The stem -j joins: the present stem, or the past stem of the sz/d verbs (`dStem`: alszik → alud). */
   stem: string;
   dStem: boolean;
@@ -430,7 +449,6 @@ export function impParts(item: Item, slot: Slot): ImpParts | null {
   const P = analyse(item);
   if (IRREGULAR[P.base]) return null;
   const c = item.conj ?? {};
-  const separable = !NOT_SEPARABLE.has(item.hu);
   // The sz/d verbs build the imperative on the d-stem: alsz / alud → aludj.
   const dStem = P.stem.endsWith("sz") && !!c.pastStem && c.pastStem !== P.stem;
   let stem = dStem ? c.pastStem! : P.stem;
@@ -440,7 +458,7 @@ export function impParts(item: Item, slot: Slot): ImpParts | null {
     : impStemInfo(stem);
   let prefix = P.prefix;
   // Explicit stems are whole words (elromol): peel the prefix off so it can follow the verb.
-  if (!prefix && separable) {
+  if (!prefix) {
     const [pre] = splitPrefix(item.hu);
     if (pre && stem.startsWith(pre) && j.startsWith(pre)) {
       stem = stem.slice(pre.length);
@@ -455,7 +473,7 @@ export function impParts(item: Item, slot: Slot): ImpParts | null {
   const ending = !slot.def
     ? { "1sg": a + "k", "2sg": "", "3sg": o + "n", "1pl": u + "nk", "2pl": a + "t" + e + "k", "3pl": a + "n" + a + "k" }[slot.person]
     : { "1sg": a + "m", "2sg": "", "3sg": a, "1pl": u + "k", "2pl": á + "t" + e + "k", "3pl": á + "k" }[slot.person];
-  return { prefix, separable, stem, dStem, j, join, ending, short, word: short ? impShort(stem, j) : j + ending };
+  return { prefix, stem, dStem, j, join, ending, short, word: short ? impShort(stem, j) : j + ending };
 }
 
 /**
@@ -513,10 +531,10 @@ export function slotsFor(item: Item): Slot[] {
   const tr = isTransitive(item);
   const out: Slot[] = [];
   const tenses: Tense[] = TENSES.filter((t) => t !== "imp" || hasImperative(item));
-  for (const tense of tenses) for (const def of tr ? [false, true] : [false]) for (const person of PERSONS) out.push({ tense, def, person });
+  for (const tense of tenses) for (const def of tr ? [false, true] : [false]) for (const person of personsOf(item)) out.push({ tense, def, person });
   return out;
 }
 
-/** All six forms of one tense/definiteness. */
+/** The forms of one tense/definiteness, in the persons the verb has. */
 export const paradigmOf = (item: Item, tense: Tense, def: boolean) =>
-  PERSONS.map((person) => ({ person, form: conjugate(item, { tense, def, person }) }));
+  personsOf(item).map((person) => ({ person, form: conjugate(item, { tense, def, person }) }));

@@ -1,4 +1,4 @@
-import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isTransitive, isTwinSlot, personTenseUa, presPastTwin, PRONOUN, PRONOUN_UA, slotsFor, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
+import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isTransitive, isTwinSlot, personsOf, personTenseUa, presPastTwin, PRONOUN, PRONOUN_UA, slotsFor, splitPrefix, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
 import { finalConsonant } from "./harmony";
 import type { Item } from "./types";
 
@@ -18,6 +18,8 @@ export interface ConjExplanation {
 }
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+/** First parts that are words, not prefixes: lakj jól!, együtt fogunk működni. */
+const WORD_FIRST = new Set(["jól", "együtt"]);
 const SIBILANTS = ["sz", "zs", "dz", "s", "z"];
 
 /**
@@ -100,13 +102,13 @@ function alsoLike(key: string, own: string): string {
 const doubledName = (c: string) => `${c} подвоюється${c.length === 2 ? ` (${c[0] + c})` : ""}`;
 
 /** How -j met the end of the stem: ért + j → érts, and why. Nothing to say when it is simply added (várj). */
-function impJoinLine(x: ImpParts, pre: string): string | null {
-  const S = pre + x.stem, J = pre + x.j;
+function impJoinLine(x: ImpParts): string | null {
+  const S = x.stem, J = x.j;
   switch (x.join) {
     case "plain":
       return null;
     case "override":
-      return `${J} — виняток: за загальним правилом з ${S} + j вийшло б ${pre + impStemInfo(x.stem).j}. Цю основу наказового треба запамʼятати.`;
+      return `${J} — виняток: за загальним правилом з ${S} + j вийшло б ${impStemInfo(x.stem).j}. Цю основу наказового треба запамʼятати.`;
     case "tLong": {
       const before = x.stem.slice(0, -1);
       const v = before.at(-1) ?? "";
@@ -130,10 +132,9 @@ function impJoinLine(x: ImpParts, pre: string): string | null {
 /** The imperative form in parts (ért + j + ük → értsük), how -j joined, the d-stem, the prefix after the verb, a twin present form. */
 function impLines(item: Item, slot: Slot, form: string, brief: boolean): string[] {
   const x = impParts(item, slot);
-  if (!x || !same(x.separable && x.prefix ? `${x.word} ${x.prefix}` : x.prefix + x.word, form)) return [];
+  if (!x || !same(x.prefix ? `${x.word} ${x.prefix}` : x.word, form)) return [];
   const tr = isTransitive(item);
-  const pre = x.separable ? "" : x.prefix; // a prefix that stays in front: beszélj
-  const S = pre + x.stem, J = pre + x.j, W = pre + x.word;
+  const S = x.stem, J = x.j, W = x.word;
   const out: string[] = [];
   if (x.short) {
     // The short definite «te»: the j-stem without its j or doubling, plus d (dd after a vowel: lődd).
@@ -141,16 +142,16 @@ function impLines(item: Item, slot: Slot, form: string, brief: boolean): string[
     const how =
       d === "dd" ? "після голосної d подвоюється"
       : b === x.j ? `основа наказового ${J} і d`
-      : x.j === b + "j" ? `основа ${pre + b} і d, без j`
+      : x.j === b + "j" ? `основа ${b} і d, без j`
       : `основа наказового ${J} з одним ${finalConsonant(b)} і d`;
-    out.push(`Будова: ${pre + b} + ${d} → ${W} — коротка форма для «te» в означеній відміні: ${how}.`);
+    out.push(`Будова: ${b} + ${d} → ${W} — коротка форма для «te» в означеній відміні: ${how}.`);
   } else if (x.join === "override") {
     out.push(x.ending ? `Будова: ${J} + ${x.ending} → ${W} — основа наказового ${J} і закінчення ${conjName(item, slot, form)}для ${who(slot)}.` : `Будова: ${W} — основа наказового; для «te»${tr ? " в неозначеній відміні" : ""} закінчення нема.`);
   } else {
     out.push(x.ending ? `Будова: ${S} + j + ${x.ending} → ${W} — основа, знак наказу j і закінчення ${conjName(item, slot, form)}для ${who(slot)}.` : `Будова: ${S} + j → ${W} — основа і знак наказу j; для «te»${tr ? " в неозначеній відміні" : ""} закінчення нема.`);
   }
   if (brief) return out;
-  const join = impJoinLine(x, pre);
+  const join = impJoinLine(x);
   if (join) out.push(join);
   if (x.dStem) {
     const P = analyse(item);
@@ -158,7 +159,7 @@ function impLines(item: Item, slot: Slot, form: string, brief: boolean): string[
     const tense = (t: Tense) => conjugate(item, { tense: t, def: false, person: "3sg" });
     out.push(`${item.hu}: наказовий будується від основи ${x.stem} — як минулий час (${tense("past")}), а не від ${ps} (${tense("pres")}).`);
   }
-  if (x.separable && x.prefix) out.push(`Префікс ${x.prefix} у наказовому стає після дієслова: ${form}.`);
+  if (x.prefix) out.push(`${WORD_FIRST.has(x.prefix) ? "Перша частина" : "Префікс"} ${x.prefix} у наказовому стає після дієслова: ${form}.`);
   if (same(conjugate(item, { ...slot, tense: "pres" }), form)) out.push(`Таку саму форму має й теперішній час для ${who(slot)}; наказ це чи ні, видно з речення.`);
   return out;
 }
@@ -189,7 +190,7 @@ function condLines(item: Item, slot: Slot, form: string, brief: boolean): string
   if (x?.linkWhy) {
     // The same vowel in the present (értesz, értenek); after a sibilant the «te» form has its own -ol/-el (edzel), so only «ők».
     const sib = SIBILANTS.includes(finalConsonant(x.stem) ?? "");
-    const pres = ((sib ? ["3pl"] : ["2sg", "3pl"]) as Person[]).map((person) => conjugate(item, { tense: "pres", def: false, person })).filter((f) => f.startsWith(S + link));
+    const pres = ((sib ? ["3pl"] : ["2sg", "3pl"]) as Person[]).filter((p) => personsOf(item).includes(p)).map((person) => conjugate(item, { tense: "pres", def: false, person })).filter((f) => f.startsWith(S + link));
     const like = pres.length ? ` Та сама ${link} є в теперішньому: ${pres.join(", ")}.` : "";
     if (x.linkWhy === "cluster") {
       const c1 = finalConsonant(x.stem)!;
@@ -219,6 +220,10 @@ function partsLines(item: Item, slot: Slot, form: string, brief = false): string
   const out: string[] = [];
   const line = partsLine(item, slot, form);
   if (line) out.push(line);
+  else out.push(...meltLines(item, slot, form, brief));
+  if (!brief) out.push(...stemNotes(item, slot, form));
+  const pre = splitPrefix(item.hu)[0];
+  if (!brief && slot.tense === "fut" && pre) out.push(`${WORD_FIRST.has(pre) ? "Перша частина" : "Префікс"} ${pre} відходить від дієслова й стає перед fog: ${form}.`);
   // mentek, szerettek: «ti» now and «ők» in the past are one word, in irregular verbs too.
   // A wrong answer gets a line aimed at the asked person instead (explainConj).
   const twin = presPastTwin(item);
@@ -234,17 +239,77 @@ function partsLines(item: Item, slot: Slot, form: string, brief = false): string
   return out;
 }
 
+/** olvas + ja → olvassa: the definite present of a stem in s, sz, z, where j melts into the sibilant. */
+function meltLines(item: Item, slot: Slot, form: string, brief: boolean): string[] {
+  const P = analyse(item);
+  if (P.irregular || !slot.def || slot.tense !== "pres") return [];
+  const S = P.prefix + P.stem;
+  const c = finalConsonant(S);
+  if (!c || !SIBILANTS.includes(c)) return [];
+  const twice = c.length === 2 ? c[0] + c : c + c;
+  const head = S.slice(0, -c.length) + twice;
+  if (!form.startsWith(head)) return [];
+  const ending = "j" + form.slice(head.length);
+  const out = [`Будова: ${S} + ${ending} → ${form} — основа і закінчення ${conjName(item, slot, form)}для ${who(slot)}.`];
+  if (!brief) out.push(`j уподібнюється до ${c}, тож ${doubledName(c)}.`);
+  return out;
+}
+
+/** What is not a plain «stem + ending» in a regular present or past form: a dropped vowel, a linking vowel, -ol after a sibilant, -ott. */
+function stemNotes(item: Item, slot: Slot, form: string): string[] {
+  const P = analyse(item);
+  if (P.irregular || (slot.tense !== "pres" && slot.tense !== "past")) return [];
+  const sp = splitForm(item, slot, form);
+  if (!sp) return [];
+  const out: string[] = [];
+  const [stem, a, b] = sp.parts;
+  const full = P.prefix + P.stem;
+  const c = finalConsonant(stem) ?? "";
+  if (P.vstem !== P.stem && stem === P.prefix + P.vstem) {
+    // érez → érz-ek; nő → növ-ök gains a v; emlékez → emléksz-em changes the consonant.
+    out.push(
+      stem.length < full.length
+        ? `В основі ${full} голосна випадає перед закінченням на голосну: ${full} → ${stem}.`
+        : stem.startsWith(full)
+          ? `Перед закінченням на голосну в основі зʼявляється ${stem.slice(full.length)}: ${full} → ${stem}.`
+          : `Перед закінченням на голосну основа інша: ${full} → ${stem}.`,
+    );
+  }
+  if (slot.tense === "pres" && !slot.def && slot.person === "2sg" && /^[oeö]l$/.test(a)) out.push(`Після ${c} закінчення «te» — -${a}, а не -sz.`);
+  else if (slot.tense === "pres" && !slot.def && ((slot.person === "2sg" && /^[ae]sz$/.test(a)) || (slot.person === "3pl" && /^[ae]n[ae]k$/.test(a)) || (slot.person === "2pl" && /^[oeö]t[oeö]k$/.test(a)))) {
+    const c0 = finalConsonant(stem.slice(0, -c.length)) ?? "";
+    out.push(
+      c === "t" && !c0
+        ? `Голосна ${a[0]} на початку закінчення сполучна: так буває після t, перед яким довга голосна.`
+        : c0
+          ? `Голосна ${a[0]} на початку закінчення сполучна: основа закінчується двома приголосними (${c0 + c}).`
+          : `Голосна ${a[0]} на початку закінчення сполучна: ${c} наприкінці основи звучить як подвоєне.`,
+    );
+  }
+  if (slot.tense === "past" && P.group !== "t" && P.group !== "tt" && !item.conj?.persons) {
+    const he = conjugate(item, { tense: "past", def: false, person: "3sg" });
+    const me = conjugate(item, { tense: "past", def: false, person: "1sg" });
+    const v = he.slice(0, -2).at(-1);
+    if (P.group === "ott" && he !== me && he.endsWith("tt"))
+      out.push(form === he ? `Голосна ${v} перед tt є лише в цій формі: ${he}, але ${me}.` : `Лише «ő»${isTransitive(item) ? " в неозначеній відміні" : ""} має голосну перед tt: ${he}, але ${me}.`);
+    if (P.group === "full" && b !== undefined && /^[oeö]tt$/.test(a)) out.push(`Голосна ${a[0]} перед tt у цього дієслова є в усіх особах: ${me}, ${he}.`);
+  }
+  return out;
+}
+
 function tenseRule(item: Item, tense: Tense, def: boolean, specific: boolean): string | string[] {
   const f = (person: Person) => conjugate(item, { tense, def, person });
-  const ex = tense === "imp" ? `${f("2sg")}, ${f("3sg")}` : `${f("1sg")}, ${f("3sg")}`;
+  // A verb said only of things and events (történik, havazik) has no «én» and «te» to show.
+  const only3 = !!item.conj?.persons;
+  const ex = (only3 ? personsOf(item) : ((tense === "imp" ? ["2sg", "3sg"] : ["1sg", "3sg"]) as Person[])).map(f).join(", ");
   // The nine irregular verbs (enni, menni…) do not follow the rule except in the future, with -hat/-het and in the conditional.
   if (analyse(item).irregular && tense !== "fut" && tense !== "pot" && !(tense === "cond" && specific))
     return `${cap(tenseLabel(tense))}: ${item.hu} — неправильне дієслово, його форми треба запамʼятати (${ex}).`;
   switch (tense) {
     case "pres":
-      return `Теперішній час: основа + особове закінчення за гармонією голосних (${ex}).${item.conj?.ik ? " Це -ik дієслово: у «ő» закінчення -ik, у «én» часто -m." : ""}`;
+      return `Теперішній час: основа + особове закінчення за гармонією голосних (${ex}).${item.conj?.ik && !def ? ` Це -ik дієслово: у «ő» закінчення -ik${only3 ? "" : ", у «én» часто -m"}.` : ""}`;
     case "past":
-      return `Минулий час: основа + -t або -tt + особове закінчення (${ex}).`;
+      return `Минулий час: основа + знак минулого часу (-t, -tt або -ott, -ett, -ött) + особове закінчення (${ex}).`;
     case "fut":
       return `Майбутній час: змінюється лише fog, а дієслово лишається в інфінітиві (${ex}).`;
     case "pot":

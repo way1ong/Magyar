@@ -20,6 +20,7 @@ const ROUTES: Record<string, string> = {
   "/boss": "boss",
   "/guide": "guide",
   "/guide/verbs": "gverbs",
+  "/guide/all-verbs": "gallverbs",
   "/guide/tables": "gtables",
   "/guide/suffixes": "gsuffixes",
   "/guide/specifics": "gspecifics",

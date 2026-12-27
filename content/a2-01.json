@@ -105,7 +105,7 @@
     { "id": "a2-01-belul", "type": "word", "hu": "belül", "ua": "всередині", "pos": "adv" },
 
     {"id": "a2-01-oltani", "type": "word", "hu": "oltani", "ua": "гасити", "pos": "verb", "harmony": "back", "example": {"hu": "Oltsd el a tüzet!", "ua": "Загаси вогонь!"}, "conj": {"tr": true}},
-    {"id": "a2-01-egni", "type": "word", "hu": "égni", "ua": "горіти", "pos": "verb", "harmony": "front", "example": {"hu": "Ég a raktár!", "ua": "Горить склад!"}},
+    {"id": "a2-01-egni", "type": "word", "hu": "égni", "ua": "горіти", "pos": "verb", "harmony": "front", "example": {"hu": "Ég a raktár!", "ua": "Горить склад!"}, "conj": {"persons": "3"}},
     {"id": "a2-01-menteni", "type": "word", "hu": "menteni", "ua": "рятувати", "pos": "verb", "harmony": "front", "example": {"hu": "A tűzoltók mentették az embereket.", "ua": "Пожежники рятували людей."}, "conj": {"tr": true}},
     {"id": "a2-01-menekulni", "type": "word", "hu": "menekülni", "ua": "евакуюватися, рятуватися", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Mindenki meneküljön!", "ua": "Усім евакуюватися!"}},
     {"id": "a2-01-riasztani", "type": "word", "hu": "riasztani", "ua": "здіймати тривогу, викликати", "pos": "verb", "harmony": "back", "example": {"hu": "Riasztottuk a tűzoltókat.", "ua": "Ми викликали пожежників."}, "conj": {"tr": true}},
@@ -118,7 +118,7 @@
     {"id": "a2-01-leallitani", "type": "word", "hu": "leállítani", "ua": "зупинити (машину)", "pos": "verb", "harmony": "back", "example": {"hu": "Állítsd le a szalagot!", "ua": "Зупини конвеєр!"}, "conj": {"tr": true}},
     {"id": "a2-01-elkerulni", "type": "word", "hu": "elkerülni", "ua": "уникати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Elkerültük a balesetet.", "ua": "Ми уникнули аварії."}, "conj": {"tr": true}},
     {"id": "a2-01-megserulni", "type": "word", "hu": "megsérülni", "ua": "поранитися, травмуватися", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Két ember megsérült.", "ua": "Двоє людей поранились."}},
-    {"id": "a2-01-mukodni", "type": "word", "hu": "működni", "ua": "працювати (про машину), функціонувати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Nem működik a kapcsoló.", "ua": "Вимикач не працює."}, "conj": {"ik": true}}
+    {"id": "a2-01-mukodni", "type": "word", "hu": "működni", "ua": "працювати (про машину), функціонувати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Nem működik a kapcsoló.", "ua": "Вимикач не працює."}, "conj": {"ik": true, "persons": "3"}}
   ],
   "patterns": [
     {
