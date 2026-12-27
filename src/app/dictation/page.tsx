@@ -128,7 +128,7 @@ export default function DictationPage() {
       <div className="row">
         <span className="muted">Послухай і напиши</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>

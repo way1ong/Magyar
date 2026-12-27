@@ -38,6 +38,8 @@ button { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 .row { display: flex; gap: 12px; align-items: center; }
 .grow { flex: 1; }
+/* "16 / 20" in an exercise header: stays on one line, the title wraps instead. */
+.count { flex: none; white-space: nowrap; }
 
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);

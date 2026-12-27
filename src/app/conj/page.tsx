@@ -210,7 +210,7 @@ export default function ConjPage() {
       <div className="row">
         <span className="muted">Дієвідміна · яка форма дієслова?</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>

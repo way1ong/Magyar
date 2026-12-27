@@ -113,7 +113,7 @@ export default function DialoguesPage() {
       <div className="row">
         <span className="muted">Діалоги · {deal.kind === "question" ? "прочитай і дай відповідь" : "яка репліка пропущена?"}</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>

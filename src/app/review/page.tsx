@@ -105,7 +105,7 @@ export default function ReviewPage() {
       <div className="row">
         <span className="muted">{row.exercise === "recognize" ? "Що це означає?" : "Як це угорською?"}</span>
         <span className="grow" />
-        <span className="muted">
+        <span className="muted count">
           {i + 1} / {queue.length}
         </span>
       </div>
