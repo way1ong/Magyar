@@ -9,7 +9,7 @@ import { HELD_BACK_TEXT, heldBack } from "@/lib/readiness";
 import { mistakeCards, mistakeModeRequested, takeMistakeMode } from "@/lib/mistakes";
 import { builderTaskById, shuffle, suffixOptions, type BuilderTask } from "@/lib/builder";
 import { patternShort } from "@/lib/content";
-import { fillFrame, glossForFrame, splitFrame } from "@/lib/frames";
+import { fillFrame, glossForFrame, splitGap } from "@/lib/frames";
 import { endsWithVowel, finalConsonant, lengthenFinal } from "@/lib/harmony";
 import { answer, Rating, sessionCards } from "@/lib/scheduler";
 import { queueWrite } from "@/lib/writes";
@@ -177,7 +177,7 @@ export default function BuilderPage() {
         {task.frame && (
           <p className="muted" lang="hu" style={{ margin: "0 0 4px" }}>
             {(() => {
-              const [a, , b] = splitFrame(task.frame.hu, "___");
+              const [a, b] = splitGap(task.frame.hu, done ? task.result : undefined);
               return (
                 <>
                   {a}

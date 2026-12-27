@@ -148,6 +148,7 @@ export default function PersonalTextsPage() {
         <button className="btn ghost" onClick={() => setShowUa((v) => !v)} style={{ minHeight: 0, padding: "6px 12px", fontSize: 14 }}>
           {showUa ? "Сховати переклад" : "Показати переклад"}
         </button>
+        {text.note && <p className="muted" style={{ fontSize: 14, margin: "8px 0 0" }}>{text.note}</p>}
       </div>
 
       {qs.map((q, qi) => {

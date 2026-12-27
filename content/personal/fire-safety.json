@@ -2208,7 +2208,7 @@
     },
     {
      "who": "Ellenőr",
-     "hu": "Rendben. A folyosón egy tűzcsapszekrény el van takarva, ezt pótolni kell.",
+     "hu": "Rendben. A folyosón egy tűzcsapszekrény el van takarva, ezt meg kell szüntetni.",
      "ua": "Гаразд. У коридорі одна шафа пожежного крана загороджена, це треба усунути."
     },
     {
@@ -2235,7 +2235,7 @@
    "lines": [
     {
      "who": "Technikus",
-     "hu": "Szia! Az első emeleten a porral oltón hiányzik a plomba, és a nyomásmérő pirosban van.",
+     "hu": "Szia! Az első emeleten a porral oltóról hiányzik a plomba, és a nyomásmérő pirosban van.",
      "ua": "Привіт! На першому поверсі (по-нашому на другому) на порошковому вогнегаснику немає пломби, а манометр у червоній зоні."
     },
     {
@@ -2322,6 +2322,7 @@
   {
    "id": "fire-t01",
    "title": "Az üzemeltetői ellenőrzés",
+   "note": "Строки перевірено за кількома джерелами, але не за чинним текстом OTSZ. Норми змінюються: для роботи звіряй із 18-м додатком.",
    "level": 3,
    "hu": "A tűzoltó készülékeket az üzemeltető legalább negyedévente ellenőrzi. Ez nem szakmai karbantartás, hanem szemrevételezés: a készülék a helyén van, hozzáférhető és jól látható, a címke olvasható.\nMeg kell nézni, hogy a plomba és a biztosítószeg sértetlen, a nyomásmérő mutatója a zöld tartományban áll, és a palack nem sérült vagy horpadt.\nAz ellenőrzés eredményét a tűzvédelmi üzemeltetési naplóba kell beírni, dátummal és aláírással. Ha hibát találunk, a készüléket ki kell cserélni, vagy karbantartóhoz kell küldeni.",
    "ua": "Вогнегасники експлуатант перевіряє щонайменше щокварталу. Це не фахове обслуговування, а візуальний огляд: вогнегасник на місці, доступний і добре помітний, етикетка читається.\nТреба подивитися, що пломба й запобіжна чека неушкоджені, стрілка манометра в зеленій зоні, а балон не пошкоджений і без вмʼятин.\nРезультат перевірки треба записати в журнал протипожежної експлуатації з датою й підписом. Якщо знайдено несправність, вогнегасник треба замінити або відправити технікові.",
@@ -2356,8 +2357,7 @@
      ],
      "answer": 0
     }
-   ],
-   "check": true
+   ]
   },
   {
    "id": "fire-t02",
@@ -2387,12 +2387,12 @@
      "answer": 0
     },
     {
-     "q": "Чого не робимо під час евакуації?",
+     "q": "Чого не можна робити під час евакуації?",
      "options": [
-      "Не користуємося ліфтом",
-      "Не зачиняємо двері",
-      "Не йдемо до місця збору",
-      "Не дзвонимо 112"
+      "Користуватися ліфтом",
+      "Зачиняти за собою двері",
+      "Іти до місця збору",
+      "Дзвонити 112"
      ],
      "answer": 0
     }
