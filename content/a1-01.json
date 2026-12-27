@@ -358,9 +358,9 @@
     }
   ],
   "sentences": [
-    {"id": "a1-01-s01", "hu": "Péter a konyhában van.", "ua": "Петер на кухні.", "note": "Де хтось є: хто — де — van. Дієслово van у кінці."},
-    {"id": "a1-01-s02", "hu": "Nem vagyok otthon.", "ua": "Мене немає вдома.", "note": "nem стоїть просто перед дієсловом: nem vagyok."},
-    {"id": "a1-01-s03", "hu": "Hol van a fürdőszoba?", "ua": "Де ванна кімната?", "note": "Питальне слово стоїть просто перед дієсловом: Hol van…?"}
+    {"id": "a1-01-s01", "hu": "Péter a konyhában van.", "ua": "Петер на кухні.", "note": "Дієслово — van (lenni «бути»), воно в кінці. Просто перед ним — a konyhában: де саме. Péter — на початку: про кого мова. Коли кажуть, де хтось є, van не пропускають."},
+    {"id": "a1-01-s02", "hu": "Nem vagyok otthon.", "ua": "Мене немає вдома.", "note": "Дієслово — vagyok (lenni «бути»). Заперечення nem — просто перед дієсловом, otthon «вдома» — після."},
+    {"id": "a1-01-s03", "hu": "Hol van a fürdőszoba?", "ua": "Де ванна кімната?", "note": "Дієслово — van (lenni «бути»). Питальне слово Hol «де» — просто перед дієсловом, про що питають — після."}
   ],
   "dialogues": [
     {"id": "a1-01-d01", "title": "Знайомство", "lines": [{"who": "A", "hu": "Szia! Péter vagyok.", "ua": "Привіт! Я Петер."}, {"who": "B", "hu": "Szia, Péter! Anna vagyok. Hol laksz?", "ua": "Привіт, Петере! Я Анна. Де ти живеш?"}, {"who": "A", "hu": "Budapesten lakom. És te?", "ua": "Я живу в Будапешті. А ти?"}, {"who": "B", "hu": "Én Kijevben lakom, de most itt dolgozom.", "ua": "Я живу в Києві, але зараз працюю тут."}, {"who": "A", "hu": "Örülök, hogy megismertelek!", "ua": "Радий познайомитись!"}], "question": {"q": "Де живе Анна?", "options": ["У Будапешті", "У Києві", "У Відні"], "answer": 1}},

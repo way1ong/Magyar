@@ -261,9 +261,9 @@
     {"pattern": "suf-potential", "stem": "félni", "result": "félhet", "ua": "може боятися"}
   ],
   "sentences": [
-    {"id": "b1-08-s01", "hu": "Örülök, hogy megismertelek.", "ua": "Радий познайомитись із тобою.", "note": "örülök, hogy + минулий час із закінченням -lak/-lek (тебе)."},
-    {"id": "b1-08-s02", "hu": "Nem haragszom rád.", "ua": "Я на тебе не серджуся.", "note": "haragszik + -ra: rád (на тебе); nem просто перед дієсловом."},
-    {"id": "b1-08-s03", "hu": "Félek, hogy elkésünk.", "ua": "Боюся, що ми запізнимось.", "note": "félek, hogy + теперішній час у значенні майбутнього."}
+    {"id": "b1-08-s01", "hu": "Örülök, hogy megismertelek.", "ua": "Радий познайомитись із тобою.", "note": "Тут два дієслова: örülök (örülni «радіти») і megismertelek (megismerni «познайомитися»). Закінчення -lek означає «я тебе», тому «я» і «тебе» окремо не кажуть. Перед hogy кома."},
+    {"id": "b1-08-s02", "hu": "Nem haragszom rád.", "ua": "Я на тебе не серджуся.", "note": "Дієслово — haragszom (haragudni «сердитися»). Заперечення nem — просто перед дієсловом, на кого — rád «на тебе» — після."},
+    {"id": "b1-08-s03", "hu": "Félek, hogy elkésünk.", "ua": "Боюся, що ми запізнимось.", "note": "Тут два дієслова: félek (félni «боятися») і elkésünk (elkésni «запізнитися»). Перед hogy кома. Друге в теперішньому часі, а означає майбутнє."}
   ],
   "dialogues": [
     {"id": "b1-08-d01", "title": "Сварка", "lines": [{"who": "A", "hu": "Miért vagy mérges?", "ua": "Чому ти сердишся?"}, {"who": "B", "hu": "Mert megint elfelejtetted a születésnapomat.", "ua": "Бо ти знову забув мій день народження."}, {"who": "A", "hu": "Ne haragudj! Jóváteszem.", "ua": "Не сердься! Я виправлю."}, {"who": "B", "hu": "Jól van, megbocsátok. De utoljára!", "ua": "Гаразд, пробачаю. Але востаннє!"}], "question": {"q": "Чому вона сердиться?", "options": ["Він запізнився", "Він забув її день народження", "Він не подзвонив"], "answer": 1}},

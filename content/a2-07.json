@@ -256,9 +256,9 @@
     {"pattern": "suf-comparative", "stem": "kedvező", "result": "kedvezőbb", "ua": "вигідніший"}
   ],
   "sentences": [
-    {"id": "a2-07-s01", "hu": "Hol lehet jegyet venni?", "ua": "Де можна купити квиток?", "note": "Hol + lehet, обʼєкт перед інфінітивом: jegyet venni."},
-    {"id": "a2-07-s02", "hu": "A posta a bank mellett van.", "ua": "Пошта біля банку.", "note": "Місце з післяйменником (a bank mellett) перед van."},
-    {"id": "a2-07-s03", "hu": "Szeretnék egy számlát nyitni.", "ua": "Я хотів би відкрити рахунок.", "note": "szeretnék + обʼєкт + інфінітив у кінці."}
+    {"id": "a2-07-s01", "hu": "Hol lehet jegyet venni?", "ua": "Де можна купити квиток?", "note": "Дієслово — lehet «можна» + інфінітив venni («купувати»). Питальне слово Hol «де» — просто перед lehet, а що купити — jegyet — перед інфінітивом."},
+    {"id": "a2-07-s02", "hu": "A posta a bank mellett van.", "ua": "Пошта біля банку.", "note": "Дієслово — van (lenni «бути»), воно в кінці. Просто перед ним — a bank mellett: де саме. A posta — на початку: про що мова. Mellett «біля» стоїть після свого слова."},
+    {"id": "a2-07-s03", "hu": "Szeretnék egy számlát nyitni.", "ua": "Я хотів би відкрити рахунок.", "note": "Дієслово — szeretnék (szeretni «хотіти б»). Бажання з нього й починають. Далі — що саме: egy számlát, а інфінітив nyitni («відкривати») — у кінці."}
   ],
   "dialogues": [
     {"id": "a2-07-d01", "title": "На пошті", "lines": [{"who": "A", "hu": "Ezt a csomagot szeretném feladni Kijevbe.", "ua": "Я хотів би відправити цю посилку до Києва."}, {"who": "B", "hu": "Sima vagy elsőbbségi?", "ua": "Звичайну чи пріоритетну?"}, {"who": "A", "hu": "Sima. Mennyi idő alatt ér oda?", "ua": "Звичайну. За скільки дійде?"}, {"who": "B", "hu": "Körülbelül egy hét.", "ua": "Приблизно тиждень."}], "question": {"q": "За скільки дійде посилка?", "options": ["За два дні", "Приблизно за тиждень", "За місяць"], "answer": 1}},
