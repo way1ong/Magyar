@@ -24,7 +24,7 @@ const ENDINGS: Partial<Record<Tense, { rows: string[][]; note?: string }>> = {
       ["ti", "-tok / -tek / -tök", "-játok / -itek"],
       ["ők", "-nak / -nek", "-ják / -ik"],
     ],
-    note: "Після двох приголосних і після -ít у te та ők вставляється голосна: mondasz, mondanak; tanítasz, tanítanak. Після -t і -ll також у ti: értetek, hallotok.",
+    note: "Після двох приголосних і після -ít у te та ők вставляється голосна: mondasz, mondanak; tanítasz, tanítanak. У ti це залежить від кінця основи: értetek, hallotok, але mondtok, szerettek.",
   },
   past: {
     rows: [
