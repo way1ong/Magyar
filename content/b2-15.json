@@ -57,7 +57,7 @@
     {"id": "b2-15-bena", "type": "word", "hu": "béna", "ua": "незграбний, відстійний (розм.)", "pos": "adj", "harmony": "back", "tags": ["slang", "grad"]},
     {"id": "b2-15-meno", "type": "word", "hu": "menő", "ua": "крутий, модний (розм.)", "pos": "adj", "harmony": "front_rounded", "tags": ["slang", "grad"]},
     {"id": "b2-15-szuper", "type": "word", "hu": "szuper", "ua": "супер", "pos": "adj", "harmony": "front", "tags": ["grad"]},
-    {"id": "b2-15-hulla", "type": "word", "hu": "hulla", "ua": "мертвий; смертельно (розм.)", "pos": "adj", "harmony": "back", "tags": ["slang"]},
+    {"id": "b2-15-hulla", "type": "word", "hu": "hulla", "ua": "труп; смертельно (розм.)", "pos": "adj", "harmony": "back", "tags": ["slang"]},
     {"id": "b2-15-dumalni", "type": "word", "hu": "dumálni", "ua": "балакати (розм.)", "pos": "verb", "harmony": "back", "example": {"hu": "Sokat dumáltunk.", "ua": "Ми багато балакали."}, "tags": ["nominal"]},
     {"id": "b2-15-melozni", "type": "word", "hu": "melózni", "ua": "працювати (розм.)", "pos": "verb", "harmony": "back", "example": {"hu": "Hétvégén is melózom.", "ua": "Я й на вихідних працюю."}, "tags": ["nominal"], "conj": {"ik": true}},
     {"id": "b2-15-bulizni", "type": "word", "hu": "bulizni", "ua": "гуляти, тусити (розм.)", "pos": "verb", "harmony": "back", "example": {"hu": "Szombaton buliztunk.", "ua": "У суботу ми тусили."}, "tags": ["nominal"], "conj": {"ik": true}},

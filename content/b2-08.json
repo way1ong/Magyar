@@ -116,7 +116,7 @@
     {"id": "b2-08-kijonni", "type": "word", "hu": "kijönni", "ua": "ладнати (з кимось); виходити", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "Jól kijövök a főnökömmel.", "ua": "Я добре ладнаю з керівником."}},
     {"id": "b2-08-otthonrol", "type": "word", "hu": "otthonról", "ua": "з дому", "pos": "adv", "example": {"hu": "Otthonról dolgozom.", "ua": "Я працюю з дому."}},
     {"id": "b2-08-kozvetlenul", "type": "word", "hu": "közvetlenül", "ua": "безпосередньо", "pos": "adv", "example": {"hu": "Közvetlenül a főnöknek jelentek.", "ua": "Я звітую безпосередньо керівникові."}},
-    {"id": "b2-08-reszmunkaidoben", "type": "word", "hu": "részmunkaidőben", "ua": "на пів ставки", "pos": "adv", "example": {"hu": "Részmunkaidőben dolgozom.", "ua": "Я працюю на пів ставки."}},
+    {"id": "b2-08-reszmunkaidoben", "type": "word", "hu": "részmunkaidőben", "ua": "на неповну ставку", "pos": "adv", "example": {"hu": "Részmunkaidőben dolgozom.", "ua": "Я працюю на неповну ставку."}},
     {"id": "b2-08-teljes-munkaidoben", "type": "word", "hu": "teljes munkaidőben", "ua": "на повну ставку", "pos": "adv", "example": {"hu": "Teljes munkaidőben dolgozik.", "ua": "Він працює на повну ставку."}}
   ],
   "patterns": [

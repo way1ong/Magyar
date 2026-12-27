@@ -42,13 +42,13 @@ export function seedCards(force = false): Promise<void> {
 }
 
 /**
- * A (stem, suffix) task taken out of the content leaves cards that no exercise
+ * A (stem, suffix) task or a sentence taken out of the content leaves cards that no exercise
  * can show, yet Home would count them as due forever. Drop those cards; the
  * review log keeps its rows.
  */
 async function dropRemovedTasks() {
-  const known = { harmony: harmonyTasks, builder: builderTasks } as const;
-  for (const ex of ["harmony", "builder"] as const) {
+  const known = { harmony: harmonyTasks, builder: builderTasks, sentence: sentenceTasks } as const;
+  for (const ex of ["harmony", "builder", "sentence"] as const) {
     const ids = new Set(known[ex].map((t) => t.id));
     const gone = (await db.cards.where("exercise").equals(ex).toArray()).filter((c) => !ids.has(c.itemId));
     if (gone.length) await db.cards.bulkDelete(gone.map((c) => c.key));

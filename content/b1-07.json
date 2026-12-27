@@ -4,7 +4,7 @@
   "title": "Здоровʼя 2: лікарня, страховка, лікарняний",
   "items": [
     {"id": "b1-07-szedulok", "type": "phrase", "hu": "Szédülök.", "ua": "У мене паморочиться голова.", "pos": "phrase", "tags": ["symptom"]},
-    {"id": "b1-07-hanytam", "type": "phrase", "hu": "Hánytam.", "ua": "Мене знудило.", "pos": "phrase", "tags": ["symptom"]},
+    {"id": "b1-07-hanytam", "type": "phrase", "hu": "Hánytam.", "ua": "Мене вирвало.", "pos": "phrase", "tags": ["symptom"]},
     {"id": "b1-07-magas-a-lazam", "type": "phrase", "hu": "Magas a lázam.", "ua": "У мене висока температура.", "pos": "phrase", "tags": ["symptom"]},
     {"id": "b1-07-faj-a-hatam", "type": "phrase", "hu": "Fáj a hátam.", "ua": "У мене болить спина.", "pos": "phrase", "tags": ["symptom"]},
     {"id": "b1-07-elajultam", "type": "phrase", "hu": "Elájultam.", "ua": "Я знепритомнів.", "pos": "phrase", "tags": ["symptom"]},
@@ -19,7 +19,7 @@
     {"id": "b1-07-ehgyomorra-kell-bevenni", "type": "phrase", "hu": "Éhgyomorra kell bevenni.", "ua": "Треба приймати натще.", "pos": "phrase", "tags": ["medicine"]},
     {"id": "b1-07-vert-kell-venni", "type": "phrase", "hu": "Vért kell venni.", "ua": "Треба здати кров.", "pos": "phrase", "tags": ["exam"]},
     {"id": "b1-07-rontgenre-kuldom", "type": "phrase", "hu": "Röntgenre küldöm.", "ua": "Я направляю вас на рентген.", "pos": "phrase", "tags": ["exam"]},
-    {"id": "b1-07-mikor-jon-a-lelet", "type": "phrase", "hu": "Mikor jön a lelet?", "ua": "Коли буде результат аналізу?", "pos": "phrase", "tags": ["exam"]},
+    {"id": "b1-07-mikor-jon-a-lelet", "type": "phrase", "hu": "Mikor lesz kész a lelet?", "ua": "Коли буде готовий результат аналізу?", "pos": "phrase", "tags": ["exam"]},
     {"id": "b1-07-eltort-a-karom", "type": "phrase", "hu": "Eltört a karom.", "ua": "Я зламав руку.", "pos": "phrase", "tags": ["injury"]},
     {"id": "b1-07-begipszeltek-a-labam", "type": "phrase", "hu": "Begipszelték a lábam.", "ua": "Мені загіпсували ногу.", "pos": "phrase", "tags": ["injury"]},
     {"id": "b1-07-meg-kell-muteni", "type": "phrase", "hu": "Meg kell műteni.", "ua": "Потрібна операція.", "pos": "phrase", "tags": ["injury"]},

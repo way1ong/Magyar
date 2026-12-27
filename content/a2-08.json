@@ -23,7 +23,7 @@
 
     {"id": "a2-08-utazas", "type": "word", "hu": "utazás", "ua": "подорож", "pos": "noun", "harmony": "back", "example": {"hu": "Hosszú volt az utazás.", "ua": "Подорож була довга."}, "tags": ["travel"]},
     {"id": "a2-08-nyaralas", "type": "word", "hu": "nyaralás", "ua": "літній відпочинок, відпустка", "pos": "noun", "harmony": "back", "tags": ["travel"]},
-    {"id": "a2-08-uticel", "type": "word", "hu": "úticél", "ua": "пункт призначення", "pos": "noun", "harmony": "back", "forms": {"j": true}, "tags": ["travel", "compound", "exception"]},
+    {"id": "a2-08-uticel", "type": "word", "hu": "úti cél", "ua": "пункт призначення", "pos": "noun", "harmony": "back", "forms": {"j": true}, "tags": ["travel", "compound", "exception"]},
     {"id": "a2-08-utvonal", "type": "word", "hu": "útvonal", "ua": "маршрут", "pos": "noun", "harmony": "back", "forms": {"low": true}, "tags": ["travel", "compound"]},
     {"id": "a2-08-vilag", "type": "word", "hu": "világ", "ua": "світ", "pos": "noun", "harmony": "back", "example": {"hu": "Bejárom a világot.", "ua": "Я обʼїду світ."}, "tags": ["place"]},
     {"id": "a2-08-vizum", "type": "word", "hu": "vízum", "ua": "віза", "pos": "noun", "harmony": "back", "tags": ["docs"]},

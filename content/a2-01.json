@@ -183,7 +183,7 @@
     { "pattern": "suf-delative", "stem": "baleset", "result": "balesetről", "ua": "про нещасний випадок", "frame": { "hu": "Beszélünk a ___.", "ua": "Ми говоримо ___." } }
   ],
   "sentences": [
-    {"id": "a2-01-s01", "hu": "A gyárban mindig sisakot viselünk.", "ua": "На заводі ми завжди носимо шолом.", "note": "Дієслово — viselünk (viselni «носити»). Просто перед ним — sisakot: що саме носимо. A gyárban mindig «на заводі завжди» — на початку: де і як часто."},
+    {"id": "a2-01-s01", "hu": "A gyárban mindig sisakot viselünk.", "ua": "На заводі ми завжди носимо каски.", "note": "Дієслово — viselünk (viselni «носити»). Просто перед ним — sisakot: що саме носимо. A gyárban mindig «на заводі завжди» — на початку: де і як часто."},
     {"id": "a2-01-s02", "hu": "Baleset esetén hívd a mentőket!", "ua": "У разі аварії викликай швидку!", "note": "Дієслово — hívd (hívni «кликати, викликати»), наказ. Після нього — кого: a mentőket. Baleset esetén «у разі аварії» — на початку: за якої умови."},
     {"id": "a2-01-s03", "hu": "Nem szabad dohányozni a csarnokban.", "ua": "У цеху не можна курити.", "note": "Особової форми дієслова нема: szabad «можна» + інфінітив dohányozni («курити»). Заперечення nem — просто перед szabad, де саме — a csarnokban — у кінці."}
   ],

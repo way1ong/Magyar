@@ -137,10 +137,10 @@
   },
   {
    "id": "fire-eq-foldfeletti-tuzcsap",
-   "hu": "földfeletti tűzcsap",
+   "hu": "föld feletti tűzcsap",
    "ua": "надземний гідрант",
    "example": {
-    "hu": "A földfeletti tűzcsap az udvaron piros.",
+    "hu": "A föld feletti tűzcsap az udvaron piros.",
     "ua": "Надземний гідрант у дворі червоний."
    },
    "theme": "eq",
@@ -149,16 +149,15 @@
   },
   {
    "id": "fire-eq-tuzolto-vizforras",
-   "hu": "tűzoltó vízforrás",
+   "hu": "tűzoltó-vízforrás",
    "ua": "джерело води для пожежогасіння",
    "example": {
-    "hu": "A tűzoltó vízforrást félévente ellenőrizzük.",
+    "hu": "A tűzoltó-vízforrást félévente ellenőrizzük.",
     "ua": "Джерело води для пожежогасіння перевіряємо кожні півроку."
    },
    "theme": "eq",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-eq-tuzjelzo",
@@ -259,15 +258,14 @@
   {
    "id": "fire-eq-biztonsagi-vilagitas",
    "hu": "biztonsági világítás",
-   "ua": "безпекове (аварійне) освітлення — термін OTSZ",
+   "ua": "безпекове (аварійне) освітлення (офіц.)",
    "example": {
-    "hu": "A biztonsági világítás lámpáit havonta próbáljuk.",
-    "ua": "Світильники безпекового освітлення перевіряємо щомісяця."
+    "hu": "A biztonsági világítás lámpáit rendszeresen próbáljuk.",
+    "ua": "Світильники безпекового освітлення регулярно перевіряємо."
    },
    "theme": "eq",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-eq-menekulesi-utiranyjelzo",
@@ -407,7 +405,7 @@
    "ua": "балон, корпус",
    "example": {
     "hu": "A palack horpadt, cserélni kell.",
-    "ua": "Балон має вм'ятину, треба замінити."
+    "ua": "Балон має вмʼятину, треба замінити."
    },
    "theme": "eq",
    "level": 1,
@@ -491,7 +489,7 @@
    "ua": "технічний огляд, періодична перевірка",
    "example": {
     "hu": "A felülvizsgálat évente kötelező.",
-    "ua": "Техогляд обов'язковий щороку."
+    "ua": "Техогляд обовʼязковий щороку."
    },
    "theme": "insp",
    "level": 1,
@@ -526,13 +524,12 @@
    "hu": "középkarbantartás",
    "ua": "середнє обслуговування",
    "example": {
-    "hu": "A középkarbantartás a legtöbb készüléknél ötévente esedékes.",
-    "ua": "Середнє обслуговування для більшості вогнегасників належить раз на п'ять років."
+    "hu": "A középkarbantartás a gyártás után öt évvel esedékes.",
+    "ua": "Середнє обслуговування належить через пʼять років після виготовлення."
    },
    "theme": "insp",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-insp-teljes-koru-karbantartas",
@@ -544,8 +541,7 @@
    },
    "theme": "insp",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-insp-nyomasproba",
@@ -562,7 +558,7 @@
   {
    "id": "fire-insp-uzemeltetoi-ellenorzes",
    "hu": "üzemeltetői ellenőrzés",
-   "ua": "перевірка експлуатантом (власником об'єкта)",
+   "ua": "перевірка експлуатантом (власником обʼєкта)",
    "example": {
     "hu": "Az üzemeltetői ellenőrzést negyedévente végezzük.",
     "ua": "Перевірку експлуатанта проводимо щокварталу."
@@ -673,7 +669,7 @@
    "ua": "квартальний",
    "example": {
     "hu": "A negyedéves ellenőrzés az üzemeltető feladata.",
-    "ua": "Квартальна перевірка — обов'язок експлуатанта."
+    "ua": "Квартальна перевірка — обовʼязок експлуатанта."
    },
    "theme": "insp",
    "level": 1,
@@ -768,13 +764,12 @@
    "hu": "kiselejtezés",
    "ua": "списання",
    "example": {
-    "hu": "Húsz év után kiselejtezés következik.",
-    "ua": "Через двадцять років — списання."
+    "hu": "A porral oltónál húsz év után kiselejtezés következik.",
+    "ua": "Порошковий вогнегасник через двадцять років списують."
    },
    "theme": "insp",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-insp-csere",
@@ -791,7 +786,7 @@
   {
    "id": "fire-insp-karbantarto",
    "hu": "karbantartó",
-   "ua": "технік з обслуговування; обслуговуюча організація",
+   "ua": "технік з обслуговування; сервісна організація",
    "example": {
     "hu": "A karbantartó aláírja a naplót.",
     "ua": "Технік підписує журнал."
@@ -995,10 +990,10 @@
   {
    "id": "fire-fault-horpadt",
    "hu": "horpadt",
-   "ua": "з вм'ятиною",
+   "ua": "з вмʼятиною",
    "example": {
     "hu": "A horpadt palack nem használható.",
-    "ua": "Балон із вм'ятиною використовувати не можна."
+    "ua": "Балон із вмʼятиною використовувати не можна."
    },
    "theme": "fault",
    "level": 1,
@@ -1538,7 +1533,7 @@
    "ua": "дим",
    "example": {
     "hu": "A füst veszélyesebb a lángnál.",
-    "ua": "Дим небезпечніший за полум'я."
+    "ua": "Дим небезпечніший за полумʼя."
    },
    "theme": "evac",
    "level": 1,
@@ -1547,10 +1542,10 @@
   {
    "id": "fire-evac-lang",
    "hu": "láng",
-   "ua": "полум'я",
+   "ua": "полумʼя",
    "example": {
     "hu": "A láng gyorsan terjed.",
-    "ua": "Полум'я швидко поширюється."
+    "ua": "Полумʼя швидко поширюється."
    },
    "theme": "evac",
    "level": 1,
@@ -1863,10 +1858,10 @@
   {
    "id": "fire-talk-kotelezes",
    "hu": "kötelezés",
-   "ua": "зобов'язання (постанова органу)",
+   "ua": "зобовʼязання (постанова органу)",
    "example": {
     "hu": "A kötelezést a hatóság határozatban adja ki.",
-    "ua": "Зобов'язання орган видає постановою."
+    "ua": "Зобовʼязання орган видає постановою."
    },
    "theme": "talk",
    "level": 1,
@@ -1901,13 +1896,12 @@
    "hu": "előírás",
    "ua": "вимога, норматив",
    "example": {
-    "hu": "Az előírás szerint a készülék fogantyúja legfeljebb 1,35 méter magasan lehet.",
-    "ua": "За нормативом ручка вогнегасника може бути щонайбільше на висоті 1,35 м."
+    "hu": "Az előírás szerint a tűzoltó készüléknek jól láthatónak kell lennie.",
+    "ua": "За нормативом вогнегасник має бути на видному місці."
    },
    "theme": "talk",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "fire-talk-megrendelo",
@@ -1975,7 +1969,7 @@
    "ua": "час зустрічі, дата",
    "example": {
     "hu": "Egyeztessünk időpontot a felülvizsgálatra!",
-    "ua": "Узгодимо час техогляду!"
+    "ua": "Узгодьмо час техогляду!"
    },
    "theme": "talk",
    "level": 1,
@@ -1984,10 +1978,10 @@
   {
    "id": "fire-talk-helyszin",
    "hu": "helyszín",
-   "ua": "місце, об'єкт",
+   "ua": "місце, обʼєкт",
    "example": {
     "hu": "A helyszínen tíz készülék van.",
-    "ua": "На об'єкті десять вогнегасників."
+    "ua": "На обʼєкті десять вогнегасників."
    },
    "theme": "talk",
    "level": 1,
@@ -2008,7 +2002,7 @@
   {
    "id": "fire-talk-bejaras",
    "hu": "bejárás",
-   "ua": "обхід об'єкта",
+   "ua": "обхід обʼєкта",
    "example": {
     "hu": "A bejárás során mindent lefényképezünk.",
     "ua": "Під час обходу все фотографуємо."
@@ -2068,7 +2062,7 @@
   {
    "id": "fire-talk-bemutatni",
    "hu": "bemutatni",
-   "ua": "показати, пред'явити",
+   "ua": "показати, предʼявити",
    "example": {
     "hu": "Kérem, mutassa be a naplót!",
     "ua": "Прошу, покажіть журнал!"
@@ -2140,7 +2134,7 @@
   {
    "id": "fire-talk-jo-napot-a-karbantarto-cegtol-jottem",
    "hu": "Jó napot, a karbantartó cégtől jöttem.",
-   "ua": "Добрий день, я з обслуговуючої фірми.",
+   "ua": "Добрий день, я з сервісної фірми.",
    "theme": "talk",
    "level": 2,
    "pos": "phrase"
@@ -2148,7 +2142,7 @@
   {
    "id": "fire-talk-egyeztessunk-idopontot-a-felulvizsgalatr",
    "hu": "Egyeztessünk időpontot a felülvizsgálatra.",
-   "ua": "Узгодимо час техогляду.",
+   "ua": "Узгодьмо час техогляду.",
    "theme": "talk",
    "level": 2,
    "pos": "phrase"
@@ -2242,7 +2236,7 @@
     {
      "who": "Technikus",
      "hu": "Szia! Az első emeleten a porral oltón hiányzik a plomba, és a nyomásmérő pirosban van.",
-     "ua": "Привіт! На першому поверсі на порошковому вогнегаснику немає пломби, а манометр у червоній зоні."
+     "ua": "Привіт! На першому поверсі (по-нашому на другому) на порошковому вогнегаснику немає пломби, а манометр у червоній зоні."
     },
     {
      "who": "Kolléga",
@@ -2284,7 +2278,7 @@
     {
      "who": "Technikus",
      "hu": "Jó napot kívánok! A karbantartó cégtől hívom. Esedékes az éves felülvizsgálat a telephelyükön.",
-     "ua": "Добрий день! Дзвоню з обслуговуючої фірми. На вашому майданчику настав термін річного техогляду."
+     "ua": "Добрий день! Дзвоню з сервісної фірми. На вашому майданчику настав термін річного техогляду."
     },
     {
      "who": "Megrendelő",
@@ -2294,7 +2288,7 @@
     {
      "who": "Technikus",
      "hu": "Csütörtökön délelőtt, nyolc órától. Hány készülék van a helyszínen?",
-     "ua": "У четвер до обіду, з восьмої години. Скільки вогнегасників на об'єкті?"
+     "ua": "У четвер до обіду, з восьмої години. Скільки вогнегасників на обʼєкті?"
     },
     {
      "who": "Megrendelő",
@@ -2313,7 +2307,7 @@
     }
    ],
    "question": {
-    "q": "Скільки вогнегасників на об'єкті?",
+    "q": "Скільки вогнегасників на обʼєкті?",
     "options": [
      "Дванадцять",
      "Чотири",
@@ -2330,14 +2324,14 @@
    "title": "Az üzemeltetői ellenőrzés",
    "level": 3,
    "hu": "A tűzoltó készülékeket az üzemeltető legalább negyedévente ellenőrzi. Ez nem szakmai karbantartás, hanem szemrevételezés: a készülék a helyén van, hozzáférhető és jól látható, a címke olvasható.\nMeg kell nézni, hogy a plomba és a biztosítószeg sértetlen, a nyomásmérő mutatója a zöld tartományban áll, és a palack nem sérült vagy horpadt.\nAz ellenőrzés eredményét a tűzvédelmi üzemeltetési naplóba kell beírni, dátummal és aláírással. Ha hibát találunk, a készüléket ki kell cserélni, vagy karbantartóhoz kell küldeni.",
-   "ua": "Вогнегасники експлуатант перевіряє щонайменше щокварталу. Це не фахове обслуговування, а візуальний огляд: вогнегасник на місці, доступний і добре помітний, етикетка читається.\nТреба подивитися, що пломба й запобіжна чека неушкоджені, стрілка манометра в зеленій зоні, а балон не пошкоджений і без вм'ятин.\nРезультат перевірки треба записати в журнал протипожежної експлуатації з датою й підписом. Якщо знайдено несправність, вогнегасник треба замінити або відправити технікові.",
+   "ua": "Вогнегасники експлуатант перевіряє щонайменше щокварталу. Це не фахове обслуговування, а візуальний огляд: вогнегасник на місці, доступний і добре помітний, етикетка читається.\nТреба подивитися, що пломба й запобіжна чека неушкоджені, стрілка манометра в зеленій зоні, а балон не пошкоджений і без вмʼятин.\nРезультат перевірки треба записати в журнал протипожежної експлуатації з датою й підписом. Якщо знайдено несправність, вогнегасник треба замінити або відправити технікові.",
    "questions": [
     {
      "q": "Як часто експлуатант перевіряє вогнегасники?",
      "options": [
       "Щонайменше щокварталу",
       "Щодня",
-      "Раз на п'ять років",
+      "Раз на пʼять років",
       "Ніколи, це робить фірма"
      ],
      "answer": 0

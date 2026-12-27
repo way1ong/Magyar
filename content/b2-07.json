@@ -7,7 +7,7 @@
     {"id": "b2-07-mit-ajanl", "type": "phrase", "hu": "Mit ajánl?", "ua": "Що порадите?", "pos": "phrase", "tags": ["restaurant"]},
     {"id": "b2-07-van-vegetarianus-etel", "type": "phrase", "hu": "Van vegetáriánus étel?", "ua": "Є вегетаріанська страва?", "pos": "phrase", "tags": ["restaurant"]},
     {"id": "b2-07-glutenmentes-kenyeret-kerek", "type": "phrase", "hu": "Gluténmentes kenyeret kérek.", "ua": "Прошу безглютеновий хліб.", "pos": "phrase", "tags": ["restaurant"]},
-    {"id": "b2-07-allergias-vagyok-a-mogyorora", "type": "phrase", "hu": "Allergiás vagyok a mogyoróra.", "ua": "У мене алергія на горіхи.", "pos": "phrase", "tags": ["restaurant"]},
+    {"id": "b2-07-allergias-vagyok-a-mogyorora", "type": "phrase", "hu": "Allergiás vagyok a mogyoróra.", "ua": "У мене алергія на арахіс.", "pos": "phrase", "tags": ["restaurant"]},
     {"id": "b2-07-hogyan-keszul-ez-az-etel", "type": "phrase", "hu": "Hogyan készül ez az étel?", "ua": "Як готується ця страва?", "pos": "phrase", "tags": ["cooking"]},
     {"id": "b2-07-hazi-keszitesu", "type": "phrase", "hu": "Házi készítésű?", "ua": "Домашнього приготування?", "pos": "phrase", "tags": ["restaurant"]},
     {"id": "b2-07-kicsit-tul-sos", "type": "phrase", "hu": "Kicsit túl sós.", "ua": "Трохи пересолено.", "pos": "phrase", "tags": ["restaurant"]},

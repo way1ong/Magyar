@@ -443,7 +443,7 @@ const isNoun = (low: string) => nouns().has(low) || nouns().has(low.replace(/á$
 /** A case ending on a word that is not itself a dictionary word: a pékségben, nyáron, a tónál. */
 function caseMarked(low: string): boolean {
   if (known(low) || QUANT.has(low) || PREMOD.has(low) || compound(low)) return false;
-  // veszélytelen is an adjective, légifelvételen a place.
+  // veszélytelen is an adjective, légi felvételen a place.
   if (/(tlan|tlen|talan|telen)$/.test(low) && !isNoun(low.slice(0, -2)) && !compound(low.slice(0, -2))) return false;
   // főcsappal, térddel: v of -val/-vel melts into the consonant before it.
   if (low.length > 5 && /(bb|cc|dd|ff|gg|kk|ll|mm|nn|pp|rr|ss|tt|zz|ssz|zzs|ggy|nny|lly|ccs)[ae]l$/.test(low)) return true;
