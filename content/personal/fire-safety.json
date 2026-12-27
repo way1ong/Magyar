@@ -2208,7 +2208,7 @@
     },
     {
      "who": "Ellenőr",
-     "hu": "Rendben. A folyosón egy tűzcsapszekrény el van takarva, ezt pótolni kell.",
+     "hu": "Rendben. A folyosón egy tűzcsapszekrény el van takarva, ezt meg kell szüntetni.",
      "ua": "Гаразд. У коридорі одна шафа пожежного крана загороджена, це треба усунути."
     },
     {
@@ -2235,7 +2235,7 @@
    "lines": [
     {
      "who": "Technikus",
-     "hu": "Szia! Az első emeleten a porral oltón hiányzik a plomba, és a nyomásmérő pirosban van.",
+     "hu": "Szia! Az első emeleten a porral oltóról hiányzik a plomba, és a nyomásmérő pirosban van.",
      "ua": "Привіт! На першому поверсі (по-нашому на другому) на порошковому вогнегаснику немає пломби, а манометр у червоній зоні."
     },
     {
@@ -2356,8 +2356,7 @@
      ],
      "answer": 0
     }
-   ],
-   "check": true
+   ]
   },
   {
    "id": "fire-t02",
@@ -2387,12 +2386,12 @@
      "answer": 0
     },
     {
-     "q": "Чого не робимо під час евакуації?",
+     "q": "Чого не можна робити під час евакуації?",
      "options": [
-      "Не користуємося ліфтом",
-      "Не зачиняємо двері",
-      "Не йдемо до місця збору",
-      "Не дзвонимо 112"
+      "Користуватися ліфтом",
+      "Зачиняти за собою двері",
+      "Іти до місця збору",
+      "Дзвонити 112"
      ],
      "answer": 0
     }
