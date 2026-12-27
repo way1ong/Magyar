@@ -92,7 +92,8 @@ export const suffixGroupOf = (patternId: string) => SUFFIX_GROUPS.find((g) => g.
 
 /** Model verbs, one per stem type, with what each one shows. */
 export const MODEL_VERBS: [string, string][] = [
-  ["látni", "звичайна задня основа; láttam, láss"],
+  ["várni", "звичайна задня основа: várok, várja"],
+  ["látni", "особливе: láttam, látott; наказ láss, lásd"],
   ["kérni", "передня основа: -ek, -i"],
   ["ülni", "передня огублена: -ök"],
   ["olvasni", "s / sz / z: olvasol, olvassa"],

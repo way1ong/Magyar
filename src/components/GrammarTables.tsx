@@ -21,7 +21,7 @@ const ALPHABET: [string, string, string][] = [
   ["c", "ц", "cukor — цукор"],
   ["cs", "ч", "csak — лише"],
   ["d", "д", "dél — південь"],
-  ["dz", "дз", "edz — тренує"],
+  ["dz", "дз", "edz — тренує, тренується"],
   ["dzs", "дж", "dzsem — джем"],
   ["e", "«е», відкрите, як в «це»", "egy — один"],
   ["é", "довге закрите «е», ближче до «еі»", "ép — цілий"],
@@ -56,7 +56,7 @@ const ALPHABET: [string, string, string][] = [
   ["z", "з", "zene — музика"],
   ["zs", "ж", "zseb — кишеня"],
 ];
-const FOREIGN_LETTERS = "q, w, x, y трапляються лише в іншомовних словах і прізвищах (Wi-Fi, taxi, Nagy — тут y лише робить g мʼяким: gy). Подвоєння диграфа пишеться скорочено: sz+sz → ssz (busszal), ny+ny → nny (könnyű), gy+gy → ggy (meggy).";
+const FOREIGN_LETTERS = "q, w, x, y як окремі літери трапляються лише в іншомовних словах і старих прізвищах (Wi-Fi, taxi). В угорських словах y — частина диграфа: gy, ly, ny, ty (nagy). Подвоєння диграфа пишеться скорочено: sz+sz → ssz (busszal), ny+ny → nny (könnyű), gy+gy → ggy (meggy).";
 
 /** Three model nouns, one per harmony class. */
 const MODEL_NOUNS = ["ház", "kert", "sofőr"];
@@ -79,9 +79,9 @@ const CASES: [string, string][] = [
   ["suf-adessive", "у когось, біля (де?)"],
   ["suf-allative", "до когось (куди?)"],
   ["suf-ablative", "від когось (звідки?)"],
-  ["suf-dative", "кому? чому?"],
+  ["suf-dative", "кому?"],
   ["suf-instrumental", "чим? з ким?"],
-  ["suf-causal", "за чимось, заради"],
+  ["suf-causal", "по щось, за щось, заради"],
   ["suf-terminative", "аж до"],
   ["suf-essive-formal", "як хто, у ролі"],
 ];
@@ -112,9 +112,9 @@ const POSS_MANY: [string, string, string[]][] = [
 ];
 const POSS_LEAD = "Закінчення показує, чий предмет: ház — дім, házam — мій дім. Окреме слово «мій» не потрібне.";
 const POSS_POINTS = [
-  "Після голосної закінчення стає одразу: autóm, autónk. Після приголосної між ними та сама голосна, що й у множині: lakások → lakásom, házak → házam, kertek → kertem, sofőrök → sofőröm. У «наш» після приголосної завжди u/ü: házunk, kertünk. Кінцеві a/e подовжуються: alma → almám.",
-  "«Його, її» буває -a/-e або -ja/-je, і це треба знати про слово: háza, але kertje. Після голосної завжди -ja/-je: autója. Форму будь-якого слова курсу видно в словнику.",
-  "Кілька речей — це -i- перед закінченням, а не -k: házak — доми, але házaim — мої доми. Після голосної -i- стає одразу: autóim; після приголосної — після форми «його, її»: háza → házaim, kertje → kertjeim.",
+  "Після голосної закінчення стає одразу: autóm, autónk. Після приголосної між ними зазвичай та сама голосна, що й у множині: lakások → lakásom, házak → házam, kertek → kertem, sofőrök → sofőröm. У «наш» після приголосної завжди u/ü: házunk, kertünk. Кінцеві a/e подовжуються: alma → almám.",
+  "«Його, її» буває -a/-e або -ja/-je, і це треба знати про слово: háza, але kertje. Після голосної -ja/-je: autója. Винятки: idő → ideje, erő → ereje, fiú → fia і слова, де ó/ő міняється на v: szó → szava, tó → tava. Форму будь-якого слова курсу видно в словнику.",
+  "Кілька речей — це -i- перед закінченням, а не -k: házak — доми, але házaim — мої доми. Після голосної -i- стає одразу: autóim; після приголосної — після форми «його, її»: háza → házaim, kertje → kertjeim. Виняток: barátja, але barátaim.",
   "Відмінок іде після присвійного закінчення: házamban — у моєму домі, kertjében — у його саду, sofőrünkkel — з нашим водієм.",
   "Чий саме, кажуть словом перед річчю, а річ бере закінчення «його»: a szomszéd háza — будинок сусіда.",
   "«У мене є» — van + присвійна форма: Van autóm. — У мене є авто (з наголосом: Nekem van autóm). У когось — з -nak/-nek: Péternek van autója. — У Петра є авто.",
@@ -133,7 +133,7 @@ const PRONOUNS: [string, string, string[]][] = [
   ["про кого (-ról)", "", ["rólam", "rólad", "róla", "rólunk", "rólatok", "róluk"]],
   ["на кого (-ra)", "", ["rám", "rád", "rá", "ránk", "rátok", "rájuk"]],
   ["у кому (-ban)", "", ["bennem", "benned", "benne", "bennünk", "bennetek", "bennük"]],
-  ["у кого всередину (-ba)", "", ["belém", "beléd", "belé", "belénk", "belétek", "beléjük"]],
+  ["у кого, всередину (-ba)", "", ["belém", "beléd", "belé", "belénk", "belétek", "beléjük"]],
   ["з кого (-ból)", "", ["belőlem", "belőled", "belőle", "belőlünk", "belőletek", "belőlük"]],
   ["на кому (-on)", "", ["rajtam", "rajtad", "rajta", "rajtunk", "rajtatok", "rajtuk"]],
   ["заради кого (-ért)", "", ["értem", "érted", "érte", "értünk", "értetek", "értük"]],
@@ -171,7 +171,7 @@ const NUMBERS: [string, string][] = [
   ["30", "harminc"], ["40", "negyven"], ["50", "ötven"], ["60", "hatvan"], ["70", "hetven"], ["80", "nyolcvan"], ["90", "kilencven"],
   ["100", "száz"], ["200", "kétszáz"], ["1000", "ezer"], ["2000", "kétezer"], ["1 000 000", "egymillió"],
   ["1-й", "első"], ["2-й", "második"], ["3-й", "harmadik"], ["4-й", "negyedik"], ["5-й", "ötödik"], ["6-й", "hatodik"],
-  ["7-й", "hetedik"], ["8-й", "nyolcadik"], ["9-й", "kilencedik"], ["10-й", "tizedik"], ["20-й", "huszadik"], ["100-й", "századik"],
+  ["7-й", "hetedik"], ["8-й", "nyolcadik"], ["9-й", "kilencedik"], ["10-й", "tizedik"], ["11-й", "tizenegyedik"], ["12-й", "tizenkettedik"], ["20-й", "huszadik"], ["100-й", "századik"],
 ];
 const NUMBER_NOTE = "Після числівника іменник в однині: három ház, öt ember. Скільки разів: egyszer, kétszer, háromszor. Дробові: fél (половина), negyed (чверть); 1,5 = másfél. Роки читають як число: 2026 = kétezer-huszonhat. Hányadika van? Ma május elseje / harmadika (сьогодні 1 / 3 травня).";
 
@@ -224,7 +224,7 @@ const POSTPOSITIONS_OTHER: [string, string][] = [
   ["felé", "у напрямку: a város felé — до міста"],
   ["számára / részére", "для (когось)"],
 ];
-const POSTPOSITION_NOTE = "Післяйменник стоїть після іменника без суфікса: az asztal alatt (під столом). З займенниками він бере присвійні закінчення: alattam, alattad, alatta…; mellettem, utánad, nélküle, miattunk, szerintetek, helyettük.";
+const POSTPOSITION_NOTE = "Післяйменник стоїть після іменника без суфікса: az asztal alatt (під столом). Кілька вимагають суфікса: a bankkal szemben (навпроти банку), a parkon át (через парк). З займенниками він бере присвійні закінчення: alattam, alattad, alatta…; mellettem, utánad, nélküle, miattunk, szerintetek, helyettük.";
 
 const COMPARISON: [string, string, string, string][] = [
   ["nagy", "nagyobb", "legnagyobb", "великий"],

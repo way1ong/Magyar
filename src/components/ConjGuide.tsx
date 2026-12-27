@@ -18,13 +18,13 @@ const ENDINGS: Partial<Record<Tense, { rows: string[][]; note?: string }>> = {
   pres: {
     rows: [
       ["én", "-ok / -ek / -ök (-ik дієслова: -om / -em / -öm)", "-om / -em / -öm"],
-      ["te", "-sz (після s, sz, z: -ol / -el / -öl)", "-od / -ed / -öd"],
+      ["te", "-sz (після s, sz, z, dz: -ol / -el / -öl)", "-od / -ed / -öd"],
       ["ő", "без закінчення (-ik дієслова: -ik)", "-ja / -i"],
       ["mi", "-unk / -ünk", "-juk / -jük"],
       ["ti", "-tok / -tek / -tök", "-játok / -itek"],
       ["ők", "-nak / -nek", "-ják / -ik"],
     ],
-    note: "Після двох приголосних і після -ít у te та ők вставляється голосна: mondasz, mondanak; tanítasz, tanítanak.",
+    note: "Після двох приголосних і після -ít у te та ők вставляється голосна: mondasz, mondanak; tanítasz, tanítanak. Після -t і -ll також у ti: értetek, hallotok.",
   },
   past: {
     rows: [
