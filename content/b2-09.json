@@ -3,7 +3,7 @@
   "level": "B2",
   "title": "Здоровʼя 3: лікарня, лікарі, страхування",
   "items": [
-    {"id": "b2-09-melyik-osztalyon-fekszik", "type": "phrase", "hu": "Melyik osztályon fekszik?", "ua": "На якому відділенні він лежить?", "pos": "phrase", "tags": ["hospital"]},
+    {"id": "b2-09-melyik-osztalyon-fekszik", "type": "phrase", "hu": "Melyik osztályon fekszik?", "ua": "У якому відділенні він лежить?", "pos": "phrase", "tags": ["hospital"]},
     {"id": "b2-09-mikor-van-latogatasi-ido", "type": "phrase", "hu": "Mikor van látogatási idő?", "ua": "Коли години відвідування?", "pos": "phrase", "tags": ["hospital"]},
     {"id": "b2-09-mutetre-varok", "type": "phrase", "hu": "Műtétre várok.", "ua": "Я чекаю на операцію.", "pos": "phrase", "tags": ["hospital"]},
     {"id": "b2-09-holnap-operalnak", "type": "phrase", "hu": "Holnap operálnak.", "ua": "Завтра мене оперуватимуть.", "pos": "phrase", "tags": ["hospital"]},
@@ -21,7 +21,7 @@
     {"id": "b2-09-sikerult-a-mutet", "type": "phrase", "hu": "Sikerült a műtét.", "ua": "Операція пройшла успішно.", "pos": "phrase", "tags": ["hospital"]},
     {"id": "b2-09-lelki-tamogatasra-van-szuksegem", "type": "phrase", "hu": "Lelki támogatásra van szükségem.", "ua": "Мені потрібна психологічна підтримка.", "pos": "phrase", "tags": ["doctor"]},
     {"id": "b2-09-fizeti-a-biztosito", "type": "phrase", "hu": "Fizeti a biztosító?", "ua": "Страхова оплачує?", "pos": "phrase", "tags": ["insurance"]},
-    {"id": "b2-09-elojegyzesre-kell-menni", "type": "phrase", "hu": "Előjegyzésre kell menni.", "ua": "Треба записатися на прийом наперед.", "pos": "phrase", "tags": ["doctor"]},
+    {"id": "b2-09-elojegyzesre-kell-menni", "type": "phrase", "hu": "Előjegyzés szükséges.", "ua": "Потрібен попередній запис.", "pos": "phrase", "tags": ["doctor"]},
     {"id": "b2-09-hat-hetig-gipszben-lesz", "type": "phrase", "hu": "Hat hétig gipszben lesz.", "ua": "Шість тижнів буде в гіпсі.", "pos": "phrase", "tags": ["injury"]},
     {"id": "b2-09-felek-a-tutol", "type": "phrase", "hu": "Félek a tűtől.", "ua": "Я боюся голки.", "pos": "phrase", "tags": ["doctor"]},
     {"id": "b2-09-mozogjon-tobbet", "type": "phrase", "hu": "Mozogjon többet!", "ua": "Більше рухайтеся!", "pos": "phrase", "tags": ["doctor"]},
@@ -242,7 +242,7 @@
     {"id": "b2-09-s03", "hu": "Ha nem javul a láza, hívja az ügyeletet.", "ua": "Якщо температура не спаде, викличте чергового лікаря.", "note": "Тут два дієслова: javul (javulni «поліпшуватися») і hívja (hívni «викликати»), наказ на «Ви». Nem — просто перед першим. Наказ починається з дієслова, далі — кого: az ügyeletet."}
   ],
   "dialogues": [
-    {"id": "b2-09-d01", "title": "У приймальні лікарні", "lines": [{"who": "A", "hu": "Jó napot! Műtétre jöttem, beutalóval.", "ua": "Добрий день! Я на операцію, з направленням."}, {"who": "B", "hu": "Kérem a TAJ-kártyáját és a személyi igazolványát.", "ua": "Прошу картку TAJ і посвідчення особи."}, {"who": "A", "hu": "Tessék. Melyik osztályra kell mennem?", "ua": "Прошу. На яке відділення мені йти?"}, {"who": "B", "hu": "A sebészetre, a harmadik emeletre. Ott felveszik.", "ua": "На хірургію, на третій поверх. Там вас оформлять."}, {"who": "A", "hu": "Köszönöm. Meddig kell bent maradnom?", "ua": "Дякую. Скільки мені треба лишатися?"}, {"who": "B", "hu": "Általában három-négy napig.", "ua": "Зазвичай три-чотири дні."}], "question": {"q": "Куди треба йти пацієнтові?", "options": ["На терапевтичне відділення", "На хірургію", "На рентген"], "answer": 1}},
+    {"id": "b2-09-d01", "title": "У приймальні лікарні", "lines": [{"who": "A", "hu": "Jó napot! Műtétre jöttem, beutalóval.", "ua": "Добрий день! Я на операцію, з направленням."}, {"who": "B", "hu": "Kérem a TAJ-kártyáját és a személyi igazolványát.", "ua": "Прошу картку TAJ і посвідчення особи."}, {"who": "A", "hu": "Tessék. Melyik osztályra kell mennem?", "ua": "Прошу. На яке відділення мені йти?"}, {"who": "B", "hu": "A sebészetre, a harmadik emeletre. Ott felveszik.", "ua": "На хірургію, на третій поверх (по-нашому на четвертий). Там вас оформлять."}, {"who": "A", "hu": "Köszönöm. Meddig kell bent maradnom?", "ua": "Дякую. Скільки мені треба лишатися?"}, {"who": "B", "hu": "Általában három-négy napig.", "ua": "Зазвичай три-чотири дні."}], "question": {"q": "Куди треба йти пацієнтові?", "options": ["На терапевтичне відділення", "На хірургію", "На рентген"], "answer": 1}},
     {"id": "b2-09-d02", "title": "Після операції", "lines": [{"who": "A", "hu": "Hogy érzi magát a műtét után?", "ua": "Як ви почуваєтеся після операції?"}, {"who": "B", "hu": "Még fáj egy kicsit, de jobban vagyok.", "ua": "Ще трохи болить, але мені краще."}, {"who": "A", "hu": "Holnap elkezdjük a gyógytornát.", "ua": "Завтра почнемо лікувальну фізкультуру."}, {"who": "B", "hu": "Mikor mehetek haza?", "ua": "Коли я зможу піти додому?"}, {"who": "A", "hu": "Ha nincs láza, pénteken hazaengedjük.", "ua": "Якщо не буде температури, у пʼятницю випишемо."}], "question": {"q": "Коли пацієнта випишуть?", "options": ["Завтра", "У пʼятницю, якщо не буде температури", "Через тиждень"], "answer": 1}}
   ]
 }

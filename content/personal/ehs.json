@@ -165,8 +165,7 @@
       },
       "theme": "safety",
       "level": 1,
-      "pos": "noun",
-      "check": true
+      "pos": "noun"
     },
     {
       "id": "ehs-safety-vedoburkolat",
@@ -501,8 +500,8 @@
       "hu": "munkavédelmi cipő",
       "ua": "захисне робоче взуття",
       "example": {
-        "hu": "A munkavédelmi cipő orrában acélkupak van.",
-        "ua": "У носку захисного взуття є сталевий ковпак."
+        "hu": "A munkavédelmi cipő orrában acélbetét van.",
+        "ua": "У носку захисного взуття є сталева вставка."
       },
       "theme": "ppe",
       "level": 1,
@@ -1678,10 +1677,10 @@
     },
     {
       "id": "ehs-waste-hulladeknyilvantartas",
-      "hu": "hulladéknyilvántartás",
+      "hu": "hulladék-nyilvántartás",
       "ua": "облік відходів",
       "example": {
-        "hu": "A hulladéknyilvántartást naprakészen vezetjük.",
+        "hu": "A hulladék-nyilvántartást naprakészen vezetjük.",
         "ua": "Облік відходів ведемо без запізнень."
       },
       "theme": "waste",
@@ -2066,10 +2065,10 @@
     },
     {
       "id": "ehs-audit-balesetmegelozes",
-      "hu": "balesetmegelőzés",
+      "hu": "baleset-megelőzés",
       "ua": "запобігання нещасним випадкам",
       "example": {
-        "hu": "A balesetmegelőzésről minden hónapban rövid megbeszélést tartunk.",
+        "hu": "A baleset-megelőzésről minden hónapban rövid megbeszélést tartunk.",
         "ua": "Про запобігання нещасним випадкам щомісяця проводимо коротку нараду."
       },
       "theme": "audit",

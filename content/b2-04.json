@@ -18,7 +18,7 @@
     {"id": "b2-04-mi-a-hobbid", "type": "phrase", "hu": "Mi a hobbid?", "ua": "Яке в тебе хобі?", "pos": "phrase", "tags": ["leisure"]},
     {"id": "b2-04-szabadidomben-olvasok", "type": "phrase", "hu": "Szabadidőmben olvasok.", "ua": "У вільний час я читаю.", "pos": "phrase", "tags": ["leisure"]},
     {"id": "b2-04-belyegeket-gyujtok", "type": "phrase", "hu": "Bélyegeket gyűjtök.", "ua": "Я збираю марки.", "pos": "phrase", "tags": ["leisure"]},
-    {"id": "b2-04-hangszeren-jatszol", "type": "phrase", "hu": "Hangszeren játszol?", "ua": "Ти граєш на якомусь інструменті?", "pos": "phrase", "tags": ["leisure"]},
+    {"id": "b2-04-hangszeren-jatszol", "type": "phrase", "hu": "Játszol valamilyen hangszeren?", "ua": "Ти граєш на якомусь інструменті?", "pos": "phrase", "tags": ["leisure"]},
     {"id": "b2-04-ez-a-kedvenc-dalom", "type": "phrase", "hu": "Ez a kedvenc dalom.", "ua": "Це моя улюблена пісня.", "pos": "phrase", "tags": ["leisure"]},
     {"id": "b2-04-tarlatvezetest-kerunk", "type": "phrase", "hu": "Tárlatvezetést kérünk.", "ua": "Ми хочемо екскурсію виставкою.", "pos": "phrase", "tags": ["culture"]},
     {"id": "b2-04-fel-hetkor-talalkozunk-a-bejaratnal", "type": "phrase", "hu": "Fél hétkor találkozunk a bejáratnál.", "ua": "Зустрінемося о пів на сьому біля входу.", "pos": "phrase", "tags": ["leisure"]},

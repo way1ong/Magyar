@@ -13,7 +13,7 @@
     {"id": "b2-13-foglalot-kell-adni", "type": "phrase", "hu": "Foglalót kell adni.", "ua": "Треба дати завдаток.", "pos": "phrase", "tags": ["realty"]},
     {"id": "b2-13-mikor-koltozhetunk-be", "type": "phrase", "hu": "Mikor költözhetünk be?", "ua": "Коли ми можемо заселитися?", "pos": "phrase", "tags": ["realty"]},
     {"id": "b2-13-felujitasra-szorul", "type": "phrase", "hu": "Felújításra szorul.", "ua": "Потребує ремонту.", "pos": "phrase", "tags": ["repair"]},
-    {"id": "b2-13-ujepitesu-kulcsrakesz", "type": "phrase", "hu": "Újépítésű, kulcsrakész.", "ua": "Новобудова, під ключ.", "pos": "phrase", "tags": ["realty"]},
+    {"id": "b2-13-ujepitesu-kulcsrakesz", "type": "phrase", "hu": "Új építésű, kulcsrakész.", "ua": "Новобудова, під ключ.", "pos": "phrase", "tags": ["realty"]},
     {"id": "b2-13-deli-fekvesu-a-lakas", "type": "phrase", "hu": "Déli fekvésű a lakás.", "ua": "Квартира з південною орієнтацією.", "pos": "phrase", "tags": ["realty"]},
     {"id": "b2-13-kerek-egy-arajanlatot", "type": "phrase", "hu": "Kérek egy árajánlatot.", "ua": "Прошу кошторис (цінову пропозицію).", "pos": "phrase", "tags": ["repair"]},
     {"id": "b2-13-mennyi-ido-a-felujitas", "type": "phrase", "hu": "Mennyi idő a felújítás?", "ua": "Скільки часу займе ремонт?", "pos": "phrase", "tags": ["repair"]},
@@ -88,7 +88,7 @@
     {"id": "b2-13-alku", "type": "word", "hu": "alku", "ua": "торг", "pos": "noun", "harmony": "back"},
     {"id": "b2-13-focsap", "type": "word", "hu": "főcsap", "ua": "головний кран", "pos": "noun", "harmony": "back", "forms": {"j": true}, "tags": ["compound"]},
     {"id": "b2-13-teherhordo-fal", "type": "word", "hu": "teherhordó fal", "ua": "несуча стіна", "pos": "noun", "harmony": "back", "forms": {"low": true}},
-    {"id": "b2-13-ujepitesu", "type": "word", "hu": "újépítésű", "ua": "новобудова (прикм.)", "pos": "adj", "harmony": "front_rounded", "tags": ["compound"]},
+    {"id": "b2-13-ujepitesu", "type": "word", "hu": "új építésű", "ua": "новобудова (прикм.)", "pos": "adj", "harmony": "front_rounded", "tags": ["compound"]},
     {"id": "b2-13-butorozatlan", "type": "word", "hu": "bútorozatlan", "ua": "без меблів", "pos": "adj", "harmony": "back"},
     {"id": "b2-13-kulcsrakesz", "type": "word", "hu": "kulcsrakész", "ua": "під ключ", "pos": "adj", "harmony": "front", "tags": ["compound"]},
     {"id": "b2-13-deli", "type": "word", "hu": "déli", "ua": "південний", "pos": "adj", "harmony": "front"},
@@ -108,7 +108,7 @@
     {"id": "b2-13-lebontani", "type": "word", "hu": "lebontani", "ua": "знести, розібрати", "pos": "verb", "harmony": "back", "example": {"hu": "Lebontották a régi falat.", "ua": "Стару стіну знесли."}, "tags": ["nominal", "potadj"], "conj": {"tr": true}},
     {"id": "b2-13-beszerelni", "type": "word", "hu": "beszerelni", "ua": "вмонтувати, встановити", "pos": "verb", "harmony": "front", "example": {"hu": "Beszerelték az új kazánt.", "ua": "Новий котел встановили."}, "tags": ["nominal"], "conj": {"tr": true}},
     {"id": "b2-13-furni", "type": "word", "hu": "fúrni", "ua": "свердлити", "pos": "verb", "harmony": "back", "example": {"hu": "Lyukat fúrok a falba.", "ua": "Я свердлю дірку в стіні."}, "tags": ["nominal", "exception"], "conj": {"tr": true}},
-    {"id": "b2-13-csavarozni", "type": "word", "hu": "csavarozni", "ua": "закручувати (шурупи)", "pos": "verb", "harmony": "back", "example": {"hu": "Becsavaroztam a polcot.", "ua": "Я прикрутив полицю."}, "conj": {"tr": true}},
+    {"id": "b2-13-csavarozni", "type": "word", "hu": "csavarozni", "ua": "закручувати (шурупи)", "pos": "verb", "harmony": "back", "example": {"hu": "Felcsavaroztam a polcot.", "ua": "Я прикрутив полицю."}, "conj": {"tr": true}},
     {"id": "b2-13-vakolni", "type": "word", "hu": "vakolni", "ua": "штукатурити", "pos": "verb", "harmony": "back", "example": {"hu": "Vakolják a falat.", "ua": "Стіну штукатурять."}, "tags": ["nominal"], "conj": {"tr": true}},
     {"id": "b2-13-eladni", "type": "word", "hu": "eladni", "ua": "продати", "pos": "verb", "harmony": "back", "example": {"hu": "Eladtuk a régi lakást.", "ua": "Ми продали стару квартиру."}, "tags": ["nominal", "potadj"], "conj": {"tr": true}},
     {"id": "b2-13-kulcsrakeszen", "type": "word", "hu": "kulcsrakészen", "ua": "під ключ (готовим)", "pos": "adv", "example": {"hu": "Kulcsrakészen adják át.", "ua": "Передають під ключ."}}
@@ -272,7 +272,7 @@
     {"pattern": "suf-distributive", "stem": "négyzetméter", "result": "négyzetméterenként", "ua": "за квадратний метр"}
   ],
   "sentences": [
-    {"id": "b2-13-s01", "hu": "A lakás a harmadik emeleten van, lift nélkül.", "ua": "Квартира на третьому поверсі, без ліфта.", "note": "Дієслово — van (lenni «бути»). Просто перед ним — a harmadik emeleten: де саме. A lakás — на початку: про що мова. Після коми — уточнення; nélkül «без» стоїть після свого слова."},
+    {"id": "b2-13-s01", "hu": "A lakás a harmadik emeleten van, lift nélkül.", "ua": "Квартира на третьому поверсі (по-нашому на четвертому), без ліфта.", "note": "Дієслово — van (lenni «бути»). Просто перед ним — a harmadik emeleten: де саме. A lakás — на початку: про що мова. Після коми — уточнення; nélkül «без» стоїть після свого слова."},
     {"id": "b2-13-s02", "hu": "Mielőtt aláírjuk a szerződést, nézzük meg még egyszer a lakást.", "ua": "Перш ніж підписати договір, подивімося ще раз квартиру.", "note": "Тут два дієслова: aláírjuk (aláírni «підписати») і nézzük meg (megnézni «оглянути»), заклик «давайте». У заклику префікс meg — після дієслова. Частина з mielőtt «перш ніж» — спершу."},
     {"id": "b2-13-s03", "hu": "A felújítás többe került, mint amennyit terveztünk.", "ua": "Ремонт коштував більше, ніж ми планували.", "note": "Тут два дієслова: került (kerülni «коштувати») і terveztünk (tervezni «планувати»). Просто перед першим — többe: наголос на тому, скільки. З чим порівнюють — після коми: mint amennyit."}
   ],

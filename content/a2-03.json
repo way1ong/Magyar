@@ -5,7 +5,7 @@
   "items": [
     { "id": "a2-03-lakast-keresek", "type": "phrase", "hu": "Lakást keresek.", "ua": "Я шукаю квартиру.", "pos": "phrase", "tags": ["rent"] },
     { "id": "a2-03-kiado-lakas", "type": "phrase", "hu": "Kiadó lakás.", "ua": "Квартира здається (оголошення).", "pos": "phrase", "tags": ["rent"] },
-    { "id": "a2-03-mennyi-a-lakber", "type": "phrase", "hu": "Mennyi a lakbér?", "ua": "Яка квартплата?", "pos": "phrase", "tags": ["rent"] },
+    { "id": "a2-03-mennyi-a-lakber", "type": "phrase", "hu": "Mennyi a lakbér?", "ua": "Яка плата за оренду?", "pos": "phrase", "tags": ["rent"] },
     { "id": "a2-03-rezsi-nelkul", "type": "phrase", "hu": "Rezsi nélkül.", "ua": "Без комунальних.", "pos": "phrase", "tags": ["rent"] },
     { "id": "a2-03-melyik-emeleten", "type": "phrase", "hu": "Melyik emeleten?", "ua": "На якому поверсі?", "pos": "phrase", "tags": ["rent"] },
     { "id": "a2-03-nincs-lift", "type": "phrase", "hu": "Nincs lift.", "ua": "Ліфта нема.", "pos": "phrase", "tags": ["rent"] },
@@ -22,7 +22,7 @@
     { "id": "a2-03-szep-lakas", "type": "phrase", "hu": "Szép lakás!", "ua": "Гарна квартира!", "pos": "phrase", "tags": ["smalltalk"] },
 
     { "id": "a2-03-lakas", "type": "word", "hu": "lakás", "ua": "квартира", "pos": "noun", "harmony": "back", "example": { "hu": "Kétszobás lakásban lakom.", "ua": "Я живу у двокімнатній квартирі." }, "tags": ["place"] },
-    { "id": "a2-03-emelet", "type": "word", "hu": "emelet", "ua": "поверх", "pos": "noun", "harmony": "front", "example": { "hu": "A harmadik emeleten lakunk.", "ua": "Ми живемо на третьому поверсі." }, "tags": ["place"] },
+    { "id": "a2-03-emelet", "type": "word", "hu": "emelet", "ua": "поверх (нижній не рахують)", "pos": "noun", "harmony": "front", "example": { "hu": "A harmadik emeleten lakunk.", "ua": "Ми живемо на третьому поверсі (по-нашому на четвертому)." }, "tags": ["place"] },
     { "id": "a2-03-foldszint", "type": "word", "hu": "földszint", "ua": "перший (нижній) поверх", "pos": "noun", "harmony": "front", "forms": { "j": true }, "tags": ["place", "compound"] },
     { "id": "a2-03-lift", "type": "word", "hu": "lift", "ua": "ліфт", "pos": "noun", "harmony": "front", "forms": { "j": true } },
     { "id": "a2-03-lepcsohaz", "type": "word", "hu": "lépcsőház", "ua": "підʼїзд", "pos": "noun", "harmony": "back", "forms": { "low": true }, "tags": ["place", "compound"] },
@@ -34,7 +34,7 @@
     { "id": "a2-03-tulajdonos", "type": "word", "hu": "tulajdonos", "ua": "власник", "pos": "noun", "harmony": "back", "tags": ["person", "rent"] },
     { "id": "a2-03-berlo", "type": "word", "hu": "bérlő", "ua": "орендар", "pos": "noun", "harmony": "front_rounded", "tags": ["person", "rent"] },
     { "id": "a2-03-szerelo", "type": "word", "hu": "szerelő", "ua": "майстер (ремонтник)", "pos": "noun", "harmony": "front_rounded", "tags": ["person", "repair"] },
-    { "id": "a2-03-lakber", "type": "word", "hu": "lakbér", "ua": "квартплата, оренда", "pos": "noun", "harmony": "front", "example": { "hu": "Drága a lakbér.", "ua": "Оренда дорога." }, "tags": ["rent", "compound"] },
+    { "id": "a2-03-lakber", "type": "word", "hu": "lakbér", "ua": "плата за оренду (житла)", "pos": "noun", "harmony": "front", "example": { "hu": "Drága a lakbér.", "ua": "Оренда дорога." }, "tags": ["rent", "compound"] },
     { "id": "a2-03-rezsi", "type": "word", "hu": "rezsi", "ua": "комунальні платежі", "pos": "noun", "harmony": "front", "tags": ["rent"] },
     { "id": "a2-03-butor", "type": "word", "hu": "bútor", "ua": "меблі", "pos": "noun", "harmony": "back", "tags": ["furniture"] },
     { "id": "a2-03-agy", "type": "word", "hu": "ágy", "ua": "ліжко", "pos": "noun", "harmony": "back", "forms": { "low": true }, "example": { "hu": "Az ágyban olvasok.", "ua": "Я читаю в ліжку." }, "tags": ["furniture"] },

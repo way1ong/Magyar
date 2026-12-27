@@ -126,7 +126,7 @@
     {"id": "b2-12-gyozni", "type": "word", "hu": "győzni", "ua": "перемагати", "pos": "verb", "harmony": "front_rounded", "example": {"hu": "A párt győzött.", "ua": "Партія перемогла."}, "tags": ["nominal"]},
     {"id": "b2-12-vesziteni", "type": "word", "hu": "veszíteni", "ua": "програвати; втрачати", "pos": "verb", "harmony": "front", "example": {"hu": "Veszítettek a választáson.", "ua": "Вони програли на виборах."}, "tags": ["nominal"], "conj": {"tr": true}},
     {"id": "b2-12-elnyomni", "type": "word", "hu": "elnyomni", "ua": "пригнічувати", "pos": "verb", "harmony": "back", "example": {"hu": "Elnyomták a kisebbséget.", "ua": "Меншину пригнічували."}, "tags": ["nominal"], "conj": {"tr": true}},
-    {"id": "b2-12-egyhangulag", "type": "word", "hu": "egyhangúlag", "ua": "одноголосно", "pos": "adv", "example": {"hu": "Egyhangúlag megszavazták.", "ua": "Проголосували одноголосно."}},
+    {"id": "b2-12-egyhangulag", "type": "word", "hu": "egyhangúlag", "ua": "одноголосно", "pos": "adv", "example": {"hu": "Egyhangúlag megszavazták.", "ua": "Ухвалили одноголосно."}},
     {"id": "b2-12-nyilvanosan", "type": "word", "hu": "nyilvánosan", "ua": "публічно", "pos": "adv", "example": {"hu": "Nyilvánosan bocsánatot kért.", "ua": "Він публічно вибачився."}}
   ],
   "patterns": [

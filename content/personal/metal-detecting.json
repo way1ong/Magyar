@@ -237,8 +237,7 @@
    },
    "theme": "eq",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "metal-eq-hangjelzes",
@@ -696,7 +695,7 @@
    "ua": "оранка; рілля",
    "example": {
     "hu": "A szántás után kerülnek elő a leletek.",
-    "ua": "Після оранки з'являються знахідки."
+    "ua": "Після оранки зʼявляються знахідки."
    },
    "theme": "land",
    "level": 1,
@@ -788,10 +787,10 @@
   },
   {
    "id": "metal-land-legifelvetel",
-   "hu": "légifelvétel",
+   "hu": "légi felvétel",
    "ua": "аерофотознімок",
    "example": {
-    "hu": "A légifelvételen kirajzolódik egy régi árok.",
+    "hu": "A légi felvételen kirajzolódik egy régi árok.",
     "ua": "На аерофотознімку проступає старий рів."
    },
    "theme": "land",
@@ -825,10 +824,10 @@
   {
    "id": "metal-land-homokbanya",
    "hu": "homokbánya",
-   "ua": "піщаний кар'єр",
+   "ua": "піщаний карʼєр",
    "example": {
     "hu": "A homokbányában tilos keresni.",
-    "ua": "У піщаному кар'єрі шукати заборонено."
+    "ua": "У піщаному карʼєрі шукати заборонено."
    },
    "theme": "land",
    "level": 1,
@@ -964,7 +963,7 @@
    "ua": "свинець",
    "example": {
     "hu": "Az ólom puha és nehéz.",
-    "ua": "Свинець м'який і важкий."
+    "ua": "Свинець мʼякий і важкий."
    },
    "theme": "finds",
    "level": 1,
@@ -1394,10 +1393,10 @@
   {
    "id": "metal-eras-kokor",
    "hu": "kőkor",
-   "ua": "кам'яна доба",
+   "ua": "камʼяна доба",
    "example": {
     "hu": "A kőkorban még nem ismerték a fémet.",
-    "ua": "У кам'яну добу метал ще не знали."
+    "ua": "У камʼяну добу метал ще не знали."
    },
    "theme": "eras",
    "level": 1,
@@ -1445,7 +1444,7 @@
    "ua": "римська доба",
    "example": {
     "hu": "A római kor emlékei a Dunántúlon gyakoriak.",
-    "ua": "Пам'ятки римської доби часті в Задунав'ї."
+    "ua": "Памʼятки римської доби часті в Задунавʼї."
    },
    "theme": "eras",
    "level": 1,
@@ -1601,7 +1600,7 @@
    "ua": "Перша світова війна",
    "example": {
     "hu": "Az első világháború emlékei a hadtörténeti örökség részei.",
-    "ua": "Пам'ятки Першої світової — частина військово-історичної спадщини."
+    "ua": "Памʼятки Першої світової — частина військово-історичної спадщини."
    },
    "theme": "eras",
    "level": 1,
@@ -1685,7 +1684,7 @@
    "ua": "правитель",
    "example": {
     "hu": "Az érmén az uralkodó neve olvasható.",
-    "ua": "На монеті читається ім'я правителя."
+    "ua": "На монеті читається імʼя правителя."
    },
    "theme": "eras",
    "level": 1,
@@ -1754,7 +1753,7 @@
   {
    "id": "metal-doc-lelohely",
    "hu": "lelőhely",
-   "ua": "місце знахідок, археологічна пам'ятка (місцезнаходження)",
+   "ua": "місце знахідок, археологічна памʼятка (місцезнаходження)",
    "example": {
     "hu": "A lelőhelyet pontosan fel kell jegyezni.",
     "ua": "Місце знахідки треба точно записати."
@@ -1902,7 +1901,7 @@
    "ua": "знахідник (той, хто знайшов)",
    "example": {
     "hu": "A megtaláló nevét is rögzítjük.",
-    "ua": "Ім'я знахідника ми також записуємо."
+    "ua": "Імʼя знахідника ми також записуємо."
    },
    "theme": "doc",
    "level": 1,
@@ -2010,7 +2009,7 @@
    "ua": "реєстр, облік",
    "example": {
     "hu": "A lelőhelyek nyilvántartását a hatóság vezeti.",
-    "ua": "Реєстр пам'яток веде орган влади."
+    "ua": "Реєстр памʼяток веде орган влади."
    },
    "theme": "doc",
    "level": 1,
@@ -2145,8 +2144,8 @@
    "hu": "engedély",
    "ua": "дозвіл",
    "example": {
-    "hu": "Régészeti céllal fémkeresőzni csak engedéllyel szabad.",
-    "ua": "Шукати металошукачем з археологічною метою можна лише з дозволом."
+    "hu": "Fémkeresőt használni csak engedéllyel szabad.",
+    "ua": "Користуватися металошукачем можна лише з дозволом."
    },
    "theme": "law",
    "level": 1,
@@ -2170,7 +2169,7 @@
    "ua": "повідомлення, заява",
    "example": {
     "hu": "A bejelentés a megtaláló kötelessége.",
-    "ua": "Повідомлення — обов'язок знахідника."
+    "ua": "Повідомлення — обовʼязок знахідника."
    },
    "theme": "law",
    "level": 1,
@@ -2215,10 +2214,10 @@
   {
    "id": "metal-law-nyilvantartott-regeszeti-lelohely",
    "hu": "nyilvántartott régészeti lelőhely",
-   "ua": "зареєстрована археологічна пам'ятка",
+   "ua": "зареєстрована археологічна памʼятка",
    "example": {
     "hu": "Nyilvántartott régészeti lelőhelyen tilos engedély nélkül keresni.",
-    "ua": "На зареєстрованій археологічній пам'ятці заборонено шукати без дозволу."
+    "ua": "На зареєстрованій археологічній памʼятці заборонено шукати без дозволу."
    },
    "theme": "law",
    "level": 1,
@@ -2246,8 +2245,7 @@
    },
    "theme": "law",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "metal-law-muszeres-leletfelderites",
@@ -2312,7 +2310,7 @@
   {
    "id": "metal-law-egyesulet",
    "hu": "egyesület",
-   "ua": "товариство, об'єднання",
+   "ua": "товариство, обʼєднання",
    "example": {
     "hu": "Az egyesület tagjai együtt kutatnak a múzeummal.",
     "ua": "Члени товариства досліджують разом з музеєм."
@@ -2415,8 +2413,7 @@
    },
    "theme": "law",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "metal-law-buncselekmeny",
@@ -2428,16 +2425,15 @@
    },
    "theme": "law",
    "level": 1,
-   "pos": "noun",
-   "check": true
+   "pos": "noun"
   },
   {
    "id": "metal-law-kotelesseg",
    "hu": "kötelesség",
-   "ua": "обов'язок",
+   "ua": "обовʼязок",
    "example": {
     "hu": "A bejelentés nem választás, hanem kötelesség.",
-    "ua": "Повідомлення — не вибір, а обов'язок."
+    "ua": "Повідомлення — не вибір, а обовʼязок."
    },
    "theme": "law",
    "level": 1,
@@ -2506,10 +2502,10 @@
   {
    "id": "metal-law-muemlek",
    "hu": "műemlék",
-   "ua": "пам'ятка архітектури",
+   "ua": "памʼятка архітектури",
    "example": {
     "hu": "A műemlék templom körül tilos ásni.",
-    "ua": "Навколо церкви-пам'ятки копати заборонено."
+    "ua": "Навколо церкви-памʼятки копати заборонено."
    },
    "theme": "law",
    "level": 1,
@@ -2569,7 +2565,7 @@
    "ua": "договір",
    "example": {
     "hu": "A szerződés rögzíti a jogokat és kötelességeket.",
-    "ua": "Договір фіксує права й обов'язки."
+    "ua": "Договір фіксує права й обовʼязки."
    },
    "theme": "law",
    "level": 1,
@@ -2610,7 +2606,7 @@
   {
    "id": "metal-law-ez-nyilvantartott-lelohely-itt-nem-keres",
    "hu": "Ez nyilvántartott lelőhely, itt nem kereshetünk.",
-   "ua": "Це зареєстрована пам'ятка, тут шукати не можна.",
+   "ua": "Це зареєстрована памʼятка, тут шукати не можна.",
    "theme": "law",
    "level": 2,
    "pos": "phrase"
@@ -3279,7 +3275,7 @@
    "title": "Mi a közösségi régészet?",
    "level": 3,
    "hu": "A közösségi régészet olyan program, amelyben a múzeum régészei és önkéntesek együtt kutatnak. Az önkéntesek fémkeresővel és terepbejárással segítenek, a régészek pedig irányítják a munkát, és feldolgozzák a leleteket.\nA részvétel feltétele egy együttműködési megállapodás a múzeummal. A kutatás helyét és idejét a régész határozza meg, és minden lelet a múzeumba kerül, mert a régészeti lelet állami tulajdon.\nA program célja nem a kincskeresés, hanem az, hogy a leletek ne vesszenek el, és a lelőhelyekről pontos adatok legyenek.",
-   "ua": "Громадська археологія — це програма, в якій археологи музею й волонтери досліджують разом. Волонтери допомагають металошукачем і польовою розвідкою, а археологи керують роботою й опрацьовують знахідки.\nУмова участі — угода про співпрацю з музеєм. Місце й час дослідження визначає археолог, і кожна знахідка потрапляє в музей, бо археологічна знахідка — державна власність.\nМета програми — не пошук скарбів, а щоб знахідки не губилися і про пам'ятки були точні дані.",
+   "ua": "Громадська археологія — це програма, в якій археологи музею й волонтери досліджують разом. Волонтери допомагають металошукачем і польовою розвідкою, а археологи керують роботою й опрацьовують знахідки.\nУмова участі — угода про співпрацю з музеєм. Місце й час дослідження визначає археолог, і кожна знахідка потрапляє в музей, бо археологічна знахідка — державна власність.\nМета програми — не пошук скарбів, а щоб знахідки не губилися і про памʼятки були точні дані.",
    "questions": [
     {
      "q": "Хто керує роботою в програмі?",
@@ -3304,7 +3300,7 @@
     {
      "q": "Що є метою програми?",
      "options": [
-      "Щоб знахідки не губилися і про пам'ятки були точні дані",
+      "Щоб знахідки не губилися і про памʼятки були точні дані",
       "Знайти скарб",
       "Продати монети",
       "Побудувати новий музей"
@@ -3318,7 +3314,7 @@
    "title": "Mit tegyünk, ha leletet találunk?",
    "level": 3,
    "hu": "Ha fémkeresővel vagy véletlenül leletet találunk, először rögzítsük a helyet: koordináta, mélység, dátum. Készítsünk fényképet a helyszínen, lehetőleg léptékkel.\nA leletet ne tisztítsuk meg, mert a patina és a föld is információt hordoz. Tegyük külön zacskóba, és írjuk rá a sorszámot.\nEzután jelentsük be a múzeumnak vagy a jegyzőnek. A bejelentés kötelesség, és a múzeum munkatársai megmondják, hogyan adjuk le a leletet.",
-   "ua": "Якщо ми знайшли знахідку металошукачем або випадково, спершу зафіксуймо місце: координати, глибину, дату. Зробімо фото на місці, бажано з масштабною лінійкою.\nЗнахідку не чистимо, бо патина й земля також несуть інформацію. Покладімо в окремий пакетик і напишімо на ньому порядковий номер.\nПотім повідомимо музей або нотаря (jegyző). Повідомлення — обов'язок, а працівники музею скажуть, як здати знахідку.",
+   "ua": "Якщо ми знайшли знахідку металошукачем або випадково, спершу зафіксуймо місце: координати, глибину, дату. Зробімо фото на місці, бажано з масштабною лінійкою.\nЗнахідку не чистимо, бо патина й земля також несуть інформацію. Покладімо в окремий пакетик і напишімо на ньому порядковий номер.\nПотім повідомимо музей або нотаря (jegyző). Повідомлення — обовʼязок, а працівники музею скажуть, як здати знахідку.",
    "questions": [
     {
      "q": "Що фіксуємо спочатку?",
@@ -3326,7 +3322,7 @@
       "Місце: координати, глибину, дату",
       "Ціну знахідки",
       "Вагу знахідки",
-      "Ім'я власника поля"
+      "Імʼя власника поля"
      ],
      "answer": 0
     },
@@ -3357,7 +3353,7 @@
    "title": "Egy nap a terepen",
    "level": 3,
    "hu": "Reggel hétkor találkozunk a falu szélén. A régész kiosztja a térképeket, és megmutatja, melyik dűlőben dolgozunk. A gazda már megengedte a keresést, mert a tarló üres.\nSorokban haladunk, a keresőtekercset lassan mozgatjuk a talaj felett. Ha jelez a készülék, kis gödröt ásunk, és a pinpointerrel megkeressük a tárgyat. A legtöbb jel kupak vagy szög, de délelőtt előkerül egy Árpád-kori dénár is.\nMinden leletet zacskóba teszünk, felírjuk a sorszámot, és rögzítjük a koordinátákat. A gödröket visszatemetjük. Délután a leleteket átadjuk a régésznek, aki jegyzőkönyvet vesz fel.",
-   "ua": "О сьомій ранку зустрічаємося на краю села. Археолог роздає карти й показує, в якому урочищі працюємо. Господар уже дозволив пошук, бо стерня порожня.\nІдемо рядами, котушку повільно ведемо над землею. Якщо прилад сигналізує, копаємо маленьку ямку й пінпоінтером знаходимо предмет. Більшість сигналів — кришечки чи гвіздки, але до обіду з'являється й денар доби Арпадів.\nКожну знахідку кладемо в пакетик, записуємо порядковий номер і фіксуємо координати. Ямки засипаємо. Після обіду передаємо знахідки археологу, який складає протокол.",
+   "ua": "О сьомій ранку зустрічаємося на краю села. Археолог роздає карти й показує, в якому урочищі працюємо. Господар уже дозволив пошук, бо стерня порожня.\nІдемо рядами, котушку повільно ведемо над землею. Якщо прилад сигналізує, копаємо маленьку ямку й пінпоінтером знаходимо предмет. Більшість сигналів — кришечки чи гвіздки, але до обіду зʼявляється й денар доби Арпадів.\nКожну знахідку кладемо в пакетик, записуємо порядковий номер і фіксуємо координати. Ямки засипаємо. Після обіду передаємо знахідки археологу, який складає протокол.",
    "questions": [
     {
      "q": "Чому господар дозволив пошук?",
