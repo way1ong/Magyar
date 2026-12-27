@@ -55,6 +55,8 @@ export interface PText {
   ua: string;
   questions: { q: string; options: string[]; answer: number }[];
   check?: boolean;
+  /** Shown under the text; must not give away an answer. */
+  note?: string;
 }
 export interface PTopic {
   id: string;
