@@ -219,9 +219,9 @@
     {"pattern": "suf-potential", "stem": "felépülni", "result": "felépülhet", "ua": "може відновитися"}
   ],
   "sentences": [
-    {"id": "b1-07-s01", "hu": "Vegye be a gyógyszert étkezés után!", "ua": "Приймайте ліки після їжі!", "note": "Наказ: vegye be, обʼєкт, час із післяйменником у кінці."},
-    {"id": "b1-07-s02", "hu": "Három napja fáj a torkom.", "ua": "У мене три дні болить горло.", "note": "Тривалість (három napja) на початку, підмет після дієслова."},
-    {"id": "b1-07-s03", "hu": "Az orvos azt javasolta, hogy pihenjek többet.", "ua": "Лікар порадив мені більше відпочивати.", "note": "azt javasolta, hogy + наказовий спосіб у підрядному."}
+    {"id": "b1-07-s01", "hu": "Vegye be a gyógyszert étkezés után!", "ua": "Приймайте ліки після їжі!", "note": "Дієслово — vegye be (bevenni «прийняти (ліки)»), наказ на «Ви», тому префікс be — після дієслова. Далі — що: a gyógyszert, і коли: étkezés után («після» стоїть після свого слова)."},
+    {"id": "b1-07-s02", "hu": "Három napja fáj a torkom.", "ua": "У мене три дні болить горло.", "note": "Дієслово — fáj (fájni «боліти»). Просто перед ним — Három napja: наголос на тому, як довго. Що болить — a torkom — після дієслова."},
+    {"id": "b1-07-s03", "hu": "Az orvos azt javasolta, hogy pihenjek többet.", "ua": "Лікар порадив мені більше відпочивати.", "note": "Тут два дієслова: javasolta (javasolni «радити») і pihenjek (pihenni «відпочивати»). Azt вказує на частину після hogy. Це порада, тому pihenjek — наказовий спосіб."}
   ],
   "dialogues": [
     {"id": "b1-07-d01", "title": "В аптеці", "lines": [{"who": "A", "hu": "Ezt a receptet szeretném kiváltani.", "ua": "Я хотів би отримати ліки за цим рецептом."}, {"who": "B", "hu": "Tessék. Naponta kétszer szedje, étkezés után.", "ua": "Прошу. Приймайте двічі на день після їжі."}, {"who": "A", "hu": "Meddig?", "ua": "Як довго?"}, {"who": "B", "hu": "Egy hétig. Ha nem javul, menjen vissza az orvoshoz.", "ua": "Тиждень. Якщо не покращає, повертайтесь до лікаря."}], "question": {"q": "Як приймати ліки?", "options": ["Раз на день до їжі", "Двічі на день після їжі", "Тричі на день"], "answer": 1}},

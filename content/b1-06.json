@@ -210,9 +210,9 @@
     {"pattern": "suf-potential", "stem": "felmondani", "result": "felmondhat", "ua": "може розірвати договір"}
   ],
   "sentences": [
-    {"id": "b1-06-s01", "hu": "A csap már megint csöpög.", "ua": "Кран знову капає.", "note": "már megint (знову) просто перед дієсловом."},
-    {"id": "b1-06-s02", "hu": "Hívtam a szerelőt, de nem jött.", "ua": "Я викликав майстра, але він не прийшов.", "note": "de зʼєднує два речення; nem перед jött."},
-    {"id": "b1-06-s03", "hu": "Mikor kapom vissza a kauciót?", "ua": "Коли я отримаю заставу назад?", "note": "Питальне слово перед дієсловом, префікс vissza після нього."}
+    {"id": "b1-06-s01", "hu": "A csap már megint csöpög.", "ua": "Кран знову капає.", "note": "Дієслово — csöpög (csöpögni «капати»). Просто перед ним — már megint «знову, та ще й набридло». A csap — на початку: про що мова."},
+    {"id": "b1-06-s02", "hu": "Hívtam a szerelőt, de nem jött.", "ua": "Я викликав майстра, але він не прийшов.", "note": "Тут два дієслова: hívtam (hívni «кликати, викликати») і jött (jönni «приходити»). De «але» — після коми, nem — просто перед jött. Хто діє, видно із закінчень."},
+    {"id": "b1-06-s03", "hu": "Mikor kapom vissza a kauciót?", "ua": "Коли я отримаю заставу назад?", "note": "Дієслово — kapom vissza (visszakapni «отримати назад»). Питальне слово Mikor «коли» — просто перед дієсловом, тому префікс vissza відірвався й стоїть після."}
   ],
   "dialogues": [
     {"id": "b1-06-d01", "title": "Оренда квартири", "lines": [{"who": "A", "hu": "Mennyi a bérleti díj?", "ua": "Яка орендна плата?"}, {"who": "B", "hu": "Havi százötvenezer forint, plusz rezsi.", "ua": "Сто пʼятдесят тисяч на місяць плюс комунальні."}, {"who": "A", "hu": "És a kaució?", "ua": "А застава?"}, {"who": "B", "hu": "Két havi díj. Mikor költözne be?", "ua": "Дві місячні плати. Коли б ви заселились?"}], "question": {"q": "Яка застава?", "options": ["Одна місячна плата", "Дві місячні плати", "Застави немає"], "answer": 1}},

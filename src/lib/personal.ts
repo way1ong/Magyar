@@ -1,7 +1,7 @@
 import { createEmptyCard, type Grade } from "ts-fsrs";
 import { db, fromRow, toRow, withRetry, type PCardRow, type PExercise } from "./db";
 import { Rating, scheduler } from "./scheduler";
-import { autoNote } from "./sentences";
+import { orderNote, registerWords } from "./wordorder";
 import { getGating } from "./settings";
 import metal from "@content/personal/metal-detecting.json";
 import fire from "@content/personal/fire-safety.json";
@@ -69,6 +69,8 @@ export interface PTopic {
 }
 
 export const topics: PTopic[] = [metal as PTopic, fire as PTopic, ehs as PTopic];
+// Their words help the sentence notes find the verb (rögzíteni, oltani) and group the words around it.
+registerWords(topics.flatMap((t) => t.items));
 export const topicById = (id: string) => topics.find((t) => t.id === id);
 
 const owner = new Map<string, PTopic>();
@@ -172,7 +174,7 @@ export interface PSentenceTask {
   ua: string;
   words: string[];
   end: string;
-  note: string;
+  readonly note: string;
 }
 
 const PROPER = /^[A-ZÁÉÍÓÖŐÚÜŰ]/;
@@ -186,7 +188,7 @@ function toSentence(id: string, src: { hu: string; ua: string }, properNouns: Se
   if (words.length < 3 || words.length > 12) return null;
   const first = words[0];
   if (!properNouns.has(first.replace(/[,;:]/g, "")) && !/^[A-ZÁÉÍÓÖŐÚÜŰ]{2}/.test(first)) words[0] = first[0].toLowerCase() + first.slice(1);
-  return { id, hu, ua: src.ua, words, end, note: autoNote(hu) };
+  return { id, hu, ua: src.ua, words, end, get note() { return orderNote(hu); } };
 }
 
 const sentenceTasks = new Map<string, PSentenceTask>();

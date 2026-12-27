@@ -229,9 +229,9 @@
     {"pattern": "suf-nominal", "stem": "hajózni", "result": "hajózás", "ua": "судноплавство, плавання кораблем"}
   ],
   "sentences": [
-    {"id": "a2-08-s01", "hu": "Két jegyet kérek Budapestre.", "ua": "Два квитки до Будапешта, будь ласка.", "note": "Після числівника однина (két jegyet); обʼєкт у фокусі перед kérek."},
-    {"id": "a2-08-s02", "hu": "Mikor indul a következő vonat?", "ua": "Коли вирушає наступний потяг?", "note": "Питальне слово перед дієсловом, підмет після."},
-    {"id": "a2-08-s03", "hu": "Lekéstük a vonatot, ezért taxival mentünk.", "ua": "Ми спізнились на потяг, тому поїхали на таксі.", "note": "ezért (тому) зʼєднує речення; taxival у фокусі перед mentünk."}
+    {"id": "a2-08-s01", "hu": "Két jegyet kérek Budapestre.", "ua": "Два квитки до Будапешта, будь ласка.", "note": "Дієслово — kérek (kérni «просити»). Просто перед ним — Két jegyet: наголос на тому, що і скільки. Куди — Budapestre — після. Після числа однина: két jegyet."},
+    {"id": "a2-08-s02", "hu": "Mikor indul a következő vonat?", "ua": "Коли вирушає наступний потяг?", "note": "Дієслово — indul (indulni «вирушати»). Питальне слово Mikor «коли» — просто перед дієсловом, a következő vonat — після нього."},
+    {"id": "a2-08-s03", "hu": "Lekéstük a vonatot, ezért taxival mentünk.", "ua": "Ми спізнились на потяг, тому поїхали на таксі.", "note": "Тут два дієслова: lekéstük (lekésni «спізнитися») і mentünk (menni «іти, їхати»). Ezért «тому» зʼєднує частини. Taxival — просто перед mentünk: наголос на тому, чим поїхали."}
   ],
   "dialogues": [
     {"id": "a2-08-d01", "title": "У готелі", "lines": [{"who": "A", "hu": "Jó napot! Foglaltam egy szobát Kovács névre.", "ua": "Добрий день! Я бронював номер на прізвище Ковач."}, {"who": "B", "hu": "Igen, két éjszakára. A reggeli hétkor kezdődik.", "ua": "Так, на дві ночі. Сніданок починається о сьомій."}, {"who": "A", "hu": "Van wifi?", "ua": "Є вайфай?"}, {"who": "B", "hu": "Igen, a jelszó a kulcson van.", "ua": "Так, пароль на ключі."}], "question": {"q": "На скільки ночей бронь?", "options": ["На одну", "На дві", "На три"], "answer": 1}},

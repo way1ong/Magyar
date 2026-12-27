@@ -300,9 +300,9 @@
     {"pattern": "suf-nominal", "stem": "megoldani", "result": "megoldás", "ua": "розвʼязання, рішення"}
   ],
   "sentences": [
-    {"id": "b1-01-s01", "hu": "A hibát azonnal jelenteni kell.", "ua": "Про несправність треба повідомити негайно.", "note": "kell + інфінітив; обʼєкт на початку як тема, azonnal перед інфінітивом."},
-    {"id": "b1-01-s02", "hu": "Azért álltunk le, mert elromlott a gép.", "ua": "Ми зупинились, бо зламалась машина.", "note": "azért …, mert: причина в підрядному з mert; префікс le після дієслова, бо azért у фокусі."},
-    {"id": "b1-01-s03", "hu": "Ellenőrizd, hogy minden rendben van-e!", "ua": "Перевір, чи все гаразд!", "note": "Непряме питання: hogy + …-e на дієслові (van-e)."}
+    {"id": "b1-01-s01", "hu": "A hibát azonnal jelenteni kell.", "ua": "Про несправність треба повідомити негайно.", "note": "Дієслово — kell «треба» + інфінітив jelenteni («повідомляти»), який тут стоїть перед ним. A hibát — на початку: про що мова. Azonnal — перед інфінітивом: як саме."},
+    {"id": "b1-01-s02", "hu": "Azért álltunk le, mert elromlott a gép.", "ua": "Ми зупинились, бо зламалась машина.", "note": "Тут два дієслова: álltunk le (leállni «зупинитися») і elromlott (elromlani «зламатися»). Azért «тому» — під наголосом перед першим, тож префікс le стоїть після. У причині з mert наголосу нема, тому el — разом із дієсловом."},
+    {"id": "b1-01-s03", "hu": "Ellenőrizd, hogy minden rendben van-e!", "ua": "Перевір, чи все гаразд!", "note": "Тут два дієслова: ellenőrizd (ellenőrizni «перевіряти»), наказ, і van (lenni «бути»). «Чи» угорською — частка -e на дієслові: van-e. Перед hogy кома."}
   ],
   "dialogues": [
     {"id": "b1-01-d01", "title": "Звіт про несправність", "lines": [{"who": "A", "hu": "Jelentem, hogy a második gép elromlott.", "ua": "Доповідаю, що друга машина зламалась."}, {"who": "B", "hu": "Mikor történt?", "ua": "Коли це сталось?"}, {"who": "A", "hu": "Reggel hétkor. Azonnal leállítottuk.", "ua": "О сьомій ранку. Ми одразу зупинили."}, {"who": "B", "hu": "Jó. Írd meg a jegyzőkönyvet, és küldd el nekem!", "ua": "Добре. Напиши протокол і надішли мені!"}], "question": {"q": "Що має зробити працівник?", "options": ["Полагодити машину", "Написати протокол і надіслати", "Викликати поліцію"], "answer": 1}},

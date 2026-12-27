@@ -219,9 +219,9 @@
     {"pattern": "suf-nominal", "stem": "megházasodni", "result": "megházasodás", "ua": "одруження"}
   ],
   "sentences": [
-    {"id": "b1-04-s01", "hu": "Tavaly költöztünk Budapestre.", "ua": "Торік ми переїхали до Будапешта.", "note": "Час у фокусі перед дієсловом, напрямок після."},
-    {"id": "b1-04-s02", "hu": "Amikor megérkeztünk, már este volt.", "ua": "Коли ми прибули, був уже вечір.", "note": "Підрядне з amikor на початку, кома, головне речення."},
-    {"id": "b1-04-s03", "hu": "Nem emlékszem, hogy mikor történt.", "ua": "Я не памʼятаю, коли це сталось.", "note": "Непряме питання: hogy + питальне слово."}
+    {"id": "b1-04-s01", "hu": "Tavaly költöztünk Budapestre.", "ua": "Торік ми переїхали до Будапешта.", "note": "Дієслово — költöztünk (költözni «переїжджати»). Просто перед ним — Tavaly: наголос на тому, коли. Куди — Budapestre — після."},
+    {"id": "b1-04-s02", "hu": "Amikor megérkeztünk, már este volt.", "ua": "Коли ми прибули, був уже вечір.", "note": "Тут два дієслова: megérkeztünk (megérkezni «прибути») і volt (lenni «бути»). Спершу частина з amikor «коли», потім кома й головне речення: már este — просто перед volt."},
+    {"id": "b1-04-s03", "hu": "Nem emlékszem, hogy mikor történt.", "ua": "Я не памʼятаю, коли це сталось.", "note": "Тут два дієслова: emlékszem (emlékezni «памʼятати») і történt (történni «статися»). Nem — просто перед першим, питальне слово mikor — просто перед другим. Hogy перед mikor українською не перекладають."}
   ],
   "dialogues": [
     {"id": "b1-04-d01", "title": "Як познайомились", "lines": [{"who": "A", "hu": "Hol ismerkedtetek meg?", "ua": "Де ви познайомились?"}, {"who": "B", "hu": "Egy tanfolyamon, Budapesten.", "ua": "На курсах, у Будапешті."}, {"who": "A", "hu": "És mikor házasodtatok össze?", "ua": "А коли ви одружились?"}, {"who": "B", "hu": "Tavaly nyáron.", "ua": "Минулого літа."}], "question": {"q": "Коли вони одружились?", "options": ["Минулого літа", "Цієї зими", "Два роки тому"], "answer": 0}},
