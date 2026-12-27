@@ -166,6 +166,8 @@ export interface VerbConj {
   link?: false;
   /** Only these persons are used: "3sg" weather (havazik), "3" things and events (történik, elromlik). */
   persons?: "3" | "3sg";
+  /** Slot keys whose form is hardly ever said ("pres.indef.1sg": orvosolok): marked in tables, never asked. */
+  rare?: string[];
   /** Full-form overrides by slot key ("past.indef.3sg": "…"). */
   forms?: Record<string, string>;
 }

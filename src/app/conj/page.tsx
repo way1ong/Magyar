@@ -9,7 +9,8 @@ import { HELD_BACK_TEXT, heldBack } from "@/lib/readiness";
 import { mistakeCards, mistakeModeRequested, takeMistakeMode } from "@/lib/mistakes";
 import { conjTaskById, randomPerson, type ConjTask } from "@/lib/conjcards";
 import { pickCloze, type Cloze } from "@/lib/conjcloze";
-import { conjugate, frameUa, isTransitive, paradigmOf, PRONOUN, slotsFor, tenseLabel } from "@/lib/conj";
+import { RareMark } from "@/components/RareMark";
+import { conjugate, frameUa, isRare, isTransitive, paradigmOf, PRONOUN, slotsFor, tenseLabel } from "@/lib/conj";
 import { compare, type Verdict } from "@/lib/dictation";
 import { explainConj, slotOfForm } from "@/lib/conjexplain";
 import { answer, Rating, sessionCards, type Grade } from "@/lib/scheduler";
@@ -93,9 +94,10 @@ export default function ConjPage() {
     if (!task) return null;
     // A real sentence from the content when one uses this verb in this tense; its person is fixed.
     const cloze: Cloze | null = pickCloze(task);
-    const person = cloze?.person ?? randomPerson(task.item);
+    const person = cloze?.person ?? randomPerson(task.item, task.tense, task.def);
     const correct = conjugate(task.item, { tense: task.tense, def: task.def, person });
     const pool = slotsFor(task.item)
+      .filter((s) => !isRare(task.item, s))
       .map((s) => ({ s, f: conjugate(task.item, s) }))
       .filter((x) => x.f && x.f !== correct)
       .sort((a, b) => Number(b.s.tense === task.tense) - Number(a.s.tense === task.tense) || Math.random() - 0.5);
@@ -255,7 +257,7 @@ export default function ConjPage() {
                 {table.map((r) => (
                   <tr key={r.person} className={r.person === person ? "ok" : wrong && same(r.form, wrong) ? "bad" : ""}>
                     <td className="muted">{PRONOUN[r.person]}</td>
-                    <td>{r.form}</td>
+                    <td>{r.form}{isRare(item, { tense, def, person: r.person }) && <RareMark />}</td>
                   </tr>
                 ))}
               </tbody>

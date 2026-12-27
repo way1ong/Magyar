@@ -2,7 +2,8 @@
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { formsFor, packOf, roleLabel, searchItems } from "@/lib/dictionary";
-import { conjugate, hasImperative, isConjugable, isTransitive, personsOf, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { conjugate, hasImperative, isConjugable, isRare, isTransitive, personsOf, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { RareMark } from "@/components/RareMark";
 import { TwinNote, twinClass } from "@/components/TwinNote";
 import type { Item } from "@/lib/types";
 
@@ -31,6 +32,7 @@ function Conjugation({ item }: { item: Item }) {
                     <td>{PRONOUN[p]}</td>
                     <td lang="hu" className={twinClass(twin, t, false, p)}>
                       {conjugate(item, { tense: t, def: false, person: p })}
+                      {isRare(item, { tense: t, def: false, person: p }) && <RareMark />}
                     </td>
                     {tr && <td lang="hu">{conjugate(item, { tense: t, def: true, person: p })}</td>}
                   </tr>

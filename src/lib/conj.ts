@@ -387,6 +387,12 @@ export function conjugate(item: Item, slot: Slot): string {
 export const personsOf = (item: Item): Person[] =>
   item.conj?.persons === "3sg" ? ["3sg"] : item.conj?.persons === "3" ? ["3sg", "3pl"] : PERSONS;
 
+/** A form that exists by the rules but is hardly ever said (orvosolok): tables mark it, drills never ask it. */
+export const isRare = (item: Item, slot: Slot): boolean => !!item.conj?.rare?.includes(slotKey(slot));
+/** The persons a drill may ask in this tense and conjugation. */
+export const askablePersons = (item: Item, tense: Tense, def: boolean): Person[] =>
+  personsOf(item).filter((person) => !isRare(item, { tense, def, person }));
+
 /** Does the verb take the imperative? (`conj.imp: false` removes it: tetszik.) */
 export const hasImperative = (item: Item) => item.conj?.imp !== false;
 

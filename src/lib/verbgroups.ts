@@ -1,5 +1,5 @@
 import { allItems, packs } from "./content";
-import { conjugate, IRREGULAR_BASES, isConjugable, personsOf, slotsFor, splitPrefix, type Person } from "./conj";
+import { conjugate, IRREGULAR_BASES, isConjugable, askablePersons, slotsFor, splitPrefix, type Person } from "./conj";
 import { finalConsonant, infinitiveStem } from "./harmony";
 import { fold } from "./guide";
 import type { Item } from "./types";
@@ -121,7 +121,7 @@ export function kinOf(item: Item): Item[] {
 
 /** The present in short, to show how the verb changes: olvasok, olvasol, olvas. */
 export const presentShort = (item: Item) =>
-  personsOf(item).slice(0, 3).map((person: Person) => conjugate(item, { tense: "pres", def: false, person })).join(", ");
+  askablePersons(item, "pres", false).slice(0, 3).map((person: Person) => conjugate(item, { tense: "pres", def: false, person })).join(", ");
 
 export interface VerbHit {
   item: Item;

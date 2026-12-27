@@ -1,4 +1,4 @@
-import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isTransitive, isTwinSlot, personsOf, personTenseUa, presPastTwin, PRONOUN, PRONOUN_UA, slotsFor, splitPrefix, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
+import { analyse, condParts, conjugate, hasImperative, impParts, impStemInfo, isRare, isTransitive, isTwinSlot, personsOf, personTenseUa, presPastTwin, PRONOUN, PRONOUN_UA, slotsFor, splitPrefix, tenseLabel, type ImpParts, type Person, type Slot, type Tense } from "./conj";
 import { finalConsonant } from "./harmony";
 import type { Item } from "./types";
 
@@ -301,7 +301,7 @@ function tenseRule(item: Item, tense: Tense, def: boolean, specific: boolean): s
   const f = (person: Person) => conjugate(item, { tense, def, person });
   // A verb said only of things and events (történik, havazik) has no «én» and «te» to show.
   const only3 = !!item.conj?.persons;
-  const ex = (only3 ? personsOf(item) : ((tense === "imp" ? ["2sg", "3sg"] : ["1sg", "3sg"]) as Person[])).map(f).join(", ");
+  const ex = (only3 ? personsOf(item) : ((tense === "imp" ? ["2sg", "3sg"] : ["1sg", "3sg"]) as Person[])).filter((person) => !isRare(item, { tense, def, person })).map(f).join(", ");
   // The nine irregular verbs (enni, menni…) do not follow the rule except in the future, with -hat/-het and in the conditional.
   if (analyse(item).irregular && tense !== "fut" && tense !== "pot" && !(tense === "cond" && specific))
     return `${cap(tenseLabel(tense))}: ${item.hu} — неправильне дієслово, його форми треба запамʼятати (${ex}).`;

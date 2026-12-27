@@ -66,10 +66,11 @@ for (const { f, pack } of packs) {
     if (it.type === "word" && it.pos === "verb" && !it.hu.includes(" ") && !it.harmony) err(`${it.id}: verb needs "harmony" (for conjugation)`);
     if (it.conj) {
       if (it.pos !== "verb") err(`${it.id}: conj only makes sense on verbs`);
-      const ok = ["ik", "tr", "stem", "vstem", "pastStem", "past", "link", "forms", "imp", "persons"];
+      const ok = ["ik", "tr", "stem", "vstem", "pastStem", "past", "link", "forms", "imp", "persons", "rare"];
       for (const k of Object.keys(it.conj)) if (!ok.includes(k)) err(`${it.id}: unknown conj.${k}`);
       if (it.conj.past && !["t", "ott", "full", "tt"].includes(it.conj.past)) err(`${it.id}: bad conj.past "${it.conj.past}"`);
       if (it.conj.persons !== undefined && !["3", "3sg"].includes(it.conj.persons)) err(`${it.id}: conj.persons must be "3" or "3sg"`);
+      if (it.conj.rare !== undefined && !(Array.isArray(it.conj.rare) && it.conj.rare.every((k) => /^(pres|past|fut|pot|imp|cond)\.(indef|def)\.[123](sg|pl)$/.test(k)))) err(`${it.id}: conj.rare must list slot keys like "pres.indef.1sg"`);
       if (it.conj.link !== undefined && it.conj.link !== false) err(`${it.id}: conj.link may only be false`);
       if (it.conj.imp !== undefined && it.conj.imp !== false && typeof it.conj.imp !== "string") err(`${it.id}: conj.imp must be a stem or false`);
     }

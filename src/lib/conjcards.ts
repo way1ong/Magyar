@@ -1,5 +1,5 @@
 import { allItems, packIndexOf } from "./content";
-import { hasImperative, isConjugable, isTransitive, parseSlot, personsOf, TENSES, type Person, type Tense } from "./conj";
+import { hasImperative, isConjugable, isTransitive, parseSlot, askablePersons, TENSES, type Person, type Tense } from "./conj";
 import type { Item } from "./types";
 
 /**
@@ -30,8 +30,8 @@ export const conjTaskById = (id: string) => tasks.get(id);
 export const conjTaskPackIndex = (t: ConjTask) => packIndexOf(t.item.id);
 
 /** A random person for a task; the slot key is what conjugate() takes. */
-export function randomPerson(item: Item): Person {
-  const persons = personsOf(item);
+export function randomPerson(item: Item, tense: Tense, def: boolean): Person {
+  const persons = askablePersons(item, tense, def);
   return persons[Math.floor(Math.random() * persons.length)];
 }
 export { parseSlot };

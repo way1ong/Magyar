@@ -1,5 +1,5 @@
 import { builderTasks, shuffle, taskPackIndex, type BuilderTask } from "./builder";
-import { conjugate, isConjugable, isTransitive, personsOf, personTenseUa, PRONOUN, slotsFor, type Tense } from "./conj";
+import { conjugate, isConjugable, isTransitive, askablePersons, isRare, personTenseUa, PRONOUN, slotsFor, type Tense } from "./conj";
 import { conjTaskById } from "./conjcards";
 import { QUESTION_WORDS, sentenceTasks } from "./sentences";
 import { dialogueTasks } from "./dialogues";
@@ -76,10 +76,11 @@ export function conjQuestion(verb: Item): BossQuestion | null {
       const task = conjTaskById(`${verb.id}+${tense}.${def ? "def" : "indef"}`);
       if (!task) continue;
       const cloze = pickCloze(task);
-      const person = cloze?.person ?? shuffle(personsOf(verb))[0];
+      const person = cloze?.person ?? shuffle(askablePersons(verb, tense, def))[0];
       const answer = conjugate(verb, { tense, def, person });
       if (!answer) continue;
       const pool = slotsFor(verb)
+        .filter((s) => !isRare(verb, s))
         .map((s) => conjugate(verb, s))
         .filter((f) => f && f !== answer);
       const others = shuffle([...new Set(pool)]).slice(0, 3);
