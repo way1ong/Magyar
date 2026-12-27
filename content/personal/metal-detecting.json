@@ -2144,12 +2144,13 @@
    "hu": "engedély",
    "ua": "дозвіл",
    "example": {
-    "hu": "Fémkeresőt használni csak engedéllyel szabad.",
-    "ua": "Користуватися металошукачем можна лише з дозволом."
+    "hu": "Engedély nélkül általában nem szabad fémkeresőt használni.",
+    "ua": "Без дозволу користуватися металошукачем зазвичай не можна."
    },
    "theme": "law",
    "level": 1,
-   "pos": "noun"
+   "pos": "noun",
+   "note": "Дозвіл дає урядове управління (kormányhivatal). У програмі музею порядок інший: про нього домовляються з музеєм. Згода господаря землі потрібна окремо."
   },
   {
    "id": "metal-law-oroksegvedelmi-hatosag",

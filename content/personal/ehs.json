@@ -165,7 +165,8 @@
       },
       "theme": "safety",
       "level": 1,
-      "pos": "noun"
+      "pos": "noun",
+      "note": "На заводі частіше кажуть просто LOTO; kizárás-kitáblázás — слово з документів та інструкцій."
     },
     {
       "id": "ehs-safety-vedoburkolat",
