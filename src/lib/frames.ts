@@ -32,7 +32,18 @@ export function fillFrame(text: string, word: string): string {
   return text.replace(/\b([Aa]) ___/g, art).replace("___", w);
 }
 
-/** The same, but split around the gap so the UI can style the word: ["A ", "házban", " vagyok."]. */
+/**
+ * The frame split around an empty gap. Before the answer the article is the
+ * usual Hungarian "a(z)", so it neither misleads nor hints; once the word is
+ * known it is the right one.
+ */
+export function splitGap(text: string, word?: string): [string, string] {
+  const [a, b = ""] = text.split("___");
+  const art = word === undefined ? "$1(z) " : VOWELS.test(word) ? "$1z " : "$1 ";
+  return [a.replace(/(?<![\p{L}])([Aa]) $/u, art), b];
+}
+
+/** The same as fillFrame, but split around the gap so the UI can style the word: ["A ", "házban", " vagyok."]. */
 export function splitFrame(text: string, word: string): [string, string, string] {
   const filled = fillFrame(text, word);
   const w = text.startsWith("___") ? word.charAt(0).toUpperCase() + word.slice(1) : word;
