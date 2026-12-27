@@ -135,6 +135,10 @@ for (const { f, pack } of packs) {
 const taskIds = new Set();
 const checkExample = (where, p, ex) => {
   if (!ex.stem || !ex.result || !ex.ua) { err(`${where}: example missing fields: ${JSON.stringify(ex)}`); return 0; }
+  // The Ukrainian side is the question: it must not contain the Hungarian answer.
+  if (/\p{Script=Latin}{3}/u.test(ex.ua.replace(/PIN/g, ""))) err(`${where}: ${ex.result} — Hungarian in the Ukrainian prompt: ${ex.ua}`);
+  if (ex.frame && !(ex.frame.hu?.includes("___") && ex.frame.ua?.includes("___"))) err(`${where}: ${ex.result} — frame needs "___" in hu and ua`);
+  if (ex.frame && /(^|\s)[Aa]z ___/.test(ex.frame.hu)) err(`${where}: ${ex.result} — write "a ___", fillFrame() turns it into "az" before a vowel`);
   const stem = stems.get(ex.stem);
   if (!stem) {
     warn(`${where}: example stem "${ex.stem}" is not a word with harmony — not used by the Builder`);
