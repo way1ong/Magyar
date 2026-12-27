@@ -143,7 +143,7 @@
     },
     {
       "id": "suf-elative",
-      "frames": {"place": { "hu": "Jövök a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Kiveszem a ___.", "ua": "Я дістаю це ___." }, "food": { "hu": "Kérek a ___.", "ua": "Я беру ___." }, "group": { "hu": "Kilépek a ___.", "ua": "Я виходжу ___." }, "abstract": { "hu": "Kikerültünk a ___.", "ua": "Ми вибралися ___." }},
+      "frames": {"place": { "hu": "Jövök a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Kiveszem a ___.", "ua": "Я дістаю це ___." }, "food": { "hu": "Veszek a ___.", "ua": "Я беру ___." }, "group": { "hu": "Kilépek a ___.", "ua": "Я виходжу ___." }, "abstract": { "hu": "Kikerültünk a ___.", "ua": "Ми вибралися ___." }},
       "short": "із чогось, зсередини (звідки?)",
       "roles": ["place", "thing", "food", "group", "abstract"],
       "name": "-ból / -ből",
@@ -152,7 +152,7 @@
       "examples": [
         { "stem": "ház", "result": "házból", "ua": "з будинку" },
         { "stem": "üveg", "result": "üvegből", "ua": "з пляшки" },
-        { "stem": "könyv", "result": "könyvből", "ua": "з книжки" }
+        { "stem": "könyv", "result": "könyvből", "ua": "з книжки", "frame": {"hu": "Ezt a ___ tudom.", "ua": "Я знаю це ___."} }
       ]
     },
     {
@@ -166,13 +166,13 @@
       "linking": true,
       "examples": [
         { "stem": "asztal", "result": "asztalon", "ua": "на столі" },
-        { "stem": "szék", "result": "széken", "ua": "на стільці" },
+        { "stem": "szék", "result": "széken", "ua": "на стільці", "frame": {"hu": "A ___ ülök.", "ua": "Я сиджу ___."} },
         { "stem": "föld", "result": "földön", "ua": "на землі / на підлозі" }
       ]
     },
     {
       "id": "suf-sublative",
-      "frames": {"place": { "hu": "Megyek a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Ráteszem a ___.", "ua": "Я кладу це ___." }, "time": { "hu": "___ kész lesz.", "ua": "___ буде готово." }, "food": { "hu": "Vajat kenek a ___.", "ua": "Я намащую масло ___." }},
+      "frames": {"place": { "hu": "Megyek a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Ráteszem a ___.", "ua": "Я кладу це ___." }, "time": { "hu": "___ kész lesz.", "ua": "___ буде готово." }, "food": { "hu": "Tejszínt teszek a ___.", "ua": "Я кладу вершки ___." }},
       "short": "на щось (куди?)",
       "roles": ["place", "thing", "time", "food"],
       "name": "-ra / -re",
@@ -231,7 +231,7 @@
     },
     {
       "id": "suf-ablative",
-      "frames": {"person": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "place": { "hu": "Jövök a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Messze van a ___.", "ua": "Це далеко ___." }, "time": { "hu": "___ dolgozom.", "ua": "Я працюю ___." }, "group": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "abstract": { "hu": "Félek a ___.", "ua": "Я боюся ___." }},
+      "frames": {"person": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "place": { "hu": "Jövök a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Messze van a ___.", "ua": "Це далеко ___." }, "time": { "hu": "___ dolgozom.", "ua": "Я працюю ___." }, "group": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "abstract": { "hu": "Ez megvéd a ___.", "ua": "Це захистить ___." }},
       "shortByRole": { "person": "від когось (від кого?)" },
       "short": "від когось / чогось (звідки?)",
       "roles": ["person", "place", "thing", "time", "group", "abstract"],
@@ -260,7 +260,7 @@
     },
     {
       "id": "suf-accusative",
-      "frames": {"thing": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "place": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "person": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "food": { "hu": "Kérem a ___.", "ua": "Прошу ___." }, "time": { "hu": "Várom a ___.", "ua": "Я чекаю на ___." }, "group": { "hu": "Szeretem a ___.", "ua": "Я люблю ___." }, "abstract": { "hu": "Nem szeretem a ___.", "ua": "Я не люблю ___." }},
+      "frames": {"thing": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "place": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "person": { "hu": "Látom a ___.", "ua": "Я бачу ___." }, "food": { "hu": "Kérem a ___.", "ua": "Прошу ___." }, "time": { "hu": "Szeretem a ___.", "ua": "Я люблю ___." }, "group": { "hu": "Szeretem a ___.", "ua": "Я люблю ___." }, "abstract": { "hu": "Nem szeretem a ___.", "ua": "Я не люблю ___." }},
       "short": "кого? що? (обʼєкт дії)",
       "name": "-t (знахідний)",
       "meaning": "кого? що? — обʼєкт дії: Kérek egy kávét. Látom a házat. Сполучна голосна o/e/ö, у «знижених» словах a/e (házat); після l, r, n, ny, s, sz, z, zs, j, ly зазвичай без неї (asztalt)",

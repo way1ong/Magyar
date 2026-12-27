@@ -6,8 +6,14 @@ import type { Frame, Item, Pattern } from "./types";
  * Picked by the stem's role (nouns) or part of speech, "*" as a fallback.
  */
 export function frameFor(p: Pattern, stem: Item): Frame | undefined {
-  const f = p.frames;
-  if (!f) return undefined;
+  const f = p.frames && pickFrame(p.frames, stem);
+  // Names of places take no article: "Budapesten vagyok", not "a Budapesten".
+  return f && /^\p{Lu}\p{Ll}/u.test(stem.hu) ? { ...f, hu: dropArticle(f.hu) } : f;
+}
+
+const dropArticle = (hu: string) => hu.replace(/(^|\s)[Aa]z? ___/, "$1___");
+
+function pickFrame(f: NonNullable<Pattern["frames"]>, stem: Item): Frame | undefined {
   // A tag-specific frame wins (transport: "___ megyek."), then the role / part of speech.
   for (const t of stem.tags ?? []) if (f[t]) return f[t];
   const key = stem.pos === "noun" ? roleOf(stem) : stem.pos;

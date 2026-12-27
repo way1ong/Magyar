@@ -133,19 +133,19 @@
     {
       "id": "suf-causal",
       "frames": {"place": { "hu": "Sokat fizetek a ___.", "ua": "Я багато плачу ___." }, "thing": { "hu": "Elmegyek a ___.", "ua": "Я піду ___." }, "person": { "hu": "Elmegyek a ___.", "ua": "Я піду ___." }, "food": { "hu": "Elmegyek a ___.", "ua": "Я піду ___." }, "group": { "hu": "Mindent a ___.", "ua": "Усе ___." }, "abstract": { "hu": "A ___ dolgozunk.", "ua": "Ми працюємо ___." }},
-      "short": "за чимось, заради (мета, причина)",
+      "short": "по щось, за щось, заради (мета, причина)",
       "roles": ["thing", "person", "food", "group", "abstract"],
       "name": "-ért",
-      "meaning": "за чимось (мета: піти за хлібом), за щось (ціна, причина) — kenyérért, almáért; форма одна для всіх слів",
+      "meaning": "по щось (мета: піти по хліб), за щось (ціна, причина), заради — kenyérért, almáért; форма одна для всіх слів",
       "forms": { "back": "ért", "front": "ért", "front_rounded": "ért" },
       "attachesTo": ["noun"],
       "examples": [
-        { "stem": "kenyér", "result": "kenyérért", "ua": "за хлібом" },
-        { "stem": "tej", "result": "tejért", "ua": "за молоком" },
-        { "stem": "sör", "result": "sörért", "ua": "за пивом" },
-        { "stem": "alma", "result": "almáért", "ua": "за яблуками" },
-        { "stem": "hús", "result": "húsért", "ua": "за мʼясом" },
-        { "stem": "sajt", "result": "sajtért", "ua": "за сиром" }
+        { "stem": "kenyér", "result": "kenyérért", "ua": "по хліб", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} },
+        { "stem": "tej", "result": "tejért", "ua": "по молоко", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} },
+        { "stem": "sör", "result": "sörért", "ua": "по пиво", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} },
+        { "stem": "alma", "result": "almáért", "ua": "по яблука", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} },
+        { "stem": "hús", "result": "húsért", "ua": "по мʼясо", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} },
+        { "stem": "sajt", "result": "sajtért", "ua": "по сир", "frame": {"hu": "Elmegyek a ___.", "ua": "Я піду ___."} }
       ]
     },
     {
@@ -162,7 +162,7 @@
         { "stem": "piac", "result": "piacig", "ua": "аж до ринку" },
         { "stem": "öt", "result": "ötig", "ua": "до пʼяти" },
         { "stem": "tíz", "result": "tízig", "ua": "до десяти" },
-        { "stem": "húsz", "result": "húszig", "ua": "до двадцяти" }
+        { "stem": "húsz", "result": "húszig", "ua": "до двадцяти", "frame": {"hu": "___ számolok.", "ua": "Я рахую ___."} }
       ]
     }
   ],
