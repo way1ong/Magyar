@@ -175,6 +175,8 @@ nav.tabs span { display: block; font-size: 20px; }
 .family-table th, .family-table td { padding: 4px 8px; text-align: center; border: 1px solid var(--line); }
 .family-table th { font-weight: 600; color: var(--muted); font-size: 13px; }
 .family-table td.hit { background: color-mix(in srgb, var(--ok) 28%, var(--card)); font-weight: 700; }
+.person-forms { width: 100%; table-layout: fixed; }
+.person-forms td { text-align: left; }
 .why p { margin: 0 0 6px; }
 /* "Чому так?" under the conjugation table */
 .why { text-align: left; font-size: 15px; line-height: 1.45; margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--line); }

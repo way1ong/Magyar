@@ -51,6 +51,7 @@ export function SuffixNoteBody({ pattern }: { pattern: Pattern }) {
           {note.text.map((t) => (
             <p key={t}>{t}</p>
           ))}
+          {note.persons && <PersonForms rows={note.persons} />}
           {note.examples.length > 0 && (
             <ul>
               {note.examples.map((e) => (
@@ -62,6 +63,40 @@ export function SuffixNoteBody({ pattern }: { pattern: Pattern }) {
           )}
         </>
       )}
+    </>
+  );
+}
+
+/** "за мене, за тебе …": with a person the suffix comes first and takes the ending. */
+function PersonForms({ rows }: { rows: string[][] }) {
+  const [stem, end] = rows[1][0].split("|");
+  return (
+    <>
+      <p className="why-h">З особою: {rows[0][1]}, {rows[1][1]}…</p>
+      <p>
+        Суфікс стає на початок, а закінчення показує особу: {stem} + {end} → {stem + end} ({rows[1][1]}).
+      </p>
+      <table className="family-table person-forms">
+        <tbody>
+          {[0, 1, 2].map((n) => (
+            <tr key={n}>
+              {[rows[n], rows[n + 3]].map(([hu, ua]) => {
+                const [s, e] = hu.split("|");
+                return (
+                  <td key={hu}>
+                    <span lang="hu">
+                      {s}
+                      <b>{e}</b>
+                    </span>
+                    <br />
+                    <span className="muted">{ua}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   );
 }

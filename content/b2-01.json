@@ -164,7 +164,7 @@
     {"pattern": "suf-delative", "stem": "adósság", "result": "adósságról", "ua": "про борг", "frame": {"hu": "Beszélünk a ___.", "ua": "Ми говоримо ___."}},
     {"pattern": "suf-allative", "stem": "bankautomata", "result": "bankautomatához", "ua": "до банкомата"},
     {"pattern": "suf-adessive", "stem": "ügyintéző", "result": "ügyintézőnél", "ua": "у працівника банку"},
-    {"pattern": "suf-adessive", "stem": "bankautomata", "result": "bankautomatánál", "ua": "біля банкомата"},
+    {"pattern": "suf-adessive", "stem": "bankautomata", "result": "bankautomatánál", "ua": "біля банкомата", "frame": {"hu": "A ___ várok.", "ua": "Я чекаю ___."}},
     {"pattern": "suf-ablative", "stem": "ügyintéző", "result": "ügyintézőtől", "ua": "від працівника банку"},
     {"pattern": "suf-instrumental", "stem": "hitelkártya", "result": "hitelkártyával", "ua": "кредитною карткою", "frame": {"hu": "___ fizetek.", "ua": "Я плачу ___."}},
     {"pattern": "suf-instrumental", "stem": "érme", "result": "érmével", "ua": "монетою", "frame": {"hu": "___ fizetek.", "ua": "Я плачу ___."}},

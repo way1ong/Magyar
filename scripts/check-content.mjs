@@ -250,6 +250,7 @@ for (const f of readdirSync(pdir).filter((x) => x.endsWith(".json")).sort()) {
     if (!pids.has(id)) err(`suffix-notes: unknown pattern ${id}`);
     if (!Array.isArray(n.text) || !n.text.length || n.text.some((t) => typeof t !== "string" || !t)) err(`suffix-notes/${id}: text must be a list of lines`);
     for (const e of n.examples ?? []) if (!e.hu || !e.ua) err(`suffix-notes/${id}: example needs hu and ua`);
+    if (n.persons && (n.persons.length !== 6 || n.persons.some(([hu, ua]) => hu?.split("|").length !== 2 || !ua))) err(`suffix-notes/${id}: persons needs six ["stem|ending", ua] rows`);
   }
   for (const id of pids) if (!sn.notes?.[id]) warn(`suffix-notes: no note for ${id}`);
   for (const f of sn.families ?? []) for (const r of f.rows) for (const [id] of r.cells) if (!pids.has(id)) err(`suffix-notes/${f.id}: unknown pattern ${id}`);
