@@ -10,6 +10,11 @@ import data from "@content/suffix-notes.json";
  */
 export interface SuffixNote {
   text: string[];
+  /**
+   * The suffix with a person, én … ők: the suffix becomes the stem (ért + ed →
+   * érted). Each entry: ["ért|ed", "за тебе"], "|" before the ending.
+   */
+  persons?: string[][];
   examples: { hu: string; ua: string }[];
 }
 export interface SuffixFamily {

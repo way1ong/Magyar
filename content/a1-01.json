@@ -231,7 +231,7 @@
     },
     {
       "id": "suf-ablative",
-      "frames": {"person": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "place": { "hu": "Jövök a ___.", "ua": "Я йду ___." }, "thing": { "hu": "Messze van a ___.", "ua": "Це далеко ___." }, "time": { "hu": "___ dolgozom.", "ua": "Я працюю ___." }, "group": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "abstract": { "hu": "Ez megvéd a ___.", "ua": "Це захистить ___." }},
+      "frames": {"person": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "place": { "hu": "Messze van a ___.", "ua": "Це далеко ___." }, "thing": { "hu": "Messze van a ___.", "ua": "Це далеко ___." }, "time": { "hu": "___ dolgozom.", "ua": "Я працюю ___." }, "group": { "hu": "Kaptam egy levelet a ___.", "ua": "Я отримав листа ___." }, "abstract": { "hu": "Ez megvéd a ___.", "ua": "Це захистить ___." }},
       "shortByRole": { "person": "від когось (від кого?)" },
       "short": "від когось / чогось (звідки?)",
       "roles": ["person", "place", "thing", "time", "group", "abstract"],

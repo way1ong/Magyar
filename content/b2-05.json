@@ -181,7 +181,7 @@
     {"pattern": "suf-illative", "stem": "okirat", "result": "okiratba", "ua": "у документ", "frame": {"hu": "Beírom a ___.", "ua": "Я записую це ___."}},
     {"pattern": "suf-elative", "stem": "törvény", "result": "törvényből", "ua": "із закону", "frame": {"hu": "Ezt a ___ tudom.", "ua": "Я знаю це ___."}},
     {"pattern": "suf-elative", "stem": "rendelet", "result": "rendeletből", "ua": "з постанови", "frame": {"hu": "Ezt a ___ tudom.", "ua": "Я знаю це ___."}},
-    {"pattern": "suf-elative", "stem": "okirat", "result": "okiratból", "ua": "з документа"},
+    {"pattern": "suf-elative", "stem": "okirat", "result": "okiratból", "ua": "з документа", "frame": {"hu": "Ezt a ___ tudom.", "ua": "Я знаю це ___."}},
     {"pattern": "suf-elative", "stem": "beadvány", "result": "beadványból", "ua": "з подання", "frame": {"hu": "Ezt a ___ tudom.", "ua": "Я знаю це ___."}},
     {"pattern": "suf-superessive", "stem": "bíróság", "result": "bíróságon", "ua": "у суді"},
     {"pattern": "suf-superessive", "stem": "tértivevény", "result": "tértivevényen", "ua": "на повідомленні про вручення"},

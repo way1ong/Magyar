@@ -65,7 +65,7 @@ function build() {
 
   for (const p of allPatterns) {
     const note = suffixNote(p.id);
-    const text = [p.meaning, ...(note?.text ?? []), ...(note?.examples ?? []).flatMap((e) => [e.hu, e.ua]), ...p.examples.flatMap((e) => [e.result, e.ua])].join(" · ");
+    const text = [p.meaning, ...(note?.text ?? []), ...(note?.persons ?? []).flatMap(([hu, ua]) => [hu.replace("|", ""), ua]), ...(note?.examples ?? []).flatMap((e) => [e.hu, e.ua]), ...p.examples.flatMap((e) => [e.result, e.ua])].join(" · ");
     add("suffixes", `${p.name} — ${patternShort(p)}`, text, { href: "/guide/suffixes", view: suffixGroupOf(p.id), item: p.id }, p.name);
   }
   for (const s of specifics) add("specifics", s.title, [s.text, ...s.examples.flatMap((e) => [e.hu, e.ua])].join(" · "), { href: "/guide/specifics", item: s.id });

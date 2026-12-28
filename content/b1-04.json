@@ -176,7 +176,7 @@
     {"pattern": "suf-delative", "stem": "élet", "result": "életről", "ua": "про життя", "frame": {"hu": "Beszélünk a ___.", "ua": "Ми говоримо ___."}},
     {"pattern": "suf-delative", "stem": "háború", "result": "háborúról", "ua": "про війну", "frame": {"hu": "Beszélünk a ___.", "ua": "Ми говоримо ___."}},
     {"pattern": "suf-ablative", "stem": "háború", "result": "háborútól", "ua": "(боюся) війни", "frame": {"hu": "Félek a ___.", "ua": "Я боюся ___."}},
-    {"pattern": "suf-ablative", "stem": "gyerekkor", "result": "gyerekkortól", "ua": "з дитинства"},
+    {"pattern": "suf-ablative", "stem": "gyerekkor", "result": "gyerekkortól", "ua": "з дитинства", "frame": {"hu": "___ tanulok zenét.", "ua": "Я вчуся музики ___."}},
     {"pattern": "suf-ablative", "stem": "menekült", "result": "menekülttől", "ua": "від біженця"},
     {"pattern": "suf-dative", "stem": "menekült", "result": "menekültnek", "ua": "біженцеві"},
     {"pattern": "suf-instrumental", "stem": "alkalom", "result": "alkalommal", "ua": "першого разу", "frame": {"hu": "Az első ___ féltem.", "ua": "Я боявся ___."}},
