@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BackHome } from "@/components/BackHome";
 import { SessionDone } from "@/components/SessionDone";
 import { RevealOptions } from "@/components/RevealOptions";
 import { ResumeOffer } from "@/components/ResumeOffer";
@@ -76,6 +77,7 @@ export default function DialoguesPage() {
   if (offer) {
     return (
       <ResumeOffer
+        back={{ href: "/", label: "На головну" }}
         title="Діалоги"
         saved={offer}
         onContinue={() => {
@@ -110,6 +112,7 @@ export default function DialoguesPage() {
 
   return (
     <>
+      <BackHome />
       <div className="row">
         <span className="muted">Діалоги · {deal.kind === "question" ? "прочитай і дай відповідь" : "яка репліка пропущена?"}</span>
         <span className="grow" />

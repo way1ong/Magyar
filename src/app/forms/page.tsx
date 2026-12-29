@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ConjModes } from "@/components/ConjModes";
 import { Hu } from "@/components/GuideUI";
@@ -8,7 +8,7 @@ import { RevealOptions } from "@/components/RevealOptions";
 import { SessionDone } from "@/components/SessionDone";
 import { conjugate, frameUa, isTransitive, PRONOUN } from "@/lib/conj";
 import { explainConj } from "@/lib/conjexplain";
-import { answerKey, answerLabel, answerOf, dealSeries, defsLabel, formsOf, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
+import { answerKey, answerLabel, answerOf, dealSeries, defsLabel, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, whyWrong, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
 import { goTo, IRREGULAR_VERBS, verbItem } from "@/lib/guide";
 import { clearSeries, isScore, restoreSeries, useRememberSeries, useResumeOffer, type SavedSeries } from "@/lib/resume";
 import { queueWrite } from "@/lib/writes";
@@ -63,33 +63,38 @@ export default function FormsPage() {
     setWhy(false);
   }, [cardKey]);
 
-  if (offer) {
-    return (
-      <ResumeOffer
-        title={verb ? `Тест: ${verb}` : "Впізнай форму"}
-        saved={offer}
-        onContinue={() => {
-          setOffer(null);
-          start(offer);
-        }}
-        onRestart={() => {
-          if (page) clearSeries(page);
-          setOffer(null);
-          load();
-        }}
-      />
-    );
-  }
-  if (queue === null) return <p className="muted">Завантажую…</p>;
-  const back = verb && (
+  const top = verb ? (
     <button type="button" className="btn ghost verb-back" onClick={() => goTo(IRREGULAR_VERBS.includes(verb) ? { href: "/guide/verbs", view: "irregular", item: verb } : { href: "/guide/all-verbs", item: verb }, router.push)}>
       ← Усі форми <span lang="hu">{verb}</span>
     </button>
+  ) : (
+    <ConjModes at="forms" />
   );
+  if (offer) {
+    return (
+      <>
+        {top}
+        <ResumeOffer
+          title={verb ? `Тест: ${verb}` : "Впізнай форму"}
+          saved={offer}
+          onContinue={() => {
+            setOffer(null);
+            start(offer);
+          }}
+          onRestart={() => {
+            if (page) clearSeries(page);
+            setOffer(null);
+            load();
+          }}
+        />
+      </>
+    );
+  }
+  if (queue === null) return <p className="muted">Завантажую…</p>;
   if (!q)
     return (
       <>
-        {back}
+        {top}
         <SessionDone title={verb ? `Тест: ${verb}` : "Впізнай форму"} score={score} onAgain={load} heldBack={queue.length ? undefined : HELD} />
       </>
     );
@@ -100,8 +105,9 @@ export default function FormsPage() {
   const right = answerKey(answer);
   const ok = picked !== null && answerKey(picked) === right;
   const objectOf = (def: boolean) => (def ? "azt" : tr ? "valamit" : "");
-  // What the wrong answer would have been, unless it is this very form (half of the right answer).
-  const other = picked && !ok ? formsOf(item, picked, slot.person).filter((f) => f !== form) : [];
+  // The person is part of what the ending tells: shown only after the answer.
+  const persons = [...new Set(readings.map((r) => PRONOUN[r.person]))].join(" / ");
+  const wrong = picked && !ok ? whyWrong(q, picked) : null;
 
   const pick = (a: FormAnswer) => {
     if (picked) return;
@@ -119,7 +125,7 @@ export default function FormsPage() {
 
   return (
     <>
-      {back}
+      {top}
       <div className="row">
         <span className="muted">{verb ? "Тест · що це за форма?" : "Дієвідміна · що це за форма?"}</span>
         <span className="grow" />
@@ -130,11 +136,10 @@ export default function FormsPage() {
       <div className="progress">
         <div style={{ width: `${(i / queue.length) * 100}%` }} />
       </div>
-      {i === 0 && !picked && !verb && <ConjModes at="forms" />}
 
       <div className="card big" style={{ minHeight: 190 }}>
         <p className="hu" lang="hu">
-          <span className="muted" style={{ fontSize: 20, fontWeight: 400 }}>({PRONOUN[slot.person]})</span> {form}
+          {form}
         </p>
         <p className="ua" style={{ fontSize: 16 }}>
           <b lang="hu">{item.hu}</b> — {item.ua}
@@ -142,11 +147,11 @@ export default function FormsPage() {
         {!tr && <p className="muted" style={{ fontSize: 14, margin: "4px 0 0" }}>обʼєкта в цього дієслова немає, тому відміна лише неозначена</p>}
         {picked && (
           <>
-            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answer, tr)}</p>
+            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answer, tr)} · {persons}</p>
             {readings.map((r) => (
-              <p key={`${r.tense}.${r.def}`} style={{ margin: "0 0 6px" }}>
+              <p key={`${r.tense}.${r.def}.${r.person}`} style={{ margin: "0 0 6px" }}>
                 <span lang="hu">
-                  {form}
+                  <span className="muted">({PRONOUN[r.person]})</span> {form}
                   {objectOf(r.def) && ` ${objectOf(r.def)}`}
                   {r.tense === "imp" ? "!" : "."}
                 </span>{" "}
@@ -156,9 +161,16 @@ export default function FormsPage() {
             <p style={{ fontSize: 15, margin: 0 }}>
               <Hu text={signOf(q)} />
             </p>
-            {picked && other.length > 0 && (
+            {wrong && (
               <p style={{ color: "var(--bad)", fontSize: 15, margin: "8px 0 0" }}>
-                {answerLabel(picked, tr)} — це <b lang="hu">{other.join(", ")}</b>
+                {wrong.text}
+                {wrong.forms.map((f, n) => (
+                  <Fragment key={f.label}>
+                    {wrong.forms.length > 1 ? <br /> : " "}
+                    {f.label} <b lang="hu">{f.form}</b>
+                    {n < wrong.forms.length - 1 && ","}
+                  </Fragment>
+                ))}
               </p>
             )}
             <button type="button" className="btn ghost" onClick={() => setWhy((v) => !v)} style={{ marginTop: 12, minHeight: 0, padding: "6px 12px", fontSize: 14 }}>
@@ -182,7 +194,7 @@ export default function FormsPage() {
           Далі
         </button>
       )}
-      <RevealOptions shown={shown || !!picked} onShow={() => setShown(true)} hint="Спершу назви час або спосіб і відміну, потім відкрий варіанти.">
+      <RevealOptions shown={shown || !!picked} onShow={() => setShown(true)} hint="Спершу назви особу, час або спосіб і відміну, потім відкрий варіанти.">
         <div className="choices" style={{ gridTemplateColumns: "1fr 1fr" }}>
           {options.map((a) => {
             const key = answerKey(a);

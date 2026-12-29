@@ -118,25 +118,33 @@ export default function ConjPage() {
 
   if (offer) {
     return (
-      <ResumeOffer
-        title="Дієвідміна"
-        saved={offer}
-        onContinue={() => {
-          setOffer(null);
-          start(offer);
-        }}
-        onRestart={() => {
-          clearSeries("conj");
-          setOffer(null);
-          load();
-        }}
-      />
+      <>
+        <ConjModes at="conj" />
+        <ResumeOffer
+          title="Дієвідміна"
+          saved={offer}
+          onContinue={() => {
+            setOffer(null);
+            start(offer);
+          }}
+          onRestart={() => {
+            clearSeries("conj");
+            setOffer(null);
+            load();
+          }}
+        />
+      </>
     );
   }
   if (queue === null) return <p className="muted">Завантажую…</p>;
 
   if (!row || !task || !deal) {
-    return <SessionDone title="Дієвідміна" score={score} onAgain={load} step="conj" mistakes={mistakes} heldBack={held ? HELD_BACK_TEXT.conj : undefined} />;
+    return (
+      <>
+        <ConjModes at="conj" />
+        <SessionDone title="Дієвідміна" score={score} onAgain={load} step="conj" mistakes={mistakes} heldBack={held ? HELD_BACK_TEXT.conj : undefined} />
+      </>
+    );
   }
 
   const { item, tense, def } = task;
@@ -208,6 +216,7 @@ export default function ConjPage() {
 
   return (
     <>
+      <ConjModes at="conj" />
       <div className="row">
         <span className="muted">Дієвідміна · яка форма дієслова?</span>
         <span className="grow" />
@@ -219,7 +228,6 @@ export default function ConjPage() {
         <div style={{ width: `${(i / queue.length) * 100}%` }} />
       </div>
 
-      {i === 0 && !done && !mistakes && <ConjModes at="conj" />}
 
       <div className="card big">
         <p className="muted" style={{ margin: 0 }}>{tenseLabel(tense)} · {defLabel}</p>
