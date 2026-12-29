@@ -10,7 +10,8 @@ import type { Item } from "./types";
  * What is learnt is about a dozen signs (-na/-ne, -hat/-het, -j-, -t), not
  * thousands of verb cards, so there are no FSRS cards: a series is dealt from
  * the verbs already met in "Картки", and the kinds of form missed most often
- * (kept in meta `forms:stats`) are dealt more often.
+ * (kept in meta `forms:stats`) are dealt more often. The guide can also open
+ * it for one verb: each kind of form once, and a missed kind again at the end.
  */
 export interface FormQuestion {
   /** `<verb id>+<tense>.<def>.<person>` — enough to restore a saved series. */
@@ -101,6 +102,44 @@ export async function recordKind(kind: FormKind, right: boolean) {
   const fade = s.n >= 12 ? 0.9 : 1;
   await withRetry(() => db.meta.put({ k: STATS_KEY, v: { ...all, [kindKey(kind)]: { n: s.n * fade + 1, right: s.right * fade + (right ? 1 : 0) } } }));
 }
+
+/** One question of this kind about this verb, with a random person; null when every form of the kind has two readings. */
+export function questionOfKind(item: Item, kind: FormKind, not?: string): FormQuestion | null {
+  const qs = PERSONS.map((person) => question(item, { ...kind, person })).filter((q): q is FormQuestion => !!q);
+  return pickOne(qs.filter((q) => q.key !== not)) ?? qs[0] ?? null;
+}
+
+/** The test of one verb, opened from its tables in the guide: every tense and mood in both conjugations, once each. */
+export const verbSeries = (item: Item): FormQuestion[] =>
+  shuffle(
+    TENSES.flatMap((tense) => [false, true].map((def) => questionOfKind(item, { tense, def }))).filter((q): q is FormQuestion => !!q),
+  );
+
+const VERB_KEY = "magyar:forms:verb";
+/** Asks the page to test one verb; it picks the request up once on opening. */
+export function requestVerbTest(hu: string) {
+  try {
+    sessionStorage.setItem(VERB_KEY, hu);
+  } catch {
+    // No storage: the page opens with a mixed series.
+  }
+}
+export function takeVerbTest(): string | null {
+  try {
+    const hu = sessionStorage.getItem(VERB_KEY);
+    sessionStorage.removeItem(VERB_KEY);
+    return hu;
+  } catch {
+    return null;
+  }
+}
+export const verbTestRequested = () => {
+  try {
+    return !!sessionStorage.getItem(VERB_KEY);
+  } catch {
+    return false;
+  }
+};
 
 export const SERIES = 20;
 const MIN_VERBS = 5;

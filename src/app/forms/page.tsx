@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ConjModes } from "@/components/ConjModes";
 import { Hu } from "@/components/GuideUI";
 import { ResumeOffer } from "@/components/ResumeOffer";
@@ -7,13 +8,18 @@ import { RevealOptions } from "@/components/RevealOptions";
 import { SessionDone } from "@/components/SessionDone";
 import { conjugate, frameUa, isTransitive, PRONOUN } from "@/lib/conj";
 import { explainConj } from "@/lib/conjexplain";
-import { dealSeries, defLabel, kindKey, kindLabel, optionsFor, questionByKey, recordKind, signOf, type FormKind, type FormQuestion } from "@/lib/formquiz";
+import { dealSeries, defLabel, kindKey, kindLabel, optionsFor, questionByKey, questionOfKind, recordKind, signOf, takeVerbTest, verbSeries, verbTestRequested, type FormKind, type FormQuestion } from "@/lib/formquiz";
+import { goTo, IRREGULAR_VERBS, verbItem } from "@/lib/guide";
 import { clearSeries, isScore, restoreSeries, useRememberSeries, useResumeOffer, type SavedSeries } from "@/lib/resume";
 import { queueWrite } from "@/lib/writes";
 
 const HELD = "Тут трапляються дієслова, які ти вже бачив у «Картках». Повтори ще кілька — і вправа відкриється.";
 
-/** The form is given; name its tense or mood and its conjugation (lib/formquiz.ts). */
+/**
+ * The form is given; name its tense or mood and its conjugation
+ * (lib/formquiz.ts). A mixed series, or the test of one verb when opened from
+ * its tables in the guide.
+ */
 export default function FormsPage() {
   const [queue, setQueue] = useState<FormQuestion[] | null>(null);
   const [i, setI] = useState(0);
@@ -22,6 +28,11 @@ export default function FormsPage() {
   const [why, setWhy] = useState(false);
   const [score, setScore] = useState({ right: 0, total: 0 });
 
+  // The verb under test; asked for once, kept for «Ще раз».
+  const [verb, setVerb] = useState<string | null>(null);
+  const asked = useRef<string | null>(null);
+  const router = useRouter();
+
   const start = useCallback(async (saved: SavedSeries | null) => {
     const back = saved ? await restoreSeries(saved, async (keys) => keys.map(questionByKey), () => true) : null;
     setQueue(back ? back.rows : await dealSeries());
@@ -29,9 +40,18 @@ export default function FormsPage() {
     setScore(back && isScore(saved?.score) ? saved.score : { right: 0, total: 0 });
     setPicked(null);
   }, []);
-  const load = useCallback(() => start(null), [start]);
-  const [offer, setOffer] = useResumeOffer("forms", () => false, load);
-  useRememberSeries("forms", queue, i, picked !== null, score, false);
+  const load = useCallback(() => {
+    asked.current ??= takeVerbTest();
+    const hu = asked.current;
+    if (!hu) return start(null);
+    setVerb(hu);
+    setQueue(verbSeries(verbItem(hu)));
+    setI(0);
+    setScore({ right: 0, total: 0 });
+    setPicked(null);
+  }, [start]);
+  const [offer, setOffer] = useResumeOffer("forms", verbTestRequested, load);
+  useRememberSeries(verb ? null : "forms", queue, i, picked !== null, score, false);
 
   const q = queue?.[i];
   const cardKey = q ? `${i}:${q.key}` : "";
@@ -61,7 +81,18 @@ export default function FormsPage() {
     );
   }
   if (queue === null) return <p className="muted">Завантажую…</p>;
-  if (!q) return <SessionDone title="Впізнай форму" score={score} onAgain={load} heldBack={queue.length ? undefined : HELD} />;
+  const back = verb && (
+    <button type="button" className="btn ghost verb-back" onClick={() => goTo(IRREGULAR_VERBS.includes(verb) ? { href: "/guide/verbs", view: "irregular", item: verb } : { href: "/guide/all-verbs", item: verb }, router.push)}>
+      ← Усі форми <span lang="hu">{verb}</span>
+    </button>
+  );
+  if (!q)
+    return (
+      <>
+        {back}
+        <SessionDone title={verb ? `Тест: ${verb}` : "Впізнай форму"} score={score} onAgain={load} heldBack={queue.length ? undefined : HELD} />
+      </>
+    );
 
   const { item, slot, form } = q;
   const tr = isTransitive(item);
@@ -76,6 +107,9 @@ export default function FormsPage() {
     setPicked(k);
     setScore((s) => ({ right: s.right + (good ? 1 : 0), total: s.total + 1 }));
     queueWrite(() => recordKind(slot, good));
+    // In the test of one verb a missed kind comes back once at the end, with another person if it has one.
+    const again = verb && !good && !queue.slice(0, i).some((x) => kindKey(x.slot) === right) ? questionOfKind(item, slot, q.key) : null;
+    if (again) setQueue([...queue, again]);
   };
   const next = () => {
     setPicked(null);
@@ -84,8 +118,9 @@ export default function FormsPage() {
 
   return (
     <>
+      {back}
       <div className="row">
-        <span className="muted">Дієвідміна · що це за форма?</span>
+        <span className="muted">{verb ? "Тест · що це за форма?" : "Дієвідміна · що це за форма?"}</span>
         <span className="grow" />
         <span className="muted count">
           {i + 1} / {queue.length}
@@ -94,7 +129,7 @@ export default function FormsPage() {
       <div className="progress">
         <div style={{ width: `${(i / queue.length) * 100}%` }} />
       </div>
-      {i === 0 && !picked && <ConjModes at="forms" />}
+      {i === 0 && !picked && !verb && <ConjModes at="forms" />}
 
       <div className="card big">
         <p className="hu" lang="hu">

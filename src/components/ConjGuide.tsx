@@ -1,8 +1,10 @@
 "use client";
 import { Fragment, useState } from "react";
+import { useRouter } from "next/navigation";
 import { conjugate, hasImperative, isRare, isTransitive, PERSONS, personsOf, presPastTwin, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
 import { verbItem, type ConjCard } from "@/lib/guide";
 import type { Item } from "@/lib/types";
+import { requestVerbTest } from "@/lib/formquiz";
 import { isMood, type Mood } from "@/lib/moodhints";
 import { DataTable, Hu } from "./GuideUI";
 import { MoodHint, MoodToggle } from "./MoodHint";
@@ -160,6 +162,7 @@ const BLOCKS: Tense[] = ["pres", "past", "fut", "pot", "imp", "cond"];
 /** Every form of one verb: the key forms first, then one narrow table per tense. */
 export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
   const [hint, setHint] = useState<Mood | null>(null);
+  const router = useRouter();
   const tr = isTransitive(item);
   const imp = hasImperative(item);
   const f = (tense: Tense, def: boolean, person: Person) => conjugate(item, { tense, def, person });
@@ -255,6 +258,17 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
           )}
         </p>
       )}
+      <button
+        type="button"
+        className="btn"
+        style={{ marginTop: 10 }}
+        onClick={() => {
+          requestVerbTest(item.hu);
+          router.push("/forms");
+        }}
+      >
+        🔍 Перевір себе: форми <span lang="hu">{item.hu}</span>
+      </button>
     </div>
   );
 }
