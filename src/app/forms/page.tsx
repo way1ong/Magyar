@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ConjModes } from "@/components/ConjModes";
 import { Hu } from "@/components/GuideUI";
@@ -8,7 +8,7 @@ import { RevealOptions } from "@/components/RevealOptions";
 import { SessionDone } from "@/components/SessionDone";
 import { conjugate, frameUa, isTransitive, PRONOUN } from "@/lib/conj";
 import { explainConj } from "@/lib/conjexplain";
-import { answerKey, answerLabel, answerOf, dealSeries, defsLabel, formsOf, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
+import { answerKey, answerLabel, answerOf, dealSeries, defsLabel, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, whyWrong, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
 import { goTo, IRREGULAR_VERBS, verbItem } from "@/lib/guide";
 import { clearSeries, isScore, restoreSeries, useRememberSeries, useResumeOffer, type SavedSeries } from "@/lib/resume";
 import { queueWrite } from "@/lib/writes";
@@ -107,8 +107,7 @@ export default function FormsPage() {
   const objectOf = (def: boolean) => (def ? "azt" : tr ? "valamit" : "");
   // The person is part of what the ending tells: shown only after the answer.
   const persons = [...new Set(readings.map((r) => PRONOUN[r.person]))].join(" / ");
-  // What the wrong answer would have been, unless it is this very form (half of the right answer).
-  const other = picked && !ok ? formsOf(item, picked, slot.person).filter((f) => f !== form) : [];
+  const wrong = picked && !ok ? whyWrong(q, picked) : null;
 
   const pick = (a: FormAnswer) => {
     if (picked) return;
@@ -162,9 +161,16 @@ export default function FormsPage() {
             <p style={{ fontSize: 15, margin: 0 }}>
               <Hu text={signOf(q)} />
             </p>
-            {picked && other.length > 0 && (
+            {wrong && (
               <p style={{ color: "var(--bad)", fontSize: 15, margin: "8px 0 0" }}>
-                {answerLabel(picked, tr)} — це {picked.time !== "prespast" && <span lang="hu">({PRONOUN[slot.person]}) </span>}<b lang="hu">{other.join(", ")}</b>
+                {wrong.text}
+                {wrong.forms.map((f, n) => (
+                  <Fragment key={f.label}>
+                    {wrong.forms.length > 1 ? <br /> : " "}
+                    {f.label} <b lang="hu">{f.form}</b>
+                    {n < wrong.forms.length - 1 && ","}
+                  </Fragment>
+                ))}
               </p>
             )}
             <button type="button" className="btn ghost" onClick={() => setWhy((v) => !v)} style={{ marginTop: 12, minHeight: 0, padding: "6px 12px", fontSize: 14 }}>

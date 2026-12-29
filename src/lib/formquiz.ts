@@ -1,4 +1,4 @@
-import { conjugate, hasImperative, IRREGULAR_BASES, isRare, isTransitive, PERSONS, personsOf, slotsFor, slotKey, parseSlot, splitPrefix, tenseLabel, TENSES, type Slot, type Tense } from "./conj";
+import { conjugate, hasImperative, IRREGULAR_BASES, isRare, isTransitive, PERSONS, personsOf, PRONOUN, slotsFor, slotKey, parseSlot, splitPrefix, tenseLabel, TENSES, type Slot, type Tense } from "./conj";
 import { IRREGULAR_VERBS, verbItem } from "./guide";
 import { db, withRetry } from "./db";
 import { getGating } from "./settings";
@@ -54,17 +54,31 @@ export const timeLabel = (t: Time) => (t === "presimp" ? "теперішній �
 export const defsLabel = (d: Defs) => (d === "both" ? "обидві відміни" : d === "def" ? "означена" : "неозначена");
 export const answerLabel = (a: FormAnswer, tr: boolean) => `${timeLabel(a.time)}${tr ? ` · ${defsLabel(a.defs)}${a.defs === "both" ? "" : " відміна"}` : ""}`;
 
-/** The forms an answer stands for with this person (kértek has its own two), to show what the wrong answer would have been. */
-export function formsOf(item: Item, a: FormAnswer, person: Slot["person"]): string[] {
+/**
+ * What a wrong answer says, in terms of this verb: the form it stands for; for
+ * a double answer whose two forms differ, each of them (tudnák is definite
+ * only: the indefinite is tudnának); for one half of a double answer, that
+ * the form has another reading too.
+ */
+export function whyWrong(q: FormQuestion, a: FormAnswer): { text: string; forms: { label: string; form: string }[] } {
+  const { item, slot, form } = q;
   const defs = a.defs === "both" ? [false, true] : [a.defs === "def"];
   const slots: Omit<Slot, "def">[] =
     a.time === "prespast"
       ? [{ tense: "pres", person: "2pl" }, { tense: "past", person: "3pl" }]
-      : a.time === "presimp"
-        ? [{ tense: "pres", person }, { tense: "imp", person }]
-        : [{ tense: a.time, person }];
-  return [...new Set(slots.flatMap((s) => defs.map((def) => conjugate(item, { ...s, def }))).filter(Boolean))];
+      : [...(a.time === "presimp" ? (["pres", "imp"] as Tense[]) : [a.time])].map((tense) => ({ tense, person: slot.person }));
+  const all = slots.flatMap((s) =>
+    defs.map((def) => ({
+      label: [slots.length > 1 ? kindName[s.tense] : "", defs.length > 1 ? defsLabel(def ? "def" : "indef") : "", `(${PRONOUN[s.person]})`].filter(Boolean).join(" "),
+      form: conjugate(item, { ...s, def }),
+    })),
+  );
+  const label = answerLabel(a, isTransitive(item));
+  if (new Set(all.map((x) => x.form)).size > 1) return { text: `${label} — ні, бо ці форми різні:`, forms: all };
+  if (all[0].form === form) return { text: "Це правда, але не все: форма має ще одне значення.", forms: [] };
+  return { text: `${label} — це`, forms: [{ label: `(${PRONOUN[slots[0].person]})`, form: all[0].form }] };
 }
+const kindName: Record<Tense, string> = { pres: "теперішній", past: "минулий", fut: "майбутній", pot: "можливість", imp: "наказовий", cond: "умовний" };
 
 /** Null when the verb has no such form or hardly anyone says it (rare). */
 export function question(item: Item, slot: Slot): FormQuestion | null {
