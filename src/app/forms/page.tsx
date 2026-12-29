@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ConjModes } from "@/components/ConjModes";
 import { Hu } from "@/components/GuideUI";
@@ -8,7 +8,7 @@ import { RevealOptions } from "@/components/RevealOptions";
 import { SessionDone } from "@/components/SessionDone";
 import { conjugate, frameUa, isTransitive, PRONOUN } from "@/lib/conj";
 import { explainConj } from "@/lib/conjexplain";
-import { answerKey, answerLabel, answersOf, dealSeries, defsLabel, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, whyWrong, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
+import { answerLabel, answersOf, dealSeries, defLabel, optionsFor, kindKey, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, type FormKind, type FormQuestion } from "@/lib/formquiz";
 import { goTo, IRREGULAR_VERBS, verbItem } from "@/lib/guide";
 import { clearSeries, isScore, restoreSeries, useRememberSeries, useResumeOffer, type SavedSeries } from "@/lib/resume";
 import { queueWrite } from "@/lib/writes";
@@ -23,7 +23,7 @@ const HELD = "Тут трапляються дієслова, які ти вже
 export default function FormsPage() {
   const [queue, setQueue] = useState<FormQuestion[] | null>(null);
   const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<FormAnswer | null>(null);
+  const [picked, setPicked] = useState<FormKind | null>(null);
   const [shown, setShown] = useState(false);
   const [why, setWhy] = useState(false);
   const [score, setScore] = useState({ right: 0, total: 0 });
@@ -102,16 +102,15 @@ export default function FormsPage() {
   const { item, slot, form, readings } = q;
   const tr = isTransitive(item);
   const answers = answersOf(q);
-  const right = new Set(answers.map(answerKey));
-  const ok = picked !== null && right.has(answerKey(picked));
+  const right = new Set(answers.map(kindKey));
+  const ok = picked !== null && right.has(kindKey(picked));
   const objectOf = (def: boolean) => (def ? "azt" : tr ? "valamit" : "");
   // The person is part of what the ending tells: shown only after the answer.
   const persons = [...new Set(readings.map((r) => PRONOUN[r.person]))].join(" / ");
-  const wrong = picked && !ok ? whyWrong(q, picked) : null;
 
-  const pick = (a: FormAnswer) => {
+  const pick = (a: FormKind) => {
     if (picked) return;
-    const good = right.has(answerKey(a));
+    const good = right.has(kindKey(a));
     setPicked(a);
     setScore((s) => ({ right: s.right + (good ? 1 : 0), total: s.total + 1 }));
     queueWrite(() => recordKinds(readings, good));
@@ -161,16 +160,9 @@ export default function FormsPage() {
             <p style={{ fontSize: 15, margin: 0 }}>
               <Hu text={signOf(q)} />
             </p>
-            {wrong && (
+            {picked && !ok && (
               <p style={{ color: "var(--bad)", fontSize: 15, margin: "8px 0 0" }}>
-                {wrong.text}
-                {wrong.forms.map((f, n) => (
-                  <Fragment key={f.label}>
-                    {wrong.forms.length > 1 ? <br /> : " "}
-                    {f.label} <b lang="hu">{f.form}</b>
-                    {n < wrong.forms.length - 1 && ","}
-                  </Fragment>
-                ))}
+                {answerLabel([picked], tr)} — це ({PRONOUN[slot.person]}) <b lang="hu">{conjugate(item, { ...picked, person: slot.person })}</b>
               </p>
             )}
             <button type="button" className="btn ghost" onClick={() => setWhy((v) => !v)} style={{ marginTop: 12, minHeight: 0, padding: "6px 12px", fontSize: 14 }}>
@@ -197,12 +189,12 @@ export default function FormsPage() {
       <RevealOptions shown={shown || !!picked} onShow={() => setShown(true)} hint="Спершу назви особу, час або спосіб і відміну, потім відкрий варіанти.">
         <div className="choices" style={{ gridTemplateColumns: "1fr 1fr" }}>
           {options.map((a) => {
-            const key = answerKey(a);
-            const cls = !picked ? "btn" : right.has(key) ? "btn right" : key === answerKey(picked) ? "btn wrong" : "btn";
+            const key = kindKey(a);
+            const cls = !picked ? "btn" : right.has(key) ? "btn right" : key === kindKey(picked) ? "btn wrong" : "btn";
             return (
               <button key={key} className={`${cls} kind`} onClick={() => pick(a)} disabled={!!picked}>
-                {timeLabel(a.time)}
-                {tr && <small>{defsLabel(a.defs)}</small>}
+                {timeLabel(a.tense)}
+                {tr && <small>{defLabel(a.def)}</small>}
               </button>
             );
           })}
