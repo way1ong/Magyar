@@ -93,6 +93,11 @@ export default function SettingsPage() {
       await db.meta.where("k").startsWith("forms:").delete();
     });
     for (const page of ["review", "harmony", "builder", "conj", "forms", "sentence", "dialogue"]) clearSeries(page);
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith("magyar:series:forms:")) localStorage.removeItem(k);
+    } catch {
+      // storage blocked: nothing was saved there
+    }
     location.reload();
   };
 
