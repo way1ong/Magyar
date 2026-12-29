@@ -32,53 +32,49 @@ export interface FormKind {
 export const kindKey = (k: FormKind) => `${k.tense}.${k.def ? "def" : "indef"}`;
 
 /**
- * An answer the learner picks. Three sorts of forms have two readings, and each
- * has its own answer: the same in both conjugations (kérnénk; kérnék «én» and
- * «ők»), in the present and the imperative (várják), or in the present «ti»
- * and the past «ők» (kértek).
+ * An answer the learner picks. A form that is the same in both conjugations
+ * (kérnénk; kérnék «én» and «ők») has its own answer. A form of two tenses has
+ * two right answers instead: várják is present and imperative, kértek present
+ * «ti» and past «ők» — either is accepted, and the explanation names both.
  */
-type Time = Tense | "presimp" | "prespast";
 type Defs = "indef" | "def" | "both";
 export interface FormAnswer {
-  time: Time;
+  time: Tense;
   defs: Defs;
 }
 export const answerKey = (a: FormAnswer) => `${a.time}.${a.defs}`;
-export const answerOf = ({ readings: r }: FormQuestion): FormAnswer => ({
-  time: r.length > 1 && r[0].tense !== r[1].tense ? (r[1].tense === "past" ? "prespast" : "presimp") : r[0].tense,
-  defs: r.length > 1 && r[0].def !== r[1].def ? "both" : r[0].def ? "def" : "indef",
-});
+
+/** Every right answer: one, or one per tense when the form belongs to two. */
+export function answersOf({ readings }: FormQuestion): FormAnswer[] {
+  return [...new Set(readings.map((r) => r.tense))].map((time) => {
+    const defs = new Set(readings.filter((r) => r.tense === time).map((r) => r.def));
+    return { time, defs: defs.size > 1 ? "both" : defs.has(true) ? "def" : "indef" };
+  });
+}
 
 /** "можливість" without "-hat/-het": the suffix in the label would give the answer away. */
-export const timeLabel = (t: Time) => (t === "presimp" ? "теперішній або наказовий" : t === "prespast" ? "теперішній або минулий" : t === "pot" ? "можливість" : tenseLabel(t));
+export const timeLabel = (t: Tense) => (t === "pot" ? "можливість" : tenseLabel(t));
 export const defsLabel = (d: Defs) => (d === "both" ? "обидві відміни" : d === "def" ? "означена" : "неозначена");
-export const answerLabel = (a: FormAnswer, tr: boolean) => `${timeLabel(a.time)}${tr ? ` · ${defsLabel(a.defs)}${a.defs === "both" ? "" : " відміна"}` : ""}`;
+/** Label of an answer, or of the two right answers of a form that belongs to two tenses. */
+export const answerLabel = (as: FormAnswer[], tr: boolean) =>
+  `${as.map((a) => timeLabel(a.time)).join(" або ")}${tr ? ` · ${defsLabel(as[0].defs)}${as[0].defs === "both" ? "" : " відміна"}` : ""}`;
 
 /**
  * What a wrong answer says, in terms of this verb: the form it stands for; for
- * a double answer whose two forms differ, each of them (tudnák is definite
- * only: the indefinite is tudnának); for one half of a double answer, that
- * the form has another reading too.
+ * "both conjugations" whose two forms differ, each of them (tudnák is definite
+ * only: the indefinite is tudnának); for one half of "both", that the form
+ * has another reading too.
  */
 export function whyWrong(q: FormQuestion, a: FormAnswer): { text: string; forms: { label: string; form: string }[] } {
   const { item, slot, form } = q;
-  const defs = a.defs === "both" ? [false, true] : [a.defs === "def"];
-  const slots: Omit<Slot, "def">[] =
-    a.time === "prespast"
-      ? [{ tense: "pres", person: "2pl" }, { tense: "past", person: "3pl" }]
-      : [...(a.time === "presimp" ? (["pres", "imp"] as Tense[]) : [a.time])].map((tense) => ({ tense, person: slot.person }));
-  const all = slots.flatMap((s) =>
-    defs.map((def) => ({
-      label: [slots.length > 1 ? kindName[s.tense] : "", defs.length > 1 ? defsLabel(def ? "def" : "indef") : "", `(${PRONOUN[s.person]})`].filter(Boolean).join(" "),
-      form: conjugate(item, { ...s, def }),
-    })),
-  );
-  const label = answerLabel(a, isTransitive(item));
-  if (new Set(all.map((x) => x.form)).size > 1) return { text: `${label} — ні, бо ці форми різні:`, forms: all };
-  if (all[0].form === form) return { text: "Це правда, але не все: форма має ще одне значення.", forms: [] };
-  return { text: `${label} — це`, forms: [{ label: `(${PRONOUN[slots[0].person]})`, form: all[0].form }] };
+  const person = `(${PRONOUN[slot.person]})`;
+  const all = (a.defs === "both" ? [false, true] : [a.defs === "def"]).map((def) => ({ def, form: conjugate(item, { tense: a.time, def, person: slot.person }) }));
+  const label = answerLabel([a], isTransitive(item));
+  if (all.length > 1 && all[0].form !== all[1].form)
+    return { text: `${label} — ні, бо ці форми різні:`, forms: all.map((x) => ({ label: `${defsLabel(x.def ? "def" : "indef")} ${person}`, form: x.form })) };
+  if (all[0].form === form) return { text: "Це правда, але не все: форма однакова в обох відмінах.", forms: [] };
+  return { text: `${label} — це`, forms: [{ label: person, form: all[0].form }] };
 }
-const kindName: Record<Tense, string> = { pres: "теперішній", past: "минулий", fut: "майбутній", pot: "можливість", imp: "наказовий", cond: "умовний" };
 
 /** Null when the verb has no such form or hardly anyone says it (rare). */
 export function question(item: Item, slot: Slot): FormQuestion | null {
@@ -109,27 +105,22 @@ export function shuffle<T>(xs: T[]): T[] {
 /**
  * Six answers for a transitive verb: three tenses in rows, each with the same
  * two conjugation answers, so the set itself does not hint at the right one.
- * An intransitive verb differs by tense only: four answers.
+ * An intransitive verb differs by tense only: every tense and mood, in the
+ * usual order.
  */
 export function optionsFor(q: FormQuestion): FormAnswer[] {
-  const right = answerOf(q);
-  const tr = isTransitive(q.item);
-  const imp = hasImperative(q.item);
-  // A verb used only of things has no «ti», so no kértek; only definite forms are shared with the imperative.
-  const twins: Time[] = [...(personsOf(q.item).length === 6 ? (["prespast"] as const) : []), ...(tr && imp ? (["presimp"] as const) : [])];
-  // When a double answer is right, its two halves are not offered: each would be half right.
-  const halves: Time[] = right.time === "presimp" ? ["pres", "imp"] : right.time === "prespast" ? ["pres", "past"] : [];
-  const pool = [...TENSES.filter((t) => t !== "imp" || imp), ...twins].filter((t) => t !== right.time && !halves.includes(t));
-  if (!tr) return shuffle([right.time, ...shuffle(pool).slice(0, 3)]).map((time) => ({ time, defs: "indef" }));
-  const times = shuffle([right.time, ...shuffle(pool).slice(0, 2)]);
+  const tenses = TENSES.filter((t) => t !== "imp" || hasImperative(q.item));
+  if (!isTransitive(q.item)) return tenses.map((time) => ({ time, defs: "indef" }));
+  const right = pickOne(answersOf(q));
+  const times = shuffle([right.time, ...shuffle(tenses.filter((t) => t !== right.time)).slice(0, 2)]);
   const defs = shuffle<Defs>([right.defs, pickOne((["indef", "def", "both"] as Defs[]).filter((d) => d !== right.defs))]);
   return times.flatMap((time) => defs.map((d) => ({ time, defs: d })));
 }
 
 /** The visible sign of the tense or mood in this form. */
 export function signOf({ item, slot, readings }: FormQuestion): string {
-  if (readings[1]?.tense === "past" && readings[0].tense === "pres") return "Форма-двійник: «ti» в теперішньому часі й «ők» у минулому; що мають на увазі, видно з речення.";
-  if (readings.length > 1 && readings[0].tense !== readings[1].tense) return "З обʼєктом ця форма однакова в теперішньому часі й у наказі; що мають на увазі, видно з речення.";
+  if (readings[1]?.tense === "past" && readings[0].tense === "pres") return "Форма-двійник: «ti» в теперішньому часі й «ők» у минулому; обидві відповіді правильні, а що мають на увазі, видно з речення.";
+  if (readings.length > 1 && readings[0].tense !== readings[1].tense) return "З обʼєктом ця форма однакова в теперішньому часі й у наказі; обидві відповіді правильні, а що мають на увазі, видно з речення.";
   if (IRREGULAR_BASES.includes(splitPrefix(item.hu)[1]) && slot.tense !== "pot" && slot.tense !== "cond" && !(slot.tense === "fut" && item.hu !== "lenni"))
     return "Дієслово неправильне: цю форму треба запамʼятати.";
   switch (slot.tense) {

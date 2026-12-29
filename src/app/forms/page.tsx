@@ -8,7 +8,7 @@ import { RevealOptions } from "@/components/RevealOptions";
 import { SessionDone } from "@/components/SessionDone";
 import { conjugate, frameUa, isTransitive, PRONOUN } from "@/lib/conj";
 import { explainConj } from "@/lib/conjexplain";
-import { answerKey, answerLabel, answerOf, dealSeries, defsLabel, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, whyWrong, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
+import { answerKey, answerLabel, answersOf, dealSeries, defsLabel, optionsFor, questionByKey, recordKinds, signOf, takeVerbTest, timeLabel, verbSeries, whyWrong, type FormAnswer, type FormQuestion } from "@/lib/formquiz";
 import { goTo, IRREGULAR_VERBS, verbItem } from "@/lib/guide";
 import { clearSeries, isScore, restoreSeries, useRememberSeries, useResumeOffer, type SavedSeries } from "@/lib/resume";
 import { queueWrite } from "@/lib/writes";
@@ -101,9 +101,9 @@ export default function FormsPage() {
 
   const { item, slot, form, readings } = q;
   const tr = isTransitive(item);
-  const answer = answerOf(q);
-  const right = answerKey(answer);
-  const ok = picked !== null && answerKey(picked) === right;
+  const answers = answersOf(q);
+  const right = new Set(answers.map(answerKey));
+  const ok = picked !== null && right.has(answerKey(picked));
   const objectOf = (def: boolean) => (def ? "azt" : tr ? "valamit" : "");
   // The person is part of what the ending tells: shown only after the answer.
   const persons = [...new Set(readings.map((r) => PRONOUN[r.person]))].join(" / ");
@@ -111,7 +111,7 @@ export default function FormsPage() {
 
   const pick = (a: FormAnswer) => {
     if (picked) return;
-    const good = answerKey(a) === right;
+    const good = right.has(answerKey(a));
     setPicked(a);
     setScore((s) => ({ right: s.right + (good ? 1 : 0), total: s.total + 1 }));
     queueWrite(() => recordKinds(readings, good));
@@ -147,7 +147,7 @@ export default function FormsPage() {
         {!tr && <p className="muted" style={{ fontSize: 14, margin: "4px 0 0" }}>обʼєкта в цього дієслова немає, тому відміна лише неозначена</p>}
         {picked && (
           <>
-            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answer, tr)} · {persons}</p>
+            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answers, tr)} · {persons}</p>
             {readings.map((r) => (
               <p key={`${r.tense}.${r.def}.${r.person}`} style={{ margin: "0 0 6px" }}>
                 <span lang="hu">
@@ -198,7 +198,7 @@ export default function FormsPage() {
         <div className="choices" style={{ gridTemplateColumns: "1fr 1fr" }}>
           {options.map((a) => {
             const key = answerKey(a);
-            const cls = !picked ? "btn" : key === right ? "btn right" : key === answerKey(picked) ? "btn wrong" : "btn";
+            const cls = !picked ? "btn" : right.has(key) ? "btn right" : key === answerKey(picked) ? "btn wrong" : "btn";
             return (
               <button key={key} className={`${cls} kind`} onClick={() => pick(a)} disabled={!!picked}>
                 {timeLabel(a.time)}
