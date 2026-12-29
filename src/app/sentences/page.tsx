@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BackHome } from "@/components/BackHome";
 import { SessionDone } from "@/components/SessionDone";
 import { CtxLine } from "@/components/CtxLine";
 import { ResumeOffer } from "@/components/ResumeOffer";
@@ -96,6 +97,7 @@ export default function SentencesPage() {
   if (offer) {
     return (
       <ResumeOffer
+        back={{ href: "/", label: "На головну" }}
         title="Речення"
         saved={offer}
         onContinue={() => {
@@ -183,6 +185,7 @@ export default function SentencesPage() {
 
   return (
     <>
+      <BackHome />
       <div className="row">
         <span className="muted">Речення · склади речення зі слів</span>
         <span className="grow" />

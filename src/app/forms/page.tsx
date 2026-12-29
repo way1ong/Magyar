@@ -63,33 +63,38 @@ export default function FormsPage() {
     setWhy(false);
   }, [cardKey]);
 
-  if (offer) {
-    return (
-      <ResumeOffer
-        title={verb ? `Тест: ${verb}` : "Впізнай форму"}
-        saved={offer}
-        onContinue={() => {
-          setOffer(null);
-          start(offer);
-        }}
-        onRestart={() => {
-          if (page) clearSeries(page);
-          setOffer(null);
-          load();
-        }}
-      />
-    );
-  }
-  if (queue === null) return <p className="muted">Завантажую…</p>;
-  const back = verb && (
+  const top = verb ? (
     <button type="button" className="btn ghost verb-back" onClick={() => goTo(IRREGULAR_VERBS.includes(verb) ? { href: "/guide/verbs", view: "irregular", item: verb } : { href: "/guide/all-verbs", item: verb }, router.push)}>
       ← Усі форми <span lang="hu">{verb}</span>
     </button>
+  ) : (
+    <ConjModes at="forms" />
   );
+  if (offer) {
+    return (
+      <>
+        {top}
+        <ResumeOffer
+          title={verb ? `Тест: ${verb}` : "Впізнай форму"}
+          saved={offer}
+          onContinue={() => {
+            setOffer(null);
+            start(offer);
+          }}
+          onRestart={() => {
+            if (page) clearSeries(page);
+            setOffer(null);
+            load();
+          }}
+        />
+      </>
+    );
+  }
+  if (queue === null) return <p className="muted">Завантажую…</p>;
   if (!q)
     return (
       <>
-        {back}
+        {top}
         <SessionDone title={verb ? `Тест: ${verb}` : "Впізнай форму"} score={score} onAgain={load} heldBack={queue.length ? undefined : HELD} />
       </>
     );
@@ -121,7 +126,7 @@ export default function FormsPage() {
 
   return (
     <>
-      {back}
+      {top}
       <div className="row">
         <span className="muted">{verb ? "Тест · що це за форма?" : "Дієвідміна · що це за форма?"}</span>
         <span className="grow" />
@@ -132,7 +137,6 @@ export default function FormsPage() {
       <div className="progress">
         <div style={{ width: `${(i / queue.length) * 100}%` }} />
       </div>
-      {i === 0 && !picked && !verb && <ConjModes at="forms" />}
 
       <div className="card big" style={{ minHeight: 190 }}>
         <p className="hu" lang="hu">
