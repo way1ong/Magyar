@@ -9,6 +9,7 @@ import { HELD_BACK_TEXT, heldBack } from "@/lib/readiness";
 import { mistakeCards, mistakeModeRequested, takeMistakeMode } from "@/lib/mistakes";
 import { conjTaskById, randomPerson, type ConjTask } from "@/lib/conjcards";
 import { pickCloze, type Cloze } from "@/lib/conjcloze";
+import { ConjModes } from "@/components/ConjModes";
 import { RareMark } from "@/components/RareMark";
 import { conjugate, frameUa, isRare, isTransitive, paradigmOf, PRONOUN, slotsFor, tenseLabel } from "@/lib/conj";
 import { compare, type Verdict } from "@/lib/dictation";
@@ -217,6 +218,8 @@ export default function ConjPage() {
       <div className="progress">
         <div style={{ width: `${(i / queue.length) * 100}%` }} />
       </div>
+
+      {i === 0 && !done && !mistakes && <ConjModes at="conj" />}
 
       <div className="card big">
         <p className="muted" style={{ margin: 0 }}>{tenseLabel(tense)} · {defLabel}</p>

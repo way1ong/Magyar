@@ -90,8 +90,9 @@ export default function SettingsPage() {
       await db.reviews.clear();
       await db.meta.where("k").startsWith("boss:").delete();
       await db.meta.where("k").startsWith("day:").delete();
+      await db.meta.where("k").startsWith("forms:").delete();
     });
-    for (const page of ["review", "harmony", "builder", "conj", "sentence", "dialogue"]) clearSeries(page);
+    for (const page of ["review", "harmony", "builder", "conj", "forms", "sentence", "dialogue"]) clearSeries(page);
     location.reload();
   };
 
