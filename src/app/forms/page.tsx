@@ -100,6 +100,8 @@ export default function FormsPage() {
   const right = answerKey(answer);
   const ok = picked !== null && answerKey(picked) === right;
   const objectOf = (def: boolean) => (def ? "azt" : tr ? "valamit" : "");
+  // The person is part of what the ending tells: shown only after the answer.
+  const persons = [...new Set(readings.map((r) => PRONOUN[r.person]))].join(" / ");
   // What the wrong answer would have been, unless it is this very form (half of the right answer).
   const other = picked && !ok ? formsOf(item, picked, slot.person).filter((f) => f !== form) : [];
 
@@ -134,7 +136,7 @@ export default function FormsPage() {
 
       <div className="card big" style={{ minHeight: 190 }}>
         <p className="hu" lang="hu">
-          <span className="muted" style={{ fontSize: 20, fontWeight: 400 }}>({PRONOUN[slot.person]})</span> {form}
+          {form}
         </p>
         <p className="ua" style={{ fontSize: 16 }}>
           <b lang="hu">{item.hu}</b> — {item.ua}
@@ -142,11 +144,11 @@ export default function FormsPage() {
         {!tr && <p className="muted" style={{ fontSize: 14, margin: "4px 0 0" }}>обʼєкта в цього дієслова немає, тому відміна лише неозначена</p>}
         {picked && (
           <>
-            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answer, tr)}</p>
+            <p style={{ color: "var(--ok)", fontSize: 18, fontWeight: 600, margin: "16px 0 4px" }}>{answerLabel(answer, tr)} · {persons}</p>
             {readings.map((r) => (
-              <p key={`${r.tense}.${r.def}`} style={{ margin: "0 0 6px" }}>
+              <p key={`${r.tense}.${r.def}.${r.person}`} style={{ margin: "0 0 6px" }}>
                 <span lang="hu">
-                  {form}
+                  <span className="muted">({PRONOUN[r.person]})</span> {form}
                   {objectOf(r.def) && ` ${objectOf(r.def)}`}
                   {r.tense === "imp" ? "!" : "."}
                 </span>{" "}
@@ -158,7 +160,7 @@ export default function FormsPage() {
             </p>
             {picked && other.length > 0 && (
               <p style={{ color: "var(--bad)", fontSize: 15, margin: "8px 0 0" }}>
-                {answerLabel(picked, tr)} — це <b lang="hu">{other.join(", ")}</b>
+                {answerLabel(picked, tr)} — це {picked.time !== "prespast" && <span lang="hu">({PRONOUN[slot.person]}) </span>}<b lang="hu">{other.join(", ")}</b>
               </p>
             )}
             <button type="button" className="btn ghost" onClick={() => setWhy((v) => !v)} style={{ marginTop: 12, minHeight: 0, padding: "6px 12px", fontSize: 14 }}>
@@ -182,7 +184,7 @@ export default function FormsPage() {
           Далі
         </button>
       )}
-      <RevealOptions shown={shown || !!picked} onShow={() => setShown(true)} hint="Спершу назви час або спосіб і відміну, потім відкрий варіанти.">
+      <RevealOptions shown={shown || !!picked} onShow={() => setShown(true)} hint="Спершу назви особу, час або спосіб і відміну, потім відкрий варіанти.">
         <div className="choices" style={{ gridTemplateColumns: "1fr 1fr" }}>
           {options.map((a) => {
             const key = answerKey(a);
