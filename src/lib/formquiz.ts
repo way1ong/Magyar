@@ -32,49 +32,18 @@ export interface FormKind {
 export const kindKey = (k: FormKind) => `${k.tense}.${k.def ? "def" : "indef"}`;
 
 /**
- * An answer the learner picks. A form that is the same in both conjugations
- * (kérnénk; kérnék «én» and «ők») has its own answer. A form of two tenses has
- * two right answers instead: várják is present and imperative, kértek present
- * «ti» and past «ők» — either is accepted, and the explanation names both.
+ * An answer is a kind of form. A form with two readings has two right answers
+ * and either is accepted: kérnénk is indefinite and definite, várják present
+ * and imperative, kértek present «ti» and past «ők». The explanation names both.
  */
-type Defs = "indef" | "def" | "both";
-export interface FormAnswer {
-  time: Tense;
-  defs: Defs;
-}
-export const answerKey = (a: FormAnswer) => `${a.time}.${a.defs}`;
-
-/** Every right answer: one, or one per tense when the form belongs to two. */
-export function answersOf({ readings }: FormQuestion): FormAnswer[] {
-  return [...new Set(readings.map((r) => r.tense))].map((time) => {
-    const defs = new Set(readings.filter((r) => r.tense === time).map((r) => r.def));
-    return { time, defs: defs.size > 1 ? "both" : defs.has(true) ? "def" : "indef" };
-  });
-}
+export const answersOf = ({ readings }: FormQuestion): FormKind[] => [...new Map(readings.map((r) => [kindKey(r), { tense: r.tense, def: r.def }])).values()];
 
 /** "можливість" without "-hat/-het": the suffix in the label would give the answer away. */
 export const timeLabel = (t: Tense) => (t === "pot" ? "можливість" : tenseLabel(t));
-export const defsLabel = (d: Defs) => (d === "both" ? "обидві відміни" : d === "def" ? "означена" : "неозначена");
-/** Label of an answer, or of the two right answers of a form that belongs to two tenses. */
-export const answerLabel = (as: FormAnswer[], tr: boolean) =>
-  `${as.map((a) => timeLabel(a.time)).join(" або ")}${tr ? ` · ${defsLabel(as[0].defs)}${as[0].defs === "both" ? "" : " відміна"}` : ""}`;
-
-/**
- * What a wrong answer says, in terms of this verb: the form it stands for; for
- * "both conjugations" whose two forms differ, each of them (tudnák is definite
- * only: the indefinite is tudnának); for one half of "both", that the form
- * has another reading too.
- */
-export function whyWrong(q: FormQuestion, a: FormAnswer): { text: string; forms: { label: string; form: string }[] } {
-  const { item, slot, form } = q;
-  const person = `(${PRONOUN[slot.person]})`;
-  const all = (a.defs === "both" ? [false, true] : [a.defs === "def"]).map((def) => ({ def, form: conjugate(item, { tense: a.time, def, person: slot.person }) }));
-  const label = answerLabel([a], isTransitive(item));
-  if (all.length > 1 && all[0].form !== all[1].form)
-    return { text: `${label} — ні, бо ці форми різні:`, forms: all.map((x) => ({ label: `${defsLabel(x.def ? "def" : "indef")} ${person}`, form: x.form })) };
-  if (all[0].form === form) return { text: "Це правда, але не все: форма однакова в обох відмінах.", forms: [] };
-  return { text: `${label} — це`, forms: [{ label: person, form: all[0].form }] };
-}
+export const defLabel = (def: boolean) => (def ? "означена" : "неозначена");
+/** Label of an answer, or of both right answers of a form with two readings. */
+export const answerLabel = (as: FormKind[], tr: boolean) =>
+  `${[...new Set(as.map((a) => timeLabel(a.tense)))].join(" або ")}${tr ? ` · ${[...new Set(as.map((a) => defLabel(a.def)))].join(" або ")} відміна` : ""}`;
 
 /** Null when the verb has no such form or hardly anyone says it (rare). */
 export function question(item: Item, slot: Slot): FormQuestion | null {
@@ -103,22 +72,27 @@ export function shuffle<T>(xs: T[]): T[] {
 }
 
 /**
- * Six answers for a transitive verb: three tenses in rows, each with the same
- * two conjugation answers, so the set itself does not hint at the right one.
- * An intransitive verb differs by tense only: every tense and mood, in the
- * usual order.
+ * Six answers for a transitive verb: three tenses in rows, indefinite and
+ * definite side by side. An intransitive verb differs by tense only: every
+ * tense and mood. Always in the usual order.
  */
-export function optionsFor(q: FormQuestion): FormAnswer[] {
+export function optionsFor(q: FormQuestion): FormKind[] {
   const tenses = TENSES.filter((t) => t !== "imp" || hasImperative(q.item));
-  if (!isTransitive(q.item)) return tenses.map((time) => ({ time, defs: "indef" }));
-  const right = pickOne(answersOf(q));
-  const times = shuffle([right.time, ...shuffle(tenses.filter((t) => t !== right.time)).slice(0, 2)]);
-  const defs = shuffle<Defs>([right.defs, pickOne((["indef", "def", "both"] as Defs[]).filter((d) => d !== right.defs))]);
-  return times.flatMap((time) => defs.map((d) => ({ time, defs: d })));
+  if (!isTransitive(q.item)) return tenses.map((tense) => ({ tense, def: false }));
+  const right = pickOne(answersOf(q)).tense;
+  const shown = [right, ...shuffle(tenses.filter((t) => t !== right)).slice(0, 2)];
+  return tenses.filter((t) => shown.includes(t)).flatMap((tense) => [false, true].map((def) => ({ tense, def })));
 }
 
-/** The visible sign of the tense or mood in this form. */
-export function signOf({ item, slot, readings }: FormQuestion): string {
+/** The visible sign of the tense or mood in this form, and what it shares when it has two readings. */
+export function signOf(q: FormQuestion): string {
+  const [a, b] = q.readings;
+  if (!b || a.tense !== b.tense) return tenseSign(q);
+  const shared = a.person === b.person ? "Форма однакова в обох відмінах" : `Це «${PRONOUN[a.person]}» у неозначеній відміні й «${PRONOUN[b.person]}» в означеній`;
+  return `${tenseSign(q)} ${shared}, тож обидві відповіді правильні.`;
+}
+
+function tenseSign({ item, slot, readings }: FormQuestion): string {
   if (readings[1]?.tense === "past" && readings[0].tense === "pres") return "Форма-двійник: «ti» в теперішньому часі й «ők» у минулому; обидві відповіді правильні, а що мають на увазі, видно з речення.";
   if (readings.length > 1 && readings[0].tense !== readings[1].tense) return "З обʼєктом ця форма однакова в теперішньому часі й у наказі; обидві відповіді правильні, а що мають на увазі, видно з речення.";
   if (IRREGULAR_BASES.includes(splitPrefix(item.hu)[1]) && slot.tense !== "pot" && slot.tense !== "cond" && !(slot.tense === "fut" && item.hu !== "lenni"))
