@@ -11,6 +11,7 @@ const ROUTES: Record<string, string> = {
   "/harmony": "harmony",
   "/builder": "builder",
   "/conj": "conj",
+  "/forms": "forms",
   "/sentences": "sentences",
   "/dialogues": "dialogues",
   "/dictionary": "dictionary",

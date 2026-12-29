@@ -9,6 +9,7 @@ import ReviewPage from "@/app/review/page";
 import HarmonyPage from "@/app/harmony/page";
 import BuilderPage from "@/app/builder/page";
 import ConjPage from "@/app/conj/page";
+import FormsPage from "@/app/forms/page";
 import SentencesPage from "@/app/sentences/page";
 import DialoguesPage from "@/app/dialogues/page";
 import DictionaryPage from "@/app/dictionary/page";
@@ -44,6 +45,7 @@ const PAGES: Record<string, ComponentType> = {
   "/harmony": HarmonyPage,
   "/builder": BuilderPage,
   "/conj": ConjPage,
+  "/forms": FormsPage,
   "/sentences": SentencesPage,
   "/dialogues": DialoguesPage,
   "/dictionary": DictionaryPage,

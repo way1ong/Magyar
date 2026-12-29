@@ -186,6 +186,9 @@ export default function Home() {
       <Link href="/conj" className="btn" style={{ marginBottom: 10 }}>
         🔤 Дієвідміна <span className="badge">{stats?.conj ?? "…"}</span>
       </Link>
+      <Link href="/forms" className="btn" style={{ marginBottom: 10 }}>
+        🔍 Впізнай форму <span className="muted" style={{ fontSize: 14 }}>час, спосіб і відміна</span>
+      </Link>
       <Link href="/sentences" className="btn" style={{ marginBottom: 10 }}>
         📝 Речення <span className="badge">{stats?.sentence ?? "…"}</span>
       </Link>
