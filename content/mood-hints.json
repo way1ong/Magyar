@@ -1,0 +1,377 @@
+{
+ "moods": {
+  "pot": {
+   "when": "Коли щось можна, дозволено або може статися.",
+   "uses": [
+    {
+     "use": "Просиш дозволу",
+     "hu": "Bejöhetek?",
+     "ua": "Можна зайти?"
+    },
+    {
+     "use": "Кажеш, що можна",
+     "hu": "Itt parkolhatsz.",
+     "ua": "Тут можеш припаркуватися."
+    },
+    {
+     "use": "Може статися",
+     "hu": "Holnap eshet az eső.",
+     "ua": "Завтра може бути дощ."
+    }
+   ],
+   "note": "Про вміння кажуть інакше — tud + інфінітив: Tudok úszni. — Я вмію плавати."
+  },
+  "imp": {
+   "when": "Коли просиш, наказуєш, пропонуєш щось зробити або кажеш «хай», «щоб».",
+   "uses": [
+    {
+     "use": "Прохання чи наказ на «ти»",
+     "hu": "Gyere ide!",
+     "ua": "Ходи сюди!"
+    },
+    {
+     "use": "До «Ви» — форма «ő»",
+     "hu": "Üljön le, kérem!",
+     "ua": "Сідайте, будь ласка!"
+    },
+    {
+     "use": "Пропозиція разом — форма «mi»",
+     "hu": "Menjünk!",
+     "ua": "Ходімо!"
+    },
+    {
+     "use": "Заборона — з ne",
+     "hu": "Ne félj!",
+     "ua": "Не бійся!"
+    },
+    {
+     "use": "Чи треба мені…? — форма «én»",
+     "hu": "Segítsek?",
+     "ua": "Тобі допомогти?"
+    },
+    {
+     "use": "«Щоб» після прохання чи бажання",
+     "hu": "Azt akarom, hogy maradj.",
+     "ua": "Я хочу, щоб ти залишився."
+    }
+   ]
+  },
+  "cond": {
+   "when": "Українське «б» або «би»: уявна ситуація чи ввічливе прохання.",
+   "uses": [
+    {
+     "use": "Якби…, то… — «б» в обох частинах",
+     "hu": "Ha lenne időm, elmennék.",
+     "ua": "Якби я мав час, то пішов би."
+    },
+    {
+     "use": "Ввічливе бажання",
+     "hu": "Szeretnék egy kávét.",
+     "ua": "Я хотів би каву."
+    },
+    {
+     "use": "Ввічливе прохання",
+     "hu": "Tudna segíteni?",
+     "ua": "Ви могли б допомогти?"
+    }
+   ],
+   "note": "Якщо умова реальна, «б» не треба: Ha lesz időm, elmegyek. — Якщо матиму час, піду."
+  }
+ },
+ "verbs": {
+  "lenni": {
+   "pot": {
+    "hu": "Ez igaz lehet.",
+    "ua": "Це може бути правдою."
+   },
+   "imp": {
+    "hu": "Legyen szép napod!",
+    "ua": "Гарного тобі дня!"
+   },
+   "cond": {
+    "hu": "Jó lenne egy kávé.",
+    "ua": "Добре було б випити кави."
+   }
+  },
+  "menni": {
+   "pot": {
+    "hu": "Mehetünk?",
+    "ua": "Можемо йти?"
+   },
+   "imp": {
+    "hu": "Menj egyenesen!",
+    "ua": "Іди прямо!"
+   },
+   "cond": {
+    "hu": "Szívesen mennék veled.",
+    "ua": "Я б залюбки пішов з тобою."
+   }
+  },
+  "jönni": {
+   "pot": {
+    "hu": "Jöhetek holnap?",
+    "ua": "Можна мені прийти завтра?"
+   },
+   "imp": {
+    "hu": "Gyere ide!",
+    "ua": "Ходи сюди!"
+   },
+   "cond": {
+    "hu": "Ha lenne időm, jönnék.",
+    "ua": "Якби я мав час, то прийшов би."
+   }
+  },
+  "enni": {
+   "pot": {
+    "hu": "Ehetek még egy almát?",
+    "ua": "Можна мені зʼїсти ще одне яблуко?"
+   },
+   "imp": {
+    "hu": "Egyél még egy kicsit!",
+    "ua": "Зʼїж ще трохи!"
+   },
+   "cond": {
+    "hu": "Ennék valami édeset.",
+    "ua": "Я б зʼїв щось солодке."
+   }
+  },
+  "inni": {
+   "pot": {
+    "hu": "Itt ihatsz egy kávét.",
+    "ua": "Тут можеш випити кави."
+   },
+   "imp": {
+    "hu": "Igyál sok vizet!",
+    "ua": "Пий багато води!"
+   },
+   "cond": {
+    "hu": "Innék egy pohár vizet.",
+    "ua": "Я б випив склянку води."
+   }
+  },
+  "venni": {
+   "pot": {
+    "hu": "Itt vehetsz jegyet.",
+    "ua": "Тут можеш купити квиток."
+   },
+   "imp": {
+    "hu": "Vegyél kenyeret!",
+    "ua": "Купи хліба!"
+   },
+   "cond": {
+    "hu": "Vennék egy új telefont, de drága.",
+    "ua": "Я б купив новий телефон, але він дорогий."
+   }
+  },
+  "vinni": {
+   "pot": {
+    "hu": "Ezt viheted.",
+    "ua": "Це можеш забрати."
+   },
+   "imp": {
+    "hu": "Vigyél esernyőt!",
+    "ua": "Візьми парасольку!"
+   },
+   "cond": {
+    "hu": "Mit vinnél magaddal?",
+    "ua": "Що б ти взяв із собою?"
+   }
+  },
+  "tenni": {
+   "pot": {
+    "hu": "Ide teheted a táskád.",
+    "ua": "Сюди можеш поставити сумку."
+   },
+   "imp": {
+    "hu": "Tedd az asztalra!",
+    "ua": "Поклади на стіл!"
+   },
+   "cond": {
+    "hu": "Mit tennél a helyemben?",
+    "ua": "Що б ти зробив на моєму місці?"
+   }
+  },
+  "hinni": {
+   "pot": {
+    "hu": "Nem hihetsz mindenkinek.",
+    "ua": "Не можна вірити всім."
+   },
+   "imp": {
+    "hu": "Higgyél nekem!",
+    "ua": "Повір мені!"
+   },
+   "cond": {
+    "hu": "Ki hinné?",
+    "ua": "Хто б повірив?"
+   }
+  },
+  "várni": {
+   "pot": {
+    "hu": "Itt várhatsz.",
+    "ua": "Тут можеш почекати."
+   },
+   "imp": {
+    "hu": "Várj egy kicsit!",
+    "ua": "Зачекай трохи!"
+   },
+   "cond": {
+    "hu": "Várnék még egy napot.",
+    "ua": "Я б почекав ще один день."
+   }
+  },
+  "látni": {
+   "pot": {
+    "hu": "Innen láthatod a Dunát.",
+    "ua": "Звідси можеш побачити Дунай."
+   },
+   "imp": {
+    "hu": "Hadd lássam!",
+    "ua": "Дай подивлюся!"
+   },
+   "cond": {
+    "hu": "Szemüveggel jobban látnék.",
+    "ua": "В окулярах я б бачив краще."
+   }
+  },
+  "kérni": {
+   "pot": {
+    "hu": "Kérhetek egy kávét?",
+    "ua": "Можна мені каву?"
+   },
+   "imp": {
+    "hu": "Kérj segítséget!",
+    "ua": "Попроси допомоги!"
+   },
+   "cond": {
+    "hu": "Kérnék egy kávét.",
+    "ua": "Мені б каву, будь ласка."
+   }
+  },
+  "ülni": {
+   "pot": {
+    "hu": "Ide ülhetek?",
+    "ua": "Можна мені сюди сісти?"
+   },
+   "imp": {
+    "hu": "Ülj az ablakhoz!",
+    "ua": "Сядь біля вікна!"
+   },
+   "cond": {
+    "hu": "Szívesebben ülnék az ablaknál.",
+    "ua": "Я б радше сидів біля вікна."
+   }
+  },
+  "olvasni": {
+   "pot": {
+    "hu": "Itt nyugodtan olvashatsz.",
+    "ua": "Тут можеш спокійно почитати."
+   },
+   "imp": {
+    "hu": "Olvass többet magyarul!",
+    "ua": "Читай більше угорською!"
+   },
+   "cond": {
+    "hu": "Többet olvasnék, ha lenne időm.",
+    "ua": "Я б більше читав, якби мав час."
+   }
+  },
+  "mondani": {
+   "pot": {
+    "hu": "Mondhatok valamit?",
+    "ua": "Можна мені щось сказати?"
+   },
+   "imp": {
+    "hu": "Mondd lassabban, kérlek!",
+    "ua": "Скажи повільніше, будь ласка!"
+   },
+   "cond": {
+    "hu": "Mit mondanál neki?",
+    "ua": "Що б ти йому сказав?"
+   }
+  },
+  "tanítani": {
+   "pot": {
+    "hu": "Magyart is taníthat.",
+    "ua": "Він / вона може викладати й угорську."
+   },
+   "imp": {
+    "hu": "Taníts valami újat!",
+    "ua": "Навчи чогось нового!"
+   },
+   "cond": {
+    "hu": "Szívesen tanítanék gyerekeket.",
+    "ua": "Я б залюбки навчав дітей."
+   }
+  },
+  "fizetni": {
+   "pot": {
+    "hu": "Fizethetek kártyával?",
+    "ua": "Можна заплатити карткою?"
+   },
+   "imp": {
+    "hu": "Fizess a pénztárnál!",
+    "ua": "Заплати на касі!"
+   },
+   "cond": {
+    "hu": "Készpénzzel fizetnék.",
+    "ua": "Я б заплатив готівкою."
+   }
+  },
+  "lakni": {
+   "pot": {
+    "hu": "Nálunk lakhatsz.",
+    "ua": "Можеш жити в нас."
+   },
+   "imp": {
+    "hu": "Lakj nálunk!",
+    "ua": "Живи в нас!"
+   },
+   "cond": {
+    "hu": "Szívesen laknék a tengernél.",
+    "ua": "Я б залюбки жив біля моря."
+   }
+  },
+  "érezni": {
+   "pot": {
+    "hu": "Itt otthon érezheted magad.",
+    "ua": "Тут можеш почуватися як удома."
+   },
+   "imp": {
+    "hu": "Érezd jól magad!",
+    "ua": "Гарно проведи час!"
+   },
+   "cond": {
+    "hu": "Így jobban érezném magam.",
+    "ua": "Так я б почувався краще."
+   }
+  },
+  "festeni": {
+   "pot": {
+    "hu": "Milyen színűre festhetem a falat?",
+    "ua": "У який колір можна пофарбувати стіну?"
+   },
+   "imp": {
+    "hu": "Fesd fehérre!",
+    "ua": "Пофарбуй у білий!"
+   },
+   "cond": {
+    "hu": "Kékre festeném a szobát.",
+    "ua": "Я б пофарбував кімнату в синій."
+   }
+  },
+  "megnézni": {
+   "pot": {
+    "hu": "Megnézhetem a lakást?",
+    "ua": "Можна подивитися квартиру?"
+   },
+   "imp": {
+    "hu": "Nézd meg ezt a képet!",
+    "ua": "Подивися на цю картинку!"
+   },
+   "cond": {
+    "hu": "Szívesen megnézném azt a filmet.",
+    "ua": "Я б залюбки подивився той фільм."
+   }
+  }
+ }
+}

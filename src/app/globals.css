@@ -258,8 +258,19 @@ nav.tabs span { display: block; font-size: 20px; }
 .key-forms dt { color: var(--muted); }
 .key-forms dd { margin: 0; }
 .key-forms dd small { color: var(--muted); margin-left: 4px; font-size: 13px; }
-.tense-grid { display: grid; gap: 0 12px; }
-.tense-grid.two { grid-template-columns: 1fr 1fr; }
+/* dense: an open hint spans the row below its table, the next table fills the free cell beside it. */
+.tense-grid { display: grid; gap: 0 12px; grid-auto-flow: dense; }
+.mood-toggle { border: 0; background: none; padding: 6px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.mood-toggle span { display: inline-block; width: 22px; height: 22px; line-height: 20px; margin-left: 4px; text-align: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 14px; }
+.mood-hint { margin: 6px 0 12px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; line-height: 1.45; }
+.mood-hint p { margin: 0 0 8px; }
+.mood-hint ul { margin: 0 0 8px; padding-left: 18px; }
+.mood-hint li { margin-bottom: 4px; }
+.mood-own { padding-top: 8px; border-top: 1px solid var(--line); }
+.mood-hint .mood-compare { list-style: none; padding: 0; margin: 0; }
+.mood-compare li { padding: 2px 8px; border-radius: 6px; }
+.mood-compare li.on { background: color-mix(in srgb, var(--ok) 20%, var(--card)); }
+.tense-grid.two { grid-template-columns: 1fr 1fr; align-items: end; }
 .tense-grid h4 { margin-top: 10px; }
 .guide-table.forms { width: 100%; font-size: 15px; margin-bottom: 4px; }
 .guide-table.forms th { color: var(--muted); font-size: 13px; font-weight: 600; }
