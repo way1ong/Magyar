@@ -3,6 +3,8 @@ import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { formsFor, packOf, roleLabel, searchItems } from "@/lib/dictionary";
 import { conjugate, hasImperative, isConjugable, isRare, isTransitive, personsOf, presPastTwin, PRONOUN, TENSES, tenseLabel } from "@/lib/conj";
+import { MoodHint, MoodToggle } from "@/components/MoodHint";
+import { isMood, type Mood } from "@/lib/moodhints";
 import { RareMark } from "@/components/RareMark";
 import { TwinNote, twinClass } from "@/components/TwinNote";
 import type { Item } from "@/lib/types";
@@ -10,6 +12,7 @@ import type { Item } from "@/lib/types";
 const POS_UA: Record<string, string> = { noun: "іменник", verb: "дієслово", adj: "прикметник", adv: "прислівник", num: "числівник", pron: "займенник", phrase: "фраза", other: "" };
 
 function Conjugation({ item }: { item: Item }) {
+  const [hint, setHint] = useState<Mood | null>(null);
   const tr = isTransitive(item);
   const tenses = TENSES.filter((t) => t !== "imp" || hasImperative(item));
   const twin = presPastTwin(item);
@@ -21,7 +24,7 @@ function Conjugation({ item }: { item: Item }) {
             <table className="guide-table">
               <thead>
                 <tr>
-                  <th>{tenseLabel(t)}</th>
+                  <th>{isMood(t) ? <MoodToggle label={tenseLabel(t)} open={hint === t} onClick={() => setHint(hint === t ? null : t)} /> : tenseLabel(t)}</th>
                   <th>неозначена</th>
                   {tr && <th>означена</th>}
                 </tr>
@@ -40,6 +43,7 @@ function Conjugation({ item }: { item: Item }) {
               </tbody>
             </table>
           </div>
+          {isMood(t) && hint === t && <MoodHint item={item} mood={t} />}
           {t === "past" && twin && <TwinNote form={twin} />}
         </Fragment>
       ))}

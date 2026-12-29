@@ -257,6 +257,27 @@ for (const f of readdirSync(pdir).filter((x) => x.endsWith(".json")).sort()) {
   console.log(`✓ suffix-notes.json: ${Object.keys(sn.notes ?? {}).length} notes, ${(sn.families ?? []).length} family`);
 }
 
+// Mood hints (content/mood-hints.json, lib/moodhints.ts): each verb sentence really holds a form of its mood.
+{
+  const conj = await loadLib("src/lib/conj.ts");
+  const mh = JSON.parse(readFileSync(new URL("../content/mood-hints.json", import.meta.url), "utf8"));
+  const byHu = new Map(packs.flatMap(({ pack }) => pack.items.filter((it) => it.pos === "verb").map((it) => [it.hu, it])));
+  const words = (s) => s.toLowerCase().match(/\p{L}+/gu) ?? [];
+  for (const m of ["pot", "imp", "cond"]) {
+    const h = mh.moods?.[m];
+    if (!h?.when || !h.uses?.length || h.uses.some((u) => !u.use || !u.hu || !u.ua)) err(`mood-hints/${m}: needs when and uses with use, hu, ua`);
+    for (const [hu, v] of Object.entries(mh.verbs ?? {})) {
+      const it = byHu.get(hu) ?? (conj.IRREGULAR_BASES.includes(hu) ? { hu, pos: "verb" } : null);
+      if (!it) { if (m === "pot") err(`mood-hints: unknown verb ${hu}`); continue; }
+      if (!v[m]?.hu || !v[m]?.ua) { err(`mood-hints/${hu}: ${m} needs hu and ua`); continue; }
+      const has = new Set(words(v[m].hu));
+      const ok = conj.PERSONS.some((person) => [false, true].some((def) => { const f = conj.conjugate(it, { tense: m, def, person }); return f && words(f).every((w) => has.has(w)); }));
+      if (!ok) err(`mood-hints/${hu}: no ${m} form in "${v[m].hu}"`);
+    }
+  }
+  console.log(`✓ mood-hints.json: ${Object.keys(mh.verbs ?? {}).length} verbs`);
+}
+
 // Guide (content/guide.json, lib/guide.ts): verb cards per view, irregular verbs the model knows, specifics, terms.
 {
   const g = JSON.parse(readFileSync(new URL("../content/guide.json", import.meta.url), "utf8"));

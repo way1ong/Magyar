@@ -1,9 +1,11 @@
 "use client";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { conjugate, hasImperative, isRare, isTransitive, PERSONS, personsOf, presPastTwin, PRONOUN, tenseLabel, type Person, type Tense } from "@/lib/conj";
 import { verbItem, type ConjCard } from "@/lib/guide";
 import type { Item } from "@/lib/types";
+import { isMood, type Mood } from "@/lib/moodhints";
 import { DataTable, Hu } from "./GuideUI";
+import { MoodHint, MoodToggle } from "./MoodHint";
 import { RareMark } from "./RareMark";
 import { TwinNote, twinClass } from "./TwinNote";
 
@@ -157,6 +159,7 @@ const BLOCKS: Tense[] = ["pres", "past", "fut", "pot", "imp", "cond"];
 
 /** Every form of one verb: the key forms first, then one narrow table per tense. */
 export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
+  const [hint, setHint] = useState<Mood | null>(null);
   const tr = isTransitive(item);
   const imp = hasImperative(item);
   const f = (tense: Tense, def: boolean, person: Person) => conjugate(item, { tense, def, person });
@@ -203,7 +206,7 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
         {BLOCKS.filter((t) => (t !== "imp" || imp) && (t !== "fut" || !futIsFog)).map((t) => (
           <Fragment key={t}>
             <div>
-              <h4 className="guide-sub">{tenseLabel(t)}</h4>
+              <h4 className="guide-sub">{isMood(t) ? <MoodToggle label={tenseLabel(t)} open={hint === t} onClick={() => setHint(hint === t ? null : t)} /> : tenseLabel(t)}</h4>
               <table className="guide-table forms">
                 {tr && (
                   <thead>
@@ -228,6 +231,11 @@ export function VerbForms({ item, tip }: { item: Item; tip?: string }) {
                 </tbody>
               </table>
             </div>
+            {isMood(t) && hint === t && (
+              <div className="span-all">
+                <MoodHint item={item} mood={t} />
+              </div>
+            )}
             {/* Right under the present and past tables, which show the twin. */}
             {t === "past" && twin && (
               <div className="span-all">
